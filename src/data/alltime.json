@@ -3,11 +3,11 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 155857,
-   "wins": 67729,
-   "losses": 88128,
+   "n": 156084,
+   "wins": 67861,
+   "losses": 88223,
    "win_rate": 43.5,
-   "avg_pnl": -0.248,
+   "avg_pnl": -0.247,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.8
@@ -34,15 +34,15 @@
   }
  },
  "total": {
-  "n": 228264,
-  "wins": 95507,
-  "losses": 132757,
-  "win_rate": 41.8,
+  "n": 228491,
+  "wins": 95639,
+  "losses": 132852,
+  "win_rate": 41.9,
   "profit_factor": 0.8
  },
  "first_day": "2026-06-16",
- "last_day": "2026-11-29",
- "days_operating": 167,
+ "last_day": "2026-11-30",
+ "days_operating": 168,
  "curves": {
   "coin": {
    "dates": [
@@ -212,7 +212,8 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-28",
-    "2026-11-29"
+    "2026-11-29",
+    "2026-11-30"
    ],
    "equity": [
     98.69,
@@ -381,7 +382,8 @@
     56.76,
     57.01,
     56.52,
-    55.92
+    55.95,
+    56.01
    ],
    "benchmark": [
     100.0,
@@ -550,19 +552,20 @@
     83.52,
     81.6,
     81.77,
-    81.37
+    82.32,
+    81.61
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
    "mdd": {
-    "max_dd": -44.08,
-    "current_dd": -44.08,
-    "longest_underwater_days": 167
+    "max_dd": -44.05,
+    "current_dd": -43.99,
+    "longest_underwater_days": 168
    },
    "metrics": {
-    "cum_return": -44.08,
-    "sharpe": -8.1,
-    "sortino": -8.38,
+    "cum_return": -43.99,
+    "sharpe": -8.05,
+    "sortino": -8.33,
     "calmar": -1.63
    },
    "monthly": [
@@ -588,7 +591,7 @@
     },
     {
      "month": "2026-11",
-     "ret": -13.48
+     "ret": -13.35
     }
    ],
    "bench_monthly": [
@@ -614,7 +617,7 @@
     },
     {
      "month": "2026-11",
-     "ret": -22.99
+     "ret": -22.75
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1489,5 +1492,5 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-11-29T12:01:26+00:00"
+ "generated_at": "2026-11-29T23:01:12+00:00"
 }
