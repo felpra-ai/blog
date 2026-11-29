@@ -1,5 +1,6 @@
 ---
 import PostLayout from '../../layouts/PostLayout.astro';
+import { anchorDataset } from '../../lib/anchorDataset';
 
 // 주간 원장 무결성 앵커 — mac_admin ledger_anchor_publisher 가 생성. 정본: 본체 vault anchors/
 const anchorLd = {
@@ -27,7 +28,7 @@ const anchorLd = {
   altUrl="/anchors/2026-11-18-en/"
   altLang="en"
 >
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(anchorLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(anchorDataset(anchorLd))} />
 
   <p>이 페이지는 FELPRA 예측 원장의 주간 무결성 앵커입니다. 아래 해시는 원장 전체
   이력에 암호학적으로 연결되어 있어, 이 페이지가 공개된 시점 이후 원장의 어떤
