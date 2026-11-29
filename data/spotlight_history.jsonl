@@ -513,3 +513,6 @@
 {"date": "2026-11-27", "market": "kr", "symbol": "257720", "rvol": 3.3, "price_chg": 26.0, "close": 30250.0, "rank": 10}
 {"date": "2026-11-27", "market": "kr", "symbol": "361610", "rvol": 3.1, "price_chg": -10.8, "close": 11280.0, "rank": 11}
 {"date": "2026-11-27", "market": "kr", "symbol": "032500", "rvol": 3.0, "price_chg": 38.8, "close": 25950.0, "rank": 12}
+{"date": "2026-11-27", "market": "us", "symbol": "HPQ", "rvol": 2.0, "price_chg": 11.6, "close": 31.8275, "rank": 1}
+{"date": "2026-11-27", "market": "us", "symbol": "DLTR", "rvol": 1.7, "price_chg": 5.6, "close": 146.5, "rank": 2}
+{"date": "2026-11-27", "market": "us", "symbol": "MDT", "rvol": 1.5, "price_chg": -7.6, "close": 95.02, "rank": 3}
