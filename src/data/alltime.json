@@ -3,19 +3,19 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 156453,
-   "wins": 68030,
-   "losses": 88423,
+   "n": 156791,
+   "wins": 68185,
+   "losses": 88606,
    "win_rate": 43.5,
-   "avg_pnl": -0.247,
+   "avg_pnl": -0.246,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.8
   },
   "kr": {
-   "n": 39414,
-   "wins": 15712,
-   "losses": 23702,
+   "n": 39421,
+   "wins": 15716,
+   "losses": 23705,
    "win_rate": 39.9,
    "avg_pnl": -0.286,
    "best": 49.22,
@@ -23,26 +23,26 @@
    "profit_factor": 0.8
   },
   "us": {
-   "n": 33379,
-   "wins": 12292,
-   "losses": 21087,
-   "win_rate": 36.8,
-   "avg_pnl": -0.221,
+   "n": 33721,
+   "wins": 12433,
+   "losses": 21288,
+   "win_rate": 36.9,
+   "avg_pnl": -0.213,
    "best": 84.65,
    "worst": -50.31,
-   "profit_factor": 0.76
+   "profit_factor": 0.77
   }
  },
  "total": {
-  "n": 229246,
-  "wins": 96034,
-  "losses": 133212,
+  "n": 229933,
+  "wins": 96334,
+  "losses": 133599,
   "win_rate": 41.9,
   "profit_factor": 0.8
  },
  "first_day": "2026-06-16",
- "last_day": "2026-11-30",
- "days_operating": 168,
+ "last_day": "2026-12-01",
+ "days_operating": 169,
  "curves": {
   "coin": {
    "dates": [
@@ -213,7 +213,8 @@
     "2026-11-27",
     "2026-11-28",
     "2026-11-29",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
    ],
    "equity": [
     98.69,
@@ -383,7 +384,8 @@
     57.01,
     56.52,
     55.95,
-    55.94
+    55.95,
+    55.95
    ],
    "benchmark": [
     100.0,
@@ -553,20 +555,21 @@
     81.6,
     81.77,
     82.32,
-    81.15
+    81.13,
+    81.2
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
    "mdd": {
-    "max_dd": -44.06,
-    "current_dd": -44.06,
-    "longest_underwater_days": 168
+    "max_dd": -44.05,
+    "current_dd": -44.05,
+    "longest_underwater_days": 169
    },
    "metrics": {
-    "cum_return": -44.06,
-    "sharpe": -8.07,
-    "sortino": -8.35,
-    "calmar": -1.63
+    "cum_return": -44.05,
+    "sharpe": -8.04,
+    "sortino": -8.32,
+    "calmar": -1.62
    },
    "monthly": [
     {
@@ -591,7 +594,11 @@
     },
     {
      "month": "2026-11",
-     "ret": -13.45
+     "ret": -13.43
+    },
+    {
+     "month": "2026-12",
+     "ret": -0.01
     }
    ],
    "bench_monthly": [
@@ -617,7 +624,11 @@
     },
     {
      "month": "2026-11",
-     "ret": -23.2
+     "ret": -23.21
+    },
+    {
+     "month": "2026-12",
+     "ret": 0.08
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -736,7 +747,8 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
    ],
    "equity": [
     100.23,
@@ -851,9 +863,11 @@
     82.59,
     82.87,
     83.64,
+    84.16,
     84.16
    ],
    "benchmark": [
+    null,
     null,
     null,
     null,
@@ -973,13 +987,13 @@
    "mdd": {
     "max_dd": -17.81,
     "current_dd": -16.03,
-    "longest_underwater_days": 112
+    "longest_underwater_days": 113
    },
    "metrics": {
     "cum_return": -15.84,
-    "sharpe": -3.26,
-    "sortino": -4.08,
-    "calmar": -1.79
+    "sharpe": -3.24,
+    "sortino": -4.06,
+    "calmar": -1.78
    },
    "monthly": [
     {
@@ -1005,6 +1019,10 @@
     {
      "month": "2026-11",
      "ret": -2.15
+    },
+    {
+     "month": "2026-12",
+     "ret": -0.0
     }
    ],
    "bench_monthly": [],
@@ -1145,7 +1163,9 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-30",
+    "2026-12-01"
    ],
    "equity": [
     99.68,
@@ -1281,7 +1301,9 @@
     87.7,
     87.97,
     88.31,
-    88.55
+    88.55,
+    88.75,
+    88.74
    ],
    "benchmark": [
     100.0,
@@ -1417,20 +1439,22 @@
     95.52,
     95.52,
     97.07,
-    97.07
+    97.07,
+    97.68,
+    97.68
    ],
    "bench_label": "SPY (S&P500 proxy)",
    "bench_excluded": false,
    "mdd": {
     "max_dd": -12.3,
-    "current_dd": -11.45,
-    "longest_underwater_days": 134
+    "current_dd": -11.26,
+    "longest_underwater_days": 136
    },
    "metrics": {
-    "cum_return": -11.45,
-    "sharpe": -5.35,
-    "sortino": -5.48,
-    "calmar": -1.66
+    "cum_return": -11.26,
+    "sharpe": -5.19,
+    "sortino": -5.34,
+    "calmar": -1.61
    },
    "monthly": [
     {
@@ -1455,7 +1479,11 @@
     },
     {
      "month": "2026-11",
-     "ret": -2.48
+     "ret": -2.27
+    },
+    {
+     "month": "2026-12",
+     "ret": -0.01
     }
    ],
    "bench_monthly": [
@@ -1481,7 +1509,7 @@
     },
     {
      "month": "2026-11",
-     "ret": -3.63
+     "ret": -3.02
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1495,5 +1523,5 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-11-30T12:01:38+00:00"
+ "generated_at": "2026-12-01T00:06:25+00:00"
 }
