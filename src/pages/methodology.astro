@@ -19,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <ul>
       <li><strong>진입가</strong> = 시그널 기준가 × 1.001 (슬리피지 가정). <strong>청산가</strong> = 청산 시점
         캔들 종가 × 0.999. 둘 다 <strong>합성 체결가</strong>이며 <strong>호가단위 라운딩을 하지 않습니다</strong> —
-        그래서 국장 종목에서 KRX 호가단위와 일치하지 않는 가격(예: 45,095원)이 보입니다.</li>
+        그래서 국장 종목에서 KRX 호가단위와 일치하지 않는 가격이 기록됩니다.</li>
       <li><strong>수수료·세금 = 0</strong>: 현재 모형은 수수료·거래세를 반영하지 않습니다. 실거래라면
         수익률이 이보다 낮아집니다 — 보수적으로 읽어야 할 지점입니다.</li>
       <li><strong>포지션 사이징</strong>: 자본 풀 없이 거래당 사이징 배수(0.25~2.0)로 기록됩니다.
@@ -53,6 +53,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       나쁘면 누적은 음수일 수 있습니다. 그래서 이 블로그는 승률·손익비·프로핏 팩터(PF)를 항상 함께
       공개합니다 — <strong>PF&lt;1 구간은 누적 손실 구간이라는 뜻이며, 그것도 그대로 표시합니다.</strong>
       현재 수치는 <a href="/track-record/all-time/">누적 트랙레코드</a>에서 확인하세요.
+    </p>
+    <h3 id="lab-book">모의매매(페이퍼)는 성적표가 아니라 실험 장부입니다</h3>
+    <p>
+      페이퍼 매매는 다양한 조건의 매매 결과를 모으려고 <strong>진입 조건을 실거래보다 일부러 넓혀 둔
+      실험 장부</strong>입니다. 그래서 이 블로그의 승률·손익비는 <strong>실험 결과</strong>이지 시스템
+      실력 지표가 아닙니다. 실력을 재는 지표는 시그널 적중률을 기준선과 비교한 값과 사전 등록한
+      측정이며, <a href="https://github.com/felpra-ai/felpra-trading-mcp">FELPRA MCP</a> 의
+      <code>get_system_card</code> 에서 확인할 수 있습니다.
+    </p>
+    <p>엔진은 페이퍼 매수마다 <strong>북</strong>을 붙입니다.</p>
+    <ul>
+      <li><strong>기준 매매</strong>(exploit): 실거래 전용 진입 필터를 모두 통과한 매수. 진입 조건만
+        실거래와 같고 <strong>청산 규칙은 다릅니다</strong> — 실거래 성적이 아닙니다.</li>
+      <li><strong>실험 매매</strong>(explore): 실거래 필터 중 하나라도 걸러 냈을 매수. 페이퍼에서만 일어납니다.</li>
+      <li><strong>태깅 이전</strong>(legacy): 북 구분을 시작하기 전에 진입한 매수.</li>
+      <li>북 구분 시작(KST): 코인 2026-11-04 15:43 · 미장 2026-11-04 23:41 · 국장 2026-11-05 09:03.
+        매매일지·트랙레코드의 수치는 세 북을 모두 합친 <strong>전체(실험 매매 포함)</strong>입니다.</li>
+    </ul>
+    <p>
+      북을 나눠도 <strong>지금은 성적 차이가 확인되지 않았습니다.</strong> 2026-11-04~12-03(KST 마감일,
+      세 시장 합산) 기준 매매 승률 39.9%(14,938건) · 실험 매매 41.6%(23,814건)로, 기준 매매가 더 낫다고
+      할 근거가 없습니다. 이 값은 MCP <code>get_performance_metrics</code>(<code>book=exploit</code> /
+      <code>explore</code>) 응답을 그대로 옮긴 것이며 같은 호출로 다시 확인할 수 있습니다.
+    </p>
+    <p class="muted small">
+      2026-12-03 표기 추가: 매매일지·트랙레코드 목록, 홈, 누적 트랙레코드, llms.txt 에 "실험 장부" 표기를
+      붙였습니다. 지난 글의 수치·서사는 발행 당시 그대로 둡니다(§2 as-of 원칙).
     </p>
 
     <h2>4. 모의(paper)와 실거래(live)의 분리</h2>

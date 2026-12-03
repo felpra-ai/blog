@@ -22,7 +22,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <li><strong>Entry price</strong> = signal reference price × 1.001 (slippage assumption).
         <strong>Exit price</strong> = candle close at exit × 0.999. Both are <strong>synthetic
         fills</strong> and <strong>no tick-size rounding is applied</strong> — which is why Korean
-        symbols can show prices that don't align with KRX tick sizes (e.g. ₩45,095).</li>
+        symbols can record prices that don't align with KRX tick sizes.</li>
       <li><strong>Fees & taxes = 0</strong>: the current model does not include commissions or
         transaction taxes. Real-money results would be lower — read these numbers conservatively.</li>
       <li><strong>Position sizing</strong>: trades are recorded with a per-trade sizing multiplier
@@ -62,6 +62,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       and profit factor (PF) together — <strong>PF&lt;1 means a cumulative-loss period, and we show
       that as-is.</strong> Current figures:
       <a href="/en/track-record/all-time/">all-time track record</a>.
+    </p>
+    <h3 id="lab-book">Paper trading is a lab book, not a report card</h3>
+    <p>
+      Paper trading is a <strong>lab book whose entry conditions are deliberately wider than live
+      trading</strong>, so that it collects results across many conditions. The win rate and win/loss
+      ratio on this blog are therefore <strong>experiment results</strong>, not a measure of system
+      skill. Skill is measured by signal hit rates against a baseline and by pre-registered
+      measurements — see <code>get_system_card</code> on
+      <a href="https://github.com/felpra-ai/felpra-trading-mcp">FELPRA MCP</a>.
+    </p>
+    <p>The engine tags every paper entry with a <strong>book</strong>:</p>
+    <ul>
+      <li><strong>Live-eligible entries</strong> (exploit): entries that pass every live-only entry
+        filter. Only the entry conditions match live trading; <strong>exit rules differ</strong> —
+        these are not live results.</li>
+      <li><strong>Paper-only (exploration) entries</strong> (explore): entries at least one live-only
+        filter would have rejected. They happen only in paper trading.</li>
+      <li><strong>Untagged (before tagging)</strong> (legacy): entries made before book tagging began.</li>
+      <li>Tagging began (KST): crypto 2026-11-04 15:43 · US 2026-11-04 23:41 · Korea 2026-11-05 09:03.
+        Journal and track-record figures are <strong>All (includes exploration trades)</strong> — every
+        book combined.</li>
+    </ul>
+    <p>
+      Splitting by book <strong>has not shown a performance difference so far.</strong> For
+      2026-11-04 to 12-03 (KST close dates, three markets combined), live-eligible entries won 39.9%
+      (14,938 trades) and exploration entries 41.6% (23,814 trades) — no evidence that the
+      live-eligible book does better. These values are copied from the MCP
+      <code>get_performance_metrics</code> response (<code>book=exploit</code> / <code>explore</code>)
+      and can be re-checked with the same call.
+    </p>
+    <p class="muted small">
+      Added 2026-12-03: the "lab book" label now appears on the journal and track-record lists, the
+      home page, the all-time track record and llms.txt. Past posts keep their figures and text as
+      published (§2 as-of principle).
     </p>
 
     <h2>4. Paper vs live separation</h2>
