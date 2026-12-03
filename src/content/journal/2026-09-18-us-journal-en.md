@@ -58,7 +58,7 @@ The performance metrics—specifically the positive expectancy combined with a m
 
 ### Notable trades (top 5 wins · top 5 losses)
 
-<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>Buy</th><th>Sell</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Lockheed Martin Corporation(LMT)</td><td>527.10</td><td>538.70</td><td class="pnl">+2.20%</td><td>185.8h</td><td>09-10 05:00 → 09-17 22:45</td></tr><tr class="t-loss"><td class="res">loss</td><td>Charles Schwab Corporation (The(SCHW)</td><td>106.80</td><td>105.10</td><td class="pnl">-1.59%</td><td>185.8h</td><td>09-10 05:00 → 09-17 22:45</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Lockheed Martin Corporation(LMT)</td><td class="pnl">+2.20%</td><td>185.8h</td><td>09-10 05:00 → 09-17 22:45</td></tr><tr class="t-loss"><td class="res">loss</td><td>Charles Schwab Corporation (The(SCHW)</td><td class="pnl">-1.59%</td><td>185.8h</td><td>09-10 05:00 → 09-17 22:45</td></tr></tbody></table>
 _P&L distribution (2 meaningful trades): min -1.59% · P25 -1.59% · median +2.20% · P75 +2.20% · max +2.20%_
 
 **Full data** — all 2 closed trades: [CSV download](/data/journal/2026-09-18-us.csv) · or query live via [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp).

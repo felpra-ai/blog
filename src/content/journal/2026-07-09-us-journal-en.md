@@ -55,7 +55,7 @@ The loss on HOOD, while contributing to the overall negative outcome for that sp
 
 _2 trades closed today. Excluding micro-scalps, 2 meaningful trades (held 30m+ or P&L ±1%+), earliest entry first._
 
-<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>Buy</th><th>Sell</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Arista Networks, Inc.(ANET)</td><td>166.80</td><td>173.60</td><td class="pnl">+4.08%</td><td>23.5h</td><td>07-08 01:05 → 07-09 00:35</td></tr><tr class="t-loss"><td class="res">loss</td><td>Robinhood Markets, Inc.(HOOD)</td><td>114.60</td><td>111.00</td><td class="pnl">-3.14%</td><td>22.6h</td><td>07-08 01:05 → 07-08 23:40</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Arista Networks, Inc.(ANET)</td><td class="pnl">+4.08%</td><td>23.5h</td><td>07-08 01:05 → 07-09 00:35</td></tr><tr class="t-loss"><td class="res">loss</td><td>Robinhood Markets, Inc.(HOOD)</td><td class="pnl">-3.14%</td><td>22.6h</td><td>07-08 01:05 → 07-08 23:40</td></tr></tbody></table>
 
 ---
 

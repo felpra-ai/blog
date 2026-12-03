@@ -47,7 +47,7 @@ altLang: en
 
 _오늘 마감 4건. 미세 스캘핑 제외, 의미 있는 거래(보유 30분+ 또는 손익 ±1%+) 4건, 매수 시각 빠른 순._
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>매수가</th><th>매도가</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>농심(004370)</td><td>357,357</td><td>360,639</td><td class="pnl">+0.92%</td><td>168.0h</td><td>07-03 09:55 → 07-10 09:55</td></tr><tr class="t-win"><td class="res">이익</td><td>TKG휴켐스(069260)</td><td>15,676</td><td>15,994</td><td class="pnl">+2.03%</td><td>48.2h</td><td>07-08 09:05 → 07-10 09:20</td></tr><tr class="t-win"><td class="res">이익</td><td>노바렉스(194700)</td><td>13,293</td><td>13,746</td><td class="pnl">+3.41%</td><td>51.8h</td><td>07-08 09:05 → 07-10 12:55</td></tr><tr class="t-win"><td class="res">이익</td><td>바디텍메드(206640)</td><td>11,111</td><td>11,439</td><td class="pnl">+2.95%</td><td>49.2h</td><td>07-08 09:05 → 07-10 10:20</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>농심(004370)</td><td class="pnl">+0.92%</td><td>168.0h</td><td>07-03 09:55 → 07-10 09:55</td></tr><tr class="t-win"><td class="res">이익</td><td>TKG휴켐스(069260)</td><td class="pnl">+2.03%</td><td>48.2h</td><td>07-08 09:05 → 07-10 09:20</td></tr><tr class="t-win"><td class="res">이익</td><td>노바렉스(194700)</td><td class="pnl">+3.41%</td><td>51.8h</td><td>07-08 09:05 → 07-10 12:55</td></tr><tr class="t-win"><td class="res">이익</td><td>바디텍메드(206640)</td><td class="pnl">+2.95%</td><td>49.2h</td><td>07-08 09:05 → 07-10 10:20</td></tr></tbody></table>
 
 ---
 

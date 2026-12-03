@@ -47,7 +47,7 @@ altLang: en
 
 _오늘 마감 1건. 미세 스캘핑 제외, 의미 있는 거래(보유 30분+ 또는 손익 ±1%+) 1건, 매수 시각 빠른 순._
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>매수가</th><th>매도가</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>콘스텔레이션 에너지(CEG)</td><td>239.40</td><td>246.50</td><td class="pnl">+2.97%</td><td>163.1h</td><td>07-03 04:50 → 07-09 23:55</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>콘스텔레이션 에너지(CEG)</td><td class="pnl">+2.97%</td><td>163.1h</td><td>07-03 04:50 → 07-09 23:55</td></tr></tbody></table>
 
 ---
 

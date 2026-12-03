@@ -54,7 +54,7 @@ The overall picture derived from the closed trades is one of positive realized r
 
 _1 trades closed today. Excluding micro-scalps, 1 meaningful trades (held 30m+ or P&L ±1%+), earliest entry first._
 
-<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>Buy</th><th>Sell</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Comcast Corporation(CMCSA)</td><td>23.46</td><td>24.07</td><td class="pnl">+2.60%</td><td>73.5h</td><td>07-11 01:35 → 07-14 03:05</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Comcast Corporation(CMCSA)</td><td class="pnl">+2.60%</td><td>73.5h</td><td>07-11 01:35 → 07-14 03:05</td></tr></tbody></table>
 
 ---
 

@@ -52,7 +52,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>매수가</th><th>매도가</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>비앤비(BNB)</td><td>977,977</td><td>1,005,993</td><td class="pnl">+2.86%</td><td>93.2h</td><td>09-14 00:00 → 09-17 21:15</td></tr><tr class="t-win"><td class="res">이익</td><td>보바토큰(BOBA)</td><td>25.33</td><td>25.97</td><td class="pnl">+2.53%</td><td>71.8h</td><td>09-15 00:15 → 09-18 00:00</td></tr><tr class="t-loss"><td class="res">손실</td><td>엔소(ENSO)</td><td>1,238</td><td>1,190</td><td class="pnl">-3.88%</td><td>127.8h</td><td>09-13 04:15 → 09-18 12:00</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>비앤비(BNB)</td><td class="pnl">+2.86%</td><td>93.2h</td><td>09-14 00:00 → 09-17 21:15</td></tr><tr class="t-win"><td class="res">이익</td><td>보바토큰(BOBA)</td><td class="pnl">+2.53%</td><td>71.8h</td><td>09-15 00:15 → 09-18 00:00</td></tr><tr class="t-loss"><td class="res">손실</td><td>엔소(ENSO)</td><td class="pnl">-3.88%</td><td>127.8h</td><td>09-13 04:15 → 09-18 12:00</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 3건 기준): 최소 -3.88% · P25 -3.88% · 중앙값 +2.53% · P75 +2.86% · 최대 +2.86%_
 
 **전체 데이터** — 마감 3건 전량: [CSV 다운로드](/data/journal/2026-09-18-crypto.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

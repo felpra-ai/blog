@@ -47,7 +47,7 @@ altLang: en
 
 _오늘 마감 2건. 미세 스캘핑 제외, 의미 있는 거래(보유 30분+ 또는 손익 ±1%+) 2건, 매수 시각 빠른 순._
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>매수가</th><th>매도가</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>아리스타 네트웍스(ANET)</td><td>166.80</td><td>173.60</td><td class="pnl">+4.08%</td><td>23.5h</td><td>07-08 01:05 → 07-09 00:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Robinhood Markets, Inc.(HOOD)</td><td>114.60</td><td>111.00</td><td class="pnl">-3.14%</td><td>22.6h</td><td>07-08 01:05 → 07-08 23:40</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>아리스타 네트웍스(ANET)</td><td class="pnl">+4.08%</td><td>23.5h</td><td>07-08 01:05 → 07-09 00:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Robinhood Markets, Inc.(HOOD)</td><td class="pnl">-3.14%</td><td>22.6h</td><td>07-08 01:05 → 07-08 23:40</td></tr></tbody></table>
 
 ---
 

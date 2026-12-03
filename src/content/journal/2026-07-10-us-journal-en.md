@@ -54,7 +54,7 @@ The overall picture from the closed activity is one of positive realization. The
 
 _1 trades closed today. Excluding micro-scalps, 1 meaningful trades (held 30m+ or P&L ±1%+), earliest entry first._
 
-<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>Buy</th><th>Sell</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Constellation Energy Corporatio(CEG)</td><td>239.40</td><td>246.50</td><td class="pnl">+2.97%</td><td>163.1h</td><td>07-03 04:50 → 07-09 23:55</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>P&L</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Constellation Energy Corporatio(CEG)</td><td class="pnl">+2.97%</td><td>163.1h</td><td>07-03 04:50 → 07-09 23:55</td></tr></tbody></table>
 
 ---
 

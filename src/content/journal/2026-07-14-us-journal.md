@@ -47,7 +47,7 @@ altLang: en
 
 _오늘 마감 1건. 미세 스캘핑 제외, 의미 있는 거래(보유 30분+ 또는 손익 ±1%+) 1건, 매수 시각 빠른 순._
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>매수가</th><th>매도가</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>컴캐스트(CMCSA)</td><td>23.46</td><td>24.07</td><td class="pnl">+2.60%</td><td>73.5h</td><td>07-11 01:35 → 07-14 03:05</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>컴캐스트(CMCSA)</td><td class="pnl">+2.60%</td><td>73.5h</td><td>07-11 01:35 → 07-14 03:05</td></tr></tbody></table>
 
 ---
 

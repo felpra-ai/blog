@@ -47,7 +47,7 @@ altLang: en
 
 _오늘 마감 3건. 미세 스캘핑 제외, 의미 있는 거래(보유 30분+ 또는 손익 ±1%+) 3건, 매수 시각 빠른 순._
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>매수가</th><th>매도가</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-loss"><td class="res">손실</td><td>하이트진로(000080)</td><td>15,325</td><td>14,825</td><td class="pnl">-3.26%</td><td>150.0h</td><td>07-08 09:05 → 07-14 15:05</td></tr><tr class="t-loss"><td class="res">손실</td><td>한미사이언스(008930)</td><td>33,183</td><td>31,518</td><td class="pnl">-5.02%</td><td>94.6h</td><td>07-10 12:15 → 07-14 10:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>대웅(003090)</td><td>17,568</td><td>16,843</td><td class="pnl">-4.13%</td><td>93.5h</td><td>07-10 12:20 → 07-14 09:50</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-loss"><td class="res">손실</td><td>하이트진로(000080)</td><td class="pnl">-3.26%</td><td>150.0h</td><td>07-08 09:05 → 07-14 15:05</td></tr><tr class="t-loss"><td class="res">손실</td><td>한미사이언스(008930)</td><td class="pnl">-5.02%</td><td>94.6h</td><td>07-10 12:15 → 07-14 10:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>대웅(003090)</td><td class="pnl">-4.13%</td><td>93.5h</td><td>07-10 12:20 → 07-14 09:50</td></tr></tbody></table>
 
 ---
 
