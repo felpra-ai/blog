@@ -79,7 +79,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         to an AI and query the same ledger directly (<code>get_trade_history</code>,
         <code>get_performance_metrics</code>, …).</li>
       <li><strong>Full CSV</strong>: every daily journal links a download of all closed trades in
-        its window.</li>
+        its window (columns: symbol, % P&amp;L, holding hours, entry/exit time). Fill prices are not
+        published because of our market-data providers' terms — since 2026-12-03, past CSVs included.</li>
       <li><strong>Ledger hash chain</strong>: the prediction ledger is sealed by a daily SHA-256
         chain with the latest anchor published in weekly track records — post-hoc edits break the
         chain.</li>

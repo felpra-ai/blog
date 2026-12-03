@@ -49,7 +49,7 @@ How to read and cite this site:
 ## Sections
 
 - [Market](${SITE}/en/market/): daily read of each market after the close — regime, sector breadth, upcoming events. Korean: ${SITE}/market/
-- [Journal](${SITE}/en/journal/): every paper trade that closed that day (entry/exit, P&L, holding time), win rate and profit factor, with a CSV of all trades. Korean: ${SITE}/journal/
+- [Journal](${SITE}/en/journal/): every paper trade that closed that day (entry/exit time, % P&L, holding time — fill prices are not published), win rate and profit factor, with a CSV of all trades. Korean: ${SITE}/journal/
 - [Spotlight](${SITE}/en/spotlight/): weekly volume radar (Korea, US) — symbols trading far above their usual turnover. An attention gauge, not a pick list. Korean: ${SITE}/spotlight/
 - [Track Record](${SITE}/en/track-record/): weekly summary of results by market ("Quorum minutes"). Korean: ${SITE}/track-record/
 - [Toons](${SITE}/en/toon/): short comics of the same data. Korean: ${SITE}/toon/
@@ -72,7 +72,7 @@ ${latest.join('\n')}
 - [RSS (English)](${SITE}/en/rss.xml) · [RSS (Korean)](${SITE}/rss.xml): latest 40 posts.
 - Each post embeds JSON-LD (Article: datePublished, dateModified when corrected, inLanguage).
 - [Post index (English)](${SITE}/en/posts.json) · [Post index (Korean)](${SITE}/posts.json): every post, newest first — d=publish date, c=section, m=markets, s=slug (URL = /<c>/<s>/), t=title, a=data as-of day.
-- Journal CSVs: ${SITE}/data/journal/<YYYY-MM-DD>-<crypto|kr|us>.csv (one file per market per day, all closed trades).
+- Journal CSVs: ${SITE}/data/journal/<YYYY-MM-DD>-<crypto|kr|us>.csv (one file per market per day, all closed trades; columns symbol, pnl_pct, holding_hours, entry_kst, exit_kst — no fill prices).
 
 ## Live data
 
