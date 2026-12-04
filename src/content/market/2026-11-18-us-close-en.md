@@ -47,7 +47,7 @@ _Observation notes: most frequent regime shift in this market so far: sideways_b
 - **Lovble(Global):** Bonds firm, commodities soft, and the tape is otherwise quiet. <img class="emoji-char" src="/characters/v2/news/face/07_confident.png" alt="Lovble" />
 - **Bsho(Bonds):** Credit sits at neutral, yet a quarter of its read leans bearish and none leans the other way, so the soft spot is there even if it has not moved. <img class="emoji-char" src="/characters/v2/bond/face/06_neutral.png" alt="Bsho" />
 - **Sham(FX):** FX reads extreme bullish, though the split is closer than the label implies, and liquidity is flat on both sides with nothing coming in or going out. <img class="emoji-char" src="/characters/v2/forex/face/06_neutral.png" alt="Sham" />
-- **Nowel(Commodities):** Commodities have turned the way a field does after harvest: half the read bearish, inflation leaning the same way, and gold simply holding its ground near $3,850. <img class="emoji-char" src="/characters/v2/commodity/face/10_suspicious.png" alt="Nowel" />
+- **Nowel(Commodities):** Commodities have turned the way a field does after harvest: half the read bearish, inflation leaning the same way, and gold simply holding its ground. <img class="emoji-char" src="/characters/v2/commodity/face/10_suspicious.png" alt="Nowel" />
 - **Maine(US):** Step back and the equity tone is a slow sideways sag rather than a break; the US is the one market whose trend is improving, while crypto keeps sliding with nearly nine in ten bearish. <img class="emoji-char" src="/characters/v2/us/face/10_suspicious.png" alt="Maine" />
 
 ## Cross-market & Beom's verdict
