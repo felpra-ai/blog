@@ -78,7 +78,7 @@ const isHome = path === blogHome || /^\/(en\/)?\d+\/$/.test(path);
       </span>
     ))}
     <a class="vtoggle" href={pfx + '/about/#evidence'} aria-controls="blogVerify" aria-expanded={inVerify ? 'true' : 'false'} data-open={inVerify ? '' : undefined}>{isEn ? 'Results & proof' : '성적·검증'}<span class="caret" aria-hidden="true"></span></a>
-    <a href={pfx + '/toon/'} aria-current={isCurrent('/toon/') ? 'page' : undefined}>{isEn ? 'Toons' : '툰'}</a>
+    {/* 2026-12-04 툰 숨김 — 툰 발행 중단·Content Studio 개편 예정. 지난 회차 페이지(/toon/)는 주소 그대로 남김 */}
     <a href={pfx + '/about/'} aria-current={path === pfx + '/about/' ? 'page' : undefined}>{isEn ? 'About' : '소개'}</a>
   </div>
   <div class="blog-verify" id="blogVerify" hidden={!inVerify}>
