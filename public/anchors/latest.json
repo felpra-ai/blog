@@ -1,11 +1,8 @@
 {
-  "anchor_day": "2026-11-28",
-  "chain_hash": "d23455f3dfad3ffdf8aba33e617001cd52770a772f0ec2b36843dbb039a25d33",
-  "url": "https://blog.felpra.ai/anchors/2026-11-28/",
-  "url_en": "https://blog.felpra.ai/anchors/2026-11-28-en/",
-  "wayback": [
-    "https://web.archive.org/web/20261201213004/https://blog.felpra.ai/anchors/2026-11-28/",
-    "https://web.archive.org/web/20261201213022/https://blog.felpra.ai/anchors/2026-11-28-en/"
-  ],
-  "published_at": "2026-11-30T21:30:01Z"
+  "anchor_day": "2026-12-02",
+  "chain_hash": "ad855de25ec68fd1368df026bd8db50f6f95237f9939ef7080509dd2302c4b53",
+  "url": "https://blog.felpra.ai/anchors/2026-12-02/",
+  "url_en": "https://blog.felpra.ai/anchors/2026-12-02-en/",
+  "wayback": [],
+  "published_at": "2026-12-04T21:30:01Z"
 }
