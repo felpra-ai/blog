@@ -67,6 +67,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       numbers, not a grade. Current figures:
       <a href="/en/track-record/all-time/">all-time track record</a>.
     </p>
+    <h3 id="judgement">The judgment record — shown before P&amp;L</h3>
+    <p>
+      From 2026-12-06 the weekly track record and the <a href="/en/track-record/all-time/">all-time track record</a>
+      open with the <strong>judgment record</strong>. FELPRA writes each call to its ledger before the outcome
+      and scores it afterwards; we copy those scores (signal and sector direction hit rates, macro forecast
+      cells, the pre-registered test status, the weakest cells) from the FELPRA MCP
+      (<code>get_system_card</code>, <code>get_prediction_accuracy</code>) without recomputing them.
+      A hit rate always travels with its <strong>baseline</strong> (the hit rate of always calling the most
+      common outcome), its sample size and its verdict, and windows keep a fixed order (all time → calendar
+      year → last 90 days → last 30 days) — never picked by result. The paper win rate is the share of trades
+      that closed with a gain, a different question from direction accuracy.
+    </p>
     <h3 id="lab-book">Paper trading is a lab book, not a report card</h3>
     <p>
       Paper trading is a <strong>lab book whose entry conditions are deliberately wider than live

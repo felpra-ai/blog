@@ -3,6 +3,7 @@
 // 데이터: src/data/alltime.json (발행 사이클마다 원장·admin.v1_daily_equity 에서 재계산·커밋).
 // 계산 경로: 본체 뷰가 단일 정의처(S=400 모델) — MCP get_performance_metrics 라이브 후 산출처 교체.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JudgementRecord from '../../components/JudgementRecord.astro';
 import stats from '../../data/alltime.json';
 
 const MK: Record<string, string> = { coin: '코인 (Crypto)', kr: '국장 (KR)', us: '미장 (US)' };
@@ -38,6 +39,9 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
       원장에서 집계하며, 손실을 포함해 있는 그대로 공개합니다.
     </p>
 
+    <JudgementRecord j={(stats as any).judgement ?? null} lang="ko" />
+
+    <h2>모의매매 — 실험 장부</h2>
     <div class="counters">
       <div class="counter"><span class="num">{stats.days_operating}</span><span class="lab">운영 일수</span></div>
       <div class="counter"><span class="num">{t.n.toLocaleString()}</span><span class="lab">누적 마감 거래</span></div>

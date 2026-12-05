@@ -51,7 +51,7 @@ How to read and cite this site:
 - [Market](${SITE}/en/market/): daily read of each market after the close — regime, sector breadth, upcoming events. Korean: ${SITE}/market/
 - [Journal](${SITE}/en/journal/): every paper trade that closed that day (entry/exit time, % P&L, holding time — fill prices are not published), win rate and profit factor, with a CSV of all trades. Paper trading is a lab book: entry conditions are deliberately widened and exploration trades are included, so the win rate is an experiment result, not a measure of system skill (${SITE}/en/methodology/#lab-book). Korean: ${SITE}/journal/
 - [Spotlight](${SITE}/en/spotlight/): weekly volume radar (Korea, US) — symbols trading far above their usual turnover. An attention gauge, not a pick list. Korean: ${SITE}/spotlight/
-- [Track Record](${SITE}/en/track-record/): weekly summary of paper-trading results by market ("Quorum minutes"); figures include exploration trades. Korean: ${SITE}/track-record/
+- [Track Record](${SITE}/en/track-record/): weekly post that opens with the judgment record (signal and sector/basket direction hit rates next to their majority-class baseline, n and verdict; macro forecast cells; pre-registered skill test status; weakest cells), copied from the FELPRA MCP (get_system_card, get_prediction_accuracy) — then the paper-trading results by market ("Quorum minutes"); paper figures include exploration trades. Korean: ${SITE}/track-record/
 - [Toons](${SITE}/en/toon/): short comics of the same data. Korean: ${SITE}/toon/
 - [About](${SITE}/en/about/): what each section means and how to cite it. Korean: ${SITE}/about/
 
@@ -61,7 +61,7 @@ ${latest.join('\n')}
 
 ## Verify the record
 
-- [All-time track record](${SITE}/en/track-record/all-time/): every closed paper trade since public attestation began (All — includes exploration trades).
+- [All-time track record](${SITE}/en/track-record/all-time/): the judgment record first (same fields as the weekly post, fixed windows, all_time first), then every closed paper trade since public attestation began (All — includes exploration trades).
 - [Methodology](${SITE}/en/methodology/): fill model, fees, reporting windows, known biases, and why paper trading is a lab book (books: exploit = live-eligible entries, explore = paper-only exploration entries, legacy = before tagging).
 - [Corrections](${SITE}/en/corrections/): defects found in the record and how they were fixed.
 - [Ledger anchors](${SITE}/en/anchors/): weekly hash of the prediction ledger, timestamped on Bitcoin with OpenTimestamps.

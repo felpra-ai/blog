@@ -3,6 +3,7 @@
 // Data: src/data/alltime.json — refreshed each publish cycle. Metrics single-sourced from
 // MCP get_performance_metrics; curve series from the defining view (admin.v1_daily_equity).
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JudgementRecord from '../../../components/JudgementRecord.astro';
 import stats from '../../../data/alltime.json';
 
 const MK: Record<string, string> = { coin: 'Crypto', kr: 'Korea (KR)', us: 'US' };
@@ -37,6 +38,9 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
       same ledger as the daily journals, losses included, shown as-is.
     </p>
 
+    <JudgementRecord j={(stats as any).judgement ?? null} lang="en" />
+
+    <h2>Paper trading — the lab book</h2>
     <div class="counters">
       <div class="counter"><span class="num">{stats.days_operating}</span><span class="lab">days operating</span></div>
       <div class="counter"><span class="num">{t.n.toLocaleString()}</span><span class="lab">closed trades</span></div>

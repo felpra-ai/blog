@@ -1,0 +1,162 @@
+---
+// 판단 기록 (R1, 2026-12-06) — 누적 트랙레코드 맨 앞. 데이터 = alltime.json.judgement
+// (mac_admin exposure/blog/judgement.py 가 공개 MCP get_system_card · get_prediction_accuracy 응답을
+// 계산 없이 옮긴 것). 주간 트랙레코드 글의 '판단 기록' 절과 같은 내용 · 같은 순서.
+interface Props { j: any; lang: 'ko' | 'en' }
+const { j, lang } = Astro.props;
+const en = lang === 'en';
+const MARKETS = ['crypto', 'kr_stock', 'us_stock'];
+const MK: Record<string, string> = en
+  ? { crypto: 'Crypto', kr_stock: 'Korea', us_stock: 'US' }
+  : { crypto: '코인', kr_stock: '국장', us_stock: '미장' };
+const WIN: Record<string, string> = en
+  ? { all_time: 'All time', trailing_30d: 'Last 30 days', trailing_90d: 'Last 90 days' }
+  : { all_time: '전체', trailing_30d: '최근 30일', trailing_90d: '최근 90일' };
+const win = (w: string) => WIN[w] ?? (w?.startsWith('year_') ? (en ? `Year ${w.slice(5)}` : `${w.slice(5)}년`) : w);
+const pct = (v: number | null) => (v === null || v === undefined ? '—' : `${(v * 100).toFixed(1)}%`);
+const pp = (v: number | null) => {
+  if (v === null || v === undefined) return '—';
+  const x = v * 100;
+  return `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(1)}%p`;
+};
+const verdict = (s: string, anti: boolean | null) => {
+  if (s === 'skill_proven') return en ? 'beats baseline' : '기준선 초과';
+  if (s === 'no_skill' && anti) return en ? 'below baseline' : '기준선 아래';
+  if (s === 'no_skill') return en ? 'no skill shown' : '기준선 못 넘음';
+  if (s === 'insufficient_sample') return en ? 'sample too small' : '표본 부족';
+  return s ?? '—';
+};
+const PRE: Record<string, string> = en
+  ? { not_started: 'not started', monitoring: 'monitoring', proven: 'proven', not_detected: 'not detected', anti: 'below baseline' }
+  : { not_started: '시작 전', monitoring: '관찰 중', proven: '입증', not_detected: '검출 안 됨', anti: '기준선 아래' };
+
+let lead = '';
+const sigRows: any[] = [];
+const structRows: any[] = [];
+if (j) {
+  const beat: string[] = [], below: string[] = [], none: string[] = [];
+  for (const m of MARKETS) {
+    const rows = j.signal?.[m] ?? [];
+    rows.forEach((r: any) => sigRows.push({ m, ...r }));
+    (j.structure?.[m] ?? []).forEach((r: any) => structRows.push({ m, ...r }));
+    const r = rows[rows.length - 1];
+    if (!r) continue;
+    if (r.skill_status === 'skill_proven') beat.push(MK[m]);
+    else if (r.anti) below.push(MK[m]);
+    else none.push(MK[m]);
+  }
+  if (en) {
+    const parts = [];
+    if (beat.length) parts.push(`${beat.join(', ')}: direction calls beat the baseline`);
+    if (below.length) parts.push(`${below.join(', ')}: worse than the baseline`);
+    if (none.length) parts.push(`${none.join(', ')}: did not beat the baseline`);
+    lead = `${beat.length ? '' : "No market's signal direction calls beat the baseline. "}${parts.join('; ')}.`;
+  } else {
+    const s = [];
+    if (beat.length) s.push(`${beat.join('·')}은 기준선을 넘었습니다.`);
+    if (below.length) s.push(`${below.join('·')}은 기준선보다 확실히 낮습니다.`);
+    if (none.length) s.push(`${none.join('·')}은 기준선을 넘지 못했습니다.`);
+    lead = `${beat.length ? '' : '어느 시장도 시그널 방향 판단이 기준선을 넘지 못했습니다. '}${s.join(' ')}`;
+  }
+}
+const epochs = (o: Record<string, string[]>) => [...new Set(Object.values(o ?? {}).flat())].sort();
+const epochDate = (id: string) => (j?.methodology_epochs?.[id] ?? '').match(/\d{4}-\d{2}-\d{2}/)?.[0];
+const pre = j?.prereg;
+const preStatus = pre ? [...new Set(pre.cells.map((c: any) => PRE[c.status] ?? c.status))].sort().join(', ') : '';
+const preDays = pre ? Math.max(0, ...pre.cells.map((c: any) => c.valid_days ?? 0)) : 0;
+const LAYER: Record<string, string> = en ? { signal_24h: 'signal', structure: 'sector/basket' } : { signal_24h: '시그널', structure: '섹터·바스켓' };
+---
+<section class="judgement" id="judgement">
+  <h2>{en ? 'Judgment record — how the calls scored' : '판단 기록 — 예측은 얼마나 맞았나'}</h2>
+  {!j ? (
+    <p class="muted">{en
+      ? 'The judgment record could not be fetched from the FELPRA MCP, so it is left out rather than estimated.'
+      : 'FELPRA MCP 에서 판단 기록을 받지 못해 추정하지 않고 비워 둡니다.'}</p>
+  ) : (
+    <>
+      <p class="muted small">{en
+        ? `As of ${j.as_of} · source: ${j.source}. Calls are written to the ledger before the outcome and scored afterwards.`
+        : `${j.as_of} 기준 · 출처: ${j.source}. 판단은 결과 전에 원장에 적고 나중에 채점합니다.`}</p>
+      <p class="lead"><strong>{lead}</strong></p>
+
+      <h3>{en ? 'Signal direction, 24 hours later' : '시그널 방향 판단 (24시간 뒤 채점)'}</h3>
+      <div class="tbl"><table>
+        <thead><tr>{(en ? ['Market', 'Window', 'Calls', 'Hit rate', 'Baseline', 'Gap', 'Verdict'] : ['시장', '구간', '판단 수', '적중률', '기준선', '차이', '판정']).map((h) => <th>{h}</th>)}</tr></thead>
+        <tbody>
+          {sigRows.map((r) => (
+            <tr><td>{MK[r.m]}</td><td>{win(r.window_id)} <span class="dates">{r.start}~{r.end}</span></td>
+              <td class="num">{Number(r.n).toLocaleString()}</td><td class="num">{pct(r.hit_rate)}</td><td class="num">{pct(r.baseline)}</td>
+              <td class={`num ${r.edge < 0 ? 'loss' : 'win'}`}>{pp(r.edge)}</td><td>{verdict(r.skill_status, r.anti)}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="muted small">
+        {en
+          ? 'Baseline = the hit rate of always calling the most common outcome (majority class). Regimes are sticky, so the baseline is often high.'
+          : '기준선 = 늘 가장 흔한 결과를 찍었을 때의 적중률(다수 결과). 국면이 잘 안 바뀌어서 기준선 자체가 높은 경우가 많습니다.'}
+        {j.signal_not_yet?.length > 0 && (en
+          ? ` Not yet available: ${j.signal_not_yet.map(win).join(', ')} (needs a day-grain snapshot).`
+          : ` 아직 없는 구간: ${j.signal_not_yet.map(win).join(', ')} (일 단위 스냅샷이 쌓여야 계산됩니다).`)}
+        {epochs(j.signal_epochs).length > 0 && (
+          <> {en ? 'Method changes inside the window:' : '구간 안 방법 변경:'} {epochs(j.signal_epochs).map((e, i) => <>{i > 0 && ', '}<code>{e}</code>{epochDate(e) && `(${epochDate(e)})`}</>)}.</>
+        )}
+      </p>
+
+      {structRows.length > 0 && (
+        <>
+          <h3>{en ? 'Sector / basket direction calls' : '섹터 · 바스켓 방향 판단'}</h3>
+          <div class="tbl"><table>
+            <thead><tr>{(en ? ['Market', 'Window', 'Calls', 'Hit rate', 'Baseline', 'Gap'] : ['시장', '구간', '판단 수', '적중률', '기준선', '차이']).map((h) => <th>{h}</th>)}</tr></thead>
+            <tbody>
+              {structRows.map((r) => (
+                <tr><td>{MK[r.m]}</td><td>{win(r.window_id)} <span class="dates">{r.start}~{r.end}</span></td>
+                  <td class="num">{Number(r.n).toLocaleString()}</td><td class="num">{pct(r.hit_rate)}</td><td class="num">{pct(r.baseline)}</td>
+                  <td class={`num ${r.edge < 0 ? 'loss' : 'win'}`}>{pp(r.edge)}</td></tr>
+              ))}
+            </tbody>
+          </table></div>
+          {epochs(j.structure_epochs).length > 0 && (
+            <p class="muted small">{en ? 'Method changes inside these windows:' : '구간 안 방법 변경:'} {epochs(j.structure_epochs).map((e, i) => <>{i > 0 && ', '}<code>{e}</code>{epochDate(e) && `(${epochDate(e)})`}</>)}.</p>
+          )}
+        </>
+      )}
+
+      <ul>
+        {j.macro?.cells_total != null && (
+          <li>{en
+            ? <><strong>Macro forecasts</strong> (since {String(j.macro.window ?? '').replace('since_', '')}): of {j.macro.cells_total} cells, {j.macro.edge_cells} beat their baseline and {j.macro.below_baseline_cells} sit below it.</>
+            : <><strong>거시 예측</strong>({String(j.macro.window ?? '').replace('since_', '')} 이후): 셀 {j.macro.cells_total}개 중 기준선을 넘은 셀 {j.macro.edge_cells}개, 기준선 아래 {j.macro.below_baseline_cells}개.</>}</li>
+        )}
+        {pre?.cells?.length > 0 && (
+          <li>{en
+            ? <><strong>Pre-registered test</strong> <code>{pre.id}</code> (registered {String(pre.committed_at ?? '').slice(0, 10)}, before any result was seen): scored only at {pre.checkpoints.join('·')} valid days. Now: {preStatus} (max {preDays} valid days).</>
+            : <><strong>사전 등록 검정</strong> <code>{pre.id}</code>({String(pre.committed_at ?? '').slice(0, 10)} 등록, 결과를 보기 전에 고정): 유효일 {pre.checkpoints.join('·')}일째에만 채점합니다. 현재 {preStatus}(최대 {preDays}일).</>}</li>
+        )}
+        {j.weak_spots?.length > 0 && (
+          <li><strong>{en ? 'Weakest cells' : '가장 약한 셀'}</strong>{en ? ' (worst first, none hidden): ' : '(나쁜 순, 숨김 없음): '}
+            {j.weak_spots.map((w: any) => `${MK[w.market] ?? w.market} ${LAYER[w.layer] ?? w.layer} ${w.interval} ${pct(w.hit_rate)} vs ${pct(w.baseline)}`).join(' · ')}.</li>
+        )}
+      </ul>
+      <p class="muted small">{en
+        ? 'The paper-trading win rate below is the share of simulated trades that closed with a gain; it answers a different question from the direction hit rate above.'
+        : '아래 모의매매 승률은 거래가 이익으로 끝난 비율로, 위의 방향 적중률과는 다른 질문에 답합니다.'}</p>
+    </>
+  )}
+</section>
+
+<style>
+  .judgement h3 { font-size: 16px; font-weight: 600; margin: 22px 0 10px; color: var(--text); }
+  .judgement .lead { font-size: 15px; line-height: 1.7; margin: 10px 0 4px; }
+  .judgement h2 { font-size: 21px; font-weight: 600; margin: 32px 0 12px; color: var(--text); }
+  .judgement table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 10px; }
+  .judgement th, .judgement td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  .judgement thead th { background: var(--panel-bg); color: var(--text); font-weight: 600; white-space: nowrap; }
+  .judgement td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+  .judgement .dates { display: block; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+  .judgement .win { color: #3fb950; } .judgement .loss { color: #f85149; }
+  .judgement p, .judgement li { font-size: 14px; line-height: 1.8; color: var(--text); }
+  .judgement .muted { color: var(--text-muted); } .judgement .small { font-size: 12px; }
+  .judgement ul { margin: 0 0 16px 22px; } .judgement li { margin: 6px 0; }
+  .judgement code { font-family: var(--font-mono); font-size: .92em; background: var(--panel-bg); padding: 2px 6px; border-radius: 4px; }
+  .judgement .tbl { overflow-x: auto; }
+</style>

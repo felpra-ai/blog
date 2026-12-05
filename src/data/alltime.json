@@ -3,11 +3,11 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 161434,
-   "wins": 69722,
-   "losses": 91712,
-   "win_rate": 43.2,
-   "avg_pnl": -0.269,
+   "n": 161784,
+   "wins": 69778,
+   "losses": 92006,
+   "win_rate": 43.1,
+   "avg_pnl": -0.274,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.79
@@ -34,15 +34,15 @@
   }
  },
  "total": {
-  "n": 237141,
-  "wins": 99090,
-  "losses": 138051,
-  "win_rate": 41.8,
+  "n": 237491,
+  "wins": 99146,
+  "losses": 138345,
+  "win_rate": 41.7,
   "profit_factor": 0.79
  },
  "first_day": "2026-06-16",
- "last_day": "2026-12-05",
- "days_operating": 173,
+ "last_day": "2026-12-06",
+ "days_operating": 174,
  "curves": {
   "coin": {
    "dates": [
@@ -218,7 +218,8 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
    ],
    "equity": [
     98.69,
@@ -393,7 +394,8 @@
     56.06,
     54.89,
     54.44,
-    52.91
+    52.41,
+    52.36
    ],
    "benchmark": [
     100.0,
@@ -568,20 +570,21 @@
     81.25,
     73.05,
     71.09,
-    60.72
+    60.04,
+    60.03
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
    "mdd": {
-    "max_dd": -47.09,
-    "current_dd": -47.09,
-    "longest_underwater_days": 173
+    "max_dd": -47.63,
+    "current_dd": -47.64,
+    "longest_underwater_days": 174
    },
    "metrics": {
-    "cum_return": -47.09,
-    "sharpe": -8.34,
-    "sortino": -8.5,
-    "calmar": -1.57
+    "cum_return": -47.64,
+    "sharpe": -8.27,
+    "sortino": -8.39,
+    "calmar": -1.56
    },
    "monthly": [
     {
@@ -610,7 +613,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -5.43
+     "ret": -6.41
     }
    ],
    "bench_monthly": [
@@ -640,7 +643,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -25.16
+     "ret": -26.01
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1560,5 +1563,233 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-05T12:02:12+00:00"
+ "generated_at": "2026-12-05T15:22:44+00:00",
+ "judgement": {
+  "as_of": "2026-12-05",
+  "signal": {
+   "crypto": [
+    {
+     "window_id": "trailing_30d",
+     "start": "2026-11-05",
+     "end": "2026-12-05",
+     "n": 219103,
+     "status": "ok",
+     "hit_rate": 0.389,
+     "baseline": 0.6552,
+     "edge": -0.2662,
+     "skill_status": "no_skill",
+     "anti": true
+    }
+   ],
+   "kr_stock": [
+    {
+     "window_id": "trailing_30d",
+     "start": "2026-11-05",
+     "end": "2026-12-05",
+     "n": 62417,
+     "status": "ok",
+     "hit_rate": 0.5051,
+     "baseline": 0.5188,
+     "edge": -0.0137,
+     "skill_status": "no_skill",
+     "anti": true
+    }
+   ],
+   "us_stock": [
+    {
+     "window_id": "trailing_30d",
+     "start": "2026-11-05",
+     "end": "2026-12-05",
+     "n": 81136,
+     "status": "ok",
+     "hit_rate": 0.4817,
+     "baseline": 0.519,
+     "edge": -0.0373,
+     "skill_status": "no_skill",
+     "anti": false
+    }
+   ]
+  },
+  "signal_window_days": 30,
+  "signal_not_yet": [
+   "all_time",
+   "year_2026",
+   "trailing_90d"
+  ],
+  "signal_epochs": {
+   "trailing_30d": [
+    "signal-session-close-label",
+    "placeholder-rows-excluded"
+   ]
+  },
+  "structure": {
+   "crypto": [
+    {
+     "window_id": "all_time",
+     "start": "2026-05-08",
+     "end": "2026-12-05",
+     "n": 2705,
+     "status": "ok",
+     "hit_rate": 0.4152,
+     "baseline": 0.5335,
+     "edge": -0.1183
+    },
+    {
+     "window_id": "trailing_30d",
+     "start": "2026-11-06",
+     "end": "2026-12-05",
+     "n": 390,
+     "status": "ok",
+     "hit_rate": 0.4282,
+     "baseline": 0.5462,
+     "edge": -0.1179
+    }
+   ],
+   "kr_stock": [
+    {
+     "window_id": "all_time",
+     "start": "2026-04-21",
+     "end": "2026-12-05",
+     "n": 3754,
+     "status": "ok",
+     "hit_rate": 0.3157,
+     "baseline": 0.443,
+     "edge": -0.1273
+    },
+    {
+     "window_id": "trailing_30d",
+     "start": "2026-11-06",
+     "end": "2026-12-05",
+     "n": 540,
+     "status": "ok",
+     "hit_rate": 0.313,
+     "baseline": 0.3907,
+     "edge": -0.0778
+    }
+   ],
+   "us_stock": [
+    {
+     "window_id": "all_time",
+     "start": "2026-04-21",
+     "end": "2026-12-05",
+     "n": 4426,
+     "status": "ok",
+     "hit_rate": 0.3315,
+     "baseline": 0.4272,
+     "edge": -0.0958
+    },
+    {
+     "window_id": "trailing_30d",
+     "start": "2026-11-06",
+     "end": "2026-12-05",
+     "n": 690,
+     "status": "ok",
+     "hit_rate": 0.3333,
+     "baseline": 0.413,
+     "edge": -0.0797
+    }
+   ]
+  },
+  "structure_epochs": {
+   "all_time": [
+    "struct-horizon-fix",
+    "struct-baseline-band",
+    "struct-measure-v2",
+    "struct-split-correction"
+   ],
+   "trailing_30d": [
+    "struct-split-correction"
+   ]
+  },
+  "methodology_epochs": {
+   "signal-session-close-label": "2026-11-16 [kr_stock, us_stock]: The last kr/us session cycle is labeled as the session close.",
+   "placeholder-rows-excluded": "2026-11-20: Identified placeholder-indicator rows are excluded from public figures.",
+   "struct-horizon-fix": "2026-07-28, retroactive: 1w/1M horizon fixed; 1w/1M calls made before 2026-07-28 (2-day horizon) are excluded.",
+   "struct-baseline-band": "2026-09-18 (approx.): Majority-class baseline and skill_pp published; neutral band = p33.",
+   "struct-measure-v2": "2026-10-06: Validation on closed-bar aligned windows with a completeness guard.",
+   "struct-split-correction": "2026-11-18 [crypto, us_stock]: 38 calls scored on split-mixed ETF closes are kept as first resolved."
+  },
+  "prereg": {
+   "id": "signal-skill-prereg-v1",
+   "committed_at": "2026-12-01T08:57:17Z",
+   "checkpoints": [
+    60,
+    120
+   ],
+   "cells": [
+    {
+     "family": "A",
+     "market": "crypto",
+     "status": "not_started",
+     "valid_days": 0
+    },
+    {
+     "family": "A",
+     "market": "kr_stock",
+     "status": "not_started",
+     "valid_days": 0
+    },
+    {
+     "family": "A",
+     "market": "us_stock",
+     "status": "not_started",
+     "valid_days": 0
+    },
+    {
+     "family": "B",
+     "market": "crypto",
+     "status": "not_started",
+     "valid_days": 0
+    },
+    {
+     "family": "B",
+     "market": "kr_stock",
+     "status": "not_started",
+     "valid_days": 0
+    },
+    {
+     "family": "B",
+     "market": "us_stock",
+     "status": "not_started",
+     "valid_days": 0
+    }
+   ]
+  },
+  "weak_spots": [
+   {
+    "layer": "structure",
+    "market": "crypto",
+    "interval": "1w",
+    "n": 55,
+    "hit_rate": 0.1273,
+    "baseline": 0.6727,
+    "edge": -0.5455
+   },
+   {
+    "layer": "signal_24h",
+    "market": "crypto",
+    "interval": "15m",
+    "n": 100292,
+    "hit_rate": 0.3269,
+    "baseline": 0.6792,
+    "edge": -0.3523
+   },
+   {
+    "layer": "signal_24h",
+    "market": "crypto",
+    "interval": "30m",
+    "n": 80776,
+    "hit_rate": 0.3476,
+    "baseline": 0.6728,
+    "edge": -0.3252
+   }
+  ],
+  "macro": {
+   "window": null,
+   "cells_total": null,
+   "edge_cells": 0,
+   "below_baseline_cells": 18
+  },
+  "source": "FELPRA MCP get_system_card · get_prediction_accuracy"
+ }
 }
