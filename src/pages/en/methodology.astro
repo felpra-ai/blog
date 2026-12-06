@@ -138,6 +138,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <a href="/en/corrections/">corrections</a>; original URLs never change.</li>
     </ul>
 
+    <h2 id="menus">6. Reading the blocks in each section</h2>
+
+    <h3 id="spotlight">Volume surge (Spotlight)</h3>
+    <ul>
+      <li><strong>What gets picked</strong>: among the symbols our engine trades, those whose average volume over the
+        last 3 trading days is at least 1.5× their prior average, ranked by that multiple, up to 12 (at least 6 daily
+        bars within 16 calendar days, and a latest bar within 4 days of the market's latest bar).</li>
+      <li><strong>A volume surge signals attention, not direction.</strong> It shows up on rising and falling names
+        alike, so the table's moves are mixed and the list is not a list of buy candidates. This explanation lives here
+        once; each post links to it, and the post's narrative covers only that week's names and numbers.</li>
+      <li><strong>Sector column</strong>: shown only when the source has sector values. Korean names have none in the
+        source (symbol reference data), so the column is dropped; when only some names are missing it says
+        "no source" rather than leaving a blank or a dash.</li>
+      <li>Applied from the 2026-12-07 US spotlight. Past posts stay as published.</li>
+    </ul>
+
+    <h3 id="what-changed">"What changed since yesterday" at the top of each market read</h3>
+    <ul>
+      <li>Copied from the FELPRA MCP <code>get_regime_changes</code> response: target, previous → current state, first
+        seen, confirmation time, and how often the same change held 3+ days before. The blog computes none of it.</li>
+      <li>A new state is confirmed only after it holds for 2 daily snapshots (the last value of each UTC day), 3 for
+        groups, so it lags intraday moves by design and confirmation times fall on UTC midnight.</li>
+      <li><strong>What is included</strong>: confirmations after the ones the previous market read carried, up to the
+        latest confirmation at writing time. The same change never appears two days running, and a read that follows a
+        weekend is titled "What changed since the last read". With nothing new it says so in one line.</li>
+      <li><strong>Re-checking</strong>: a source line under the block (tool · arguments · as_of · MCP version ·
+        confirmation span) and the post's <code>metrics.changes_*</code> frontmatter keys record the query. If the MCP
+        response is missing or the feed is stale, the block is left out entirely.</li>
+      <li>The hold rate is a state-persistence rate, not a hit rate of market direction; below 10 past cases it reads
+        "insufficient sample".</li>
+      <li>Applied from the 2026-12-06 Korea market read. The regime table and desk panel below it are unchanged. Past
+        posts stay as published.</li>
+    </ul>
+
     <hr />
     <p class="muted small">
       <strong>Disclaimer:</strong> FELPRA figures are paper-trading research, not investment advice.
