@@ -152,6 +152,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         source (symbol reference data), so the column is dropped; when only some names are missing it says
         "no source" rather than leaving a blank or a dash.</li>
       <li>Applied from the 2026-12-12 Korea spotlight (US: 12-13). Past posts stay as published.</li>
+      <li><strong>FELPRA regime column</strong>: for each name, the <code>self.signal.combined.regime_label</code> value
+        from FELPRA MCP <code>get_symbol_context</code>, queried at publish time and copied as is (with a plain-words
+        gloss). It is a 7-stage position of a composite indicator score within the symbol's own recent bars — a relative
+        position, not an up/down call. A source line under the table gives the tool, arguments, bar time per name and
+        MCP version. A name the lookup misses reads "n/a"; if every lookup fails the column is dropped.</li>
+      <li><strong>Signal scores are not published.</strong> The same response carries a score, but scores have no proven
+        hit-rate edge yet (MCP score exposure policy) and this blog does not publish trading logic.</li>
+      <li><strong>Last round, revisited</strong>: the next round (about 5 trading days later) shows last round's names
+        with their regime <em>then</em> (recorded when that post was published) and <em>now</em> (the same tool queried
+        again). Both are MCP values; if either is missing it reads "untrackable". Bad outcomes are shown as they are.
+        <strong>Price moves are not shown</strong> — the MCP does not provide them, so the blog would have to compute
+        them.</li>
+      <li><strong>"since %" on returning names</strong>: this close vs the close at the last appearance — not an MCP
+        value but computed by the blog from closing prices it keeps. The post says so.</li>
+      <li>Applied: regime column and the "since %" label from the 2026-12-12 Korea spotlight (US 12-13); the revisit block
+        from the next round after regimes were first recorded, 12-19 Korea (US 12-20).</li>
     </ul>
 
     <h3 id="what-changed">"What changed since yesterday" at the top of each market read</h3>
@@ -170,6 +186,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         "insufficient sample".</li>
       <li>Applied from the 2026-12-06 Korea market read. The regime table and desk panel below it are unchanged. Past
         posts stay as published.</li>
+    </ul>
+
+    <h3 id="daily-call">"Today's call" in each market read, graded the next day</h3>
+    <ul>
+      <li><strong>The call is not written by the model.</strong> A fixed rule takes FELPRA MCP
+        <code>get_market_context</code> → <code>self.structure_regime.regime</code> (the market's structure state on the
+        daily snapshot) and states one call: it stays the same on the next daily snapshot.</li>
+      <li><strong>Invalidated if</strong>: the same field on the next snapshot has any other value. No narrative
+        conditions.</li>
+      <li><strong>Grading</strong>: the first line of the next market read re-queries the same tool and field and applies
+        the rule — same on a new snapshot = held, different = invalidated. If the snapshot date has not moved (weekend,
+        holiday, feed delay) or the lookup fails, it reads "undecidable", with the reason, never hidden.</li>
+      <li><strong>Base rate</strong>: if <code>get_regime_changes</code> has a confirmed change of that market into the
+        same state, its persistence rate (an MCP value) is copied; otherwise the post says there is none to quote. The blog
+        does not make one up.</li>
+      <li>Machine-readable: frontmatter <code>metrics.claim_*</code> (today's call) and <code>metrics.prev_claim_*</code>
+        (yesterday's grade). A cumulative hit-count page is left until at least 4 weeks have accumulated.</li>
+      <li>Applied from the 2026-12-07 US market read (the first grade comes with each market's second post).</li>
+    </ul>
+
+    <h3 id="calibration">Weekly track record: "signal direction hits by confidence bucket"</h3>
+    <ul>
+      <li>Copies, per market, FELPRA MCP <code>get_signal_calibration</code> →
+        <code>all_intervals_excluding_withheld</code> (the aggregate the MCP names as the one to cite). Both confidence
+        definitions are shown: v1 (the value on each signal row, what <code>get_signals</code> serves) and v2
+        (outcome-based, promoted 2026-08-20, used in the trade wait-gate).</li>
+      <li><strong>This is not a win rate by trade score.</strong> Direction is judged on the price change from the signal
+        to a moment 30 minutes to 6.5 hours later; the table shows whether the confidence number ranks signals. It is a
+        rolling 30-day window, so week-to-week changes are small by construction.</li>
+      <li><strong>Insufficient sample</strong>: per-interval status is copied by name from MCP <code>quality.status</code>;
+        bucket cells, which carry no MCP status, read "insufficient sample" below n=100 and are not interpreted.</li>
+      <li>Two retrospective lines: the lowest-hit bucket (n≥100) and the bucket that moved most since the last record (both
+        values side by side). The last record is the MCP values stored at publish time.</li>
+      <li>Applied from the 2026-12-07 weekly track record. Not in daily posts.</li>
     </ul>
 
     <hr />
