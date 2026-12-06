@@ -124,8 +124,8 @@ const LAYER: Record<string, string> = en ? { signal_24h: 'signal', structure: 's
       <ul>
         {j.macro?.cells_total != null && (
           <li>{en
-            ? <><strong>Macro forecasts</strong> (since {String(j.macro.window ?? '').replace('since_', '')}): of {j.macro.cells_total} cells, {j.macro.edge_cells} beat their baseline and {j.macro.below_baseline_cells} sit below it.</>
-            : <><strong>거시 예측</strong>({String(j.macro.window ?? '').replace('since_', '')} 이후): 셀 {j.macro.cells_total}개 중 기준선을 넘은 셀 {j.macro.edge_cells}개, 기준선 아래 {j.macro.below_baseline_cells}개.</>}</li>
+            ? <><strong>Macro forecasts</strong> (since {String(j.macro.window ?? '').replace('since_', '')}): of {j.macro.cells_total} cells, {j.macro.edge_cells} beat their baseline and {j.macro.below_baseline_cells} are anti-predictive (skill confidence interval entirely below zero).</>
+            : <><strong>거시 예측</strong>({String(j.macro.window ?? '').replace('since_', '')} 이후): 셀 {j.macro.cells_total}개 중 기준선을 넘은 셀 {j.macro.edge_cells}개, 기준선보다 확실히 나쁜 셀(anti-predictive, skill 신뢰구간 전체가 0 아래) {j.macro.below_baseline_cells}개.</>}</li>
         )}
         {pre?.cells?.length > 0 && (
           <li>{en
