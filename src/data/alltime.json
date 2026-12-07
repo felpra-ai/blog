@@ -3,11 +3,11 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 163213,
-   "wins": 70700,
-   "losses": 92513,
+   "n": 163574,
+   "wins": 70902,
+   "losses": 92672,
    "win_rate": 43.3,
-   "avg_pnl": -0.261,
+   "avg_pnl": -0.259,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.8
@@ -34,9 +34,9 @@
   }
  },
  "total": {
-  "n": 238920,
-  "wins": 100068,
-  "losses": 138852,
+  "n": 239281,
+  "wins": 100270,
+  "losses": 139011,
   "win_rate": 41.9,
   "profit_factor": 0.8
  },
@@ -397,7 +397,7 @@
     54.44,
     52.41,
     53.19,
-    53.37
+    53.5
    ],
    "benchmark": [
     100.0,
@@ -574,19 +574,19 @@
     71.09,
     60.04,
     64.04,
-    64.38
+    66.15
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
    "mdd": {
     "max_dd": -47.59,
-    "current_dd": -46.63,
+    "current_dd": -46.5,
     "longest_underwater_days": 175
    },
    "metrics": {
-    "cum_return": -46.63,
-    "sharpe": -7.87,
-    "sortino": -8.12,
+    "cum_return": -46.5,
+    "sharpe": -7.83,
+    "sortino": -8.08,
     "calmar": -1.53
    },
    "monthly": [
@@ -616,7 +616,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -4.62
+     "ret": -4.38
     }
    ],
    "bench_monthly": [
@@ -646,7 +646,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -20.65
+     "ret": -18.47
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1566,20 +1566,20 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-07T00:05:55+00:00",
+ "generated_at": "2026-12-07T08:00:54+00:00",
  "judgement": {
   "as_of": "2026-12-07",
   "signal": {
    "crypto": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-06",
-     "end": "2026-12-06",
-     "n": 224670,
+     "start": "2026-11-07",
+     "end": "2026-12-07",
+     "n": 226111,
      "status": "ok",
-     "hit_rate": 0.375,
-     "baseline": 0.6706,
-     "edge": -0.2956,
+     "hit_rate": 0.3872,
+     "baseline": 0.655,
+     "edge": -0.2678,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1587,29 +1587,29 @@
    "kr_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-06",
-     "end": "2026-12-06",
-     "n": 58553,
+     "start": "2026-11-07",
+     "end": "2026-12-07",
+     "n": 57630,
      "status": "ok",
-     "hit_rate": 0.5198,
-     "baseline": 0.5419,
-     "edge": -0.0221,
+     "hit_rate": 0.5263,
+     "baseline": 0.5485,
+     "edge": -0.0222,
      "skill_status": "no_skill",
-     "anti": true
+     "anti": false
     }
    ],
    "us_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-06",
-     "end": "2026-12-06",
-     "n": 76521,
+     "start": "2026-11-07",
+     "end": "2026-12-07",
+     "n": 73339,
      "status": "ok",
-     "hit_rate": 0.4885,
-     "baseline": 0.5089,
-     "edge": -0.0204,
+     "hit_rate": 0.4785,
+     "baseline": 0.5204,
+     "edge": -0.042,
      "skill_status": "no_skill",
-     "anti": false
+     "anti": true
     }
    ]
   },
@@ -1631,21 +1631,21 @@
      "window_id": "all_time",
      "start": "2026-05-08",
      "end": "2026-12-07",
-     "n": 2715,
+     "n": 2725,
      "status": "ok",
-     "hit_rate": 0.4136,
-     "baseline": 0.5352,
-     "edge": -0.1215
+     "hit_rate": 0.4125,
+     "baseline": 0.5365,
+     "edge": -0.124
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-08",
      "end": "2026-12-07",
-     "n": 369,
+     "n": 379,
      "status": "ok",
-     "hit_rate": 0.4201,
-     "baseline": 0.5691,
-     "edge": -0.1491
+     "hit_rate": 0.4116,
+     "baseline": 0.5778,
+     "edge": -0.1662
     }
    ],
    "kr_stock": [
@@ -1653,21 +1653,21 @@
      "window_id": "all_time",
      "start": "2026-04-21",
      "end": "2026-12-07",
-     "n": 3754,
+     "n": 3790,
      "status": "ok",
-     "hit_rate": 0.3157,
-     "baseline": 0.443,
-     "edge": -0.1273
+     "hit_rate": 0.314,
+     "baseline": 0.4451,
+     "edge": -0.1311
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-08",
      "end": "2026-12-07",
-     "n": 522,
+     "n": 558,
      "status": "ok",
-     "hit_rate": 0.3218,
-     "baseline": 0.3946,
-     "edge": -0.0728
+     "hit_rate": 0.31,
+     "baseline": 0.4122,
+     "edge": -0.1022
     }
    ],
    "us_stock": [
@@ -1772,19 +1772,19 @@
     "layer": "signal_24h",
     "market": "crypto",
     "interval": "15m",
-    "n": 102783,
-    "hit_rate": 0.3158,
-    "baseline": 0.6914,
-    "edge": -0.3755
+    "n": 102140,
+    "hit_rate": 0.3285,
+    "baseline": 0.6781,
+    "edge": -0.3496
    },
    {
     "layer": "signal_24h",
     "market": "crypto",
     "interval": "30m",
-    "n": 82713,
-    "hit_rate": 0.3411,
-    "baseline": 0.6838,
-    "edge": -0.3427
+    "n": 82766,
+    "hit_rate": 0.3533,
+    "baseline": 0.6681,
+    "edge": -0.3147
    }
   ],
   "macro": {
