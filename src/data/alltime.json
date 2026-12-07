@@ -3,9 +3,9 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 163178,
-   "wins": 70682,
-   "losses": 92496,
+   "n": 163213,
+   "wins": 70700,
+   "losses": 92513,
    "win_rate": 43.3,
    "avg_pnl": -0.261,
    "best": 185.07,
@@ -34,9 +34,9 @@
   }
  },
  "total": {
-  "n": 238885,
-  "wins": 100050,
-  "losses": 138835,
+  "n": 238920,
+  "wins": 100068,
+  "losses": 138852,
   "win_rate": 41.9,
   "profit_factor": 0.8
  },
@@ -574,7 +574,7 @@
     71.09,
     60.04,
     64.04,
-    63.66
+    64.38
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
@@ -585,7 +585,7 @@
    },
    "metrics": {
     "cum_return": -46.63,
-    "sharpe": -7.88,
+    "sharpe": -7.87,
     "sortino": -8.12,
     "calmar": -1.53
    },
@@ -646,7 +646,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -21.53
+     "ret": -20.65
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1566,9 +1566,9 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-06T23:03:53+00:00",
+ "generated_at": "2026-12-07T00:05:55+00:00",
  "judgement": {
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "signal": {
    "crypto": [
     {
@@ -1630,7 +1630,7 @@
     {
      "window_id": "all_time",
      "start": "2026-05-08",
-     "end": "2026-12-06",
+     "end": "2026-12-07",
      "n": 2715,
      "status": "ok",
      "hit_rate": 0.4136,
@@ -1639,20 +1639,20 @@
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-07",
-     "end": "2026-12-06",
-     "n": 379,
+     "start": "2026-11-08",
+     "end": "2026-12-07",
+     "n": 369,
      "status": "ok",
-     "hit_rate": 0.4301,
-     "baseline": 0.5752,
-     "edge": -0.1451
+     "hit_rate": 0.4201,
+     "baseline": 0.5691,
+     "edge": -0.1491
     }
    ],
    "kr_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-06",
+     "end": "2026-12-07",
      "n": 3754,
      "status": "ok",
      "hit_rate": 0.3157,
@@ -1661,8 +1661,8 @@
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-07",
-     "end": "2026-12-06",
+     "start": "2026-11-08",
+     "end": "2026-12-07",
      "n": 522,
      "status": "ok",
      "hit_rate": 0.3218,
@@ -1674,7 +1674,7 @@
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-06",
+     "end": "2026-12-07",
      "n": 4426,
      "status": "ok",
      "hit_rate": 0.3315,
@@ -1683,8 +1683,8 @@
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-07",
-     "end": "2026-12-06",
+     "start": "2026-11-08",
+     "end": "2026-12-07",
      "n": 667,
      "status": "ok",
      "hit_rate": 0.3313,
