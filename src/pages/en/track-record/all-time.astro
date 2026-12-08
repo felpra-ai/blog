@@ -121,7 +121,7 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
     </table>
     <p class="muted small">Window: {stats.public_record_start} ~ {stats.last_day} · refreshed {stats.generated_at} (recomputed every publish cycle)</p>
 
-    <!-- 12-08 short ledger (synthetic) — Mac mini short_book display contract. Notice only until a public aggregate exists. Never added to the long figures. -->
+    {/* 12-08 short ledger (synthetic) — Mac mini short_book display contract. Notice only until a public aggregate exists. Never added to the long figures. */}
     <h2>Short ledger (synthetic) — separate from the figures above</h2>
     {anyPublic((stats as any).short) ? (
       <>

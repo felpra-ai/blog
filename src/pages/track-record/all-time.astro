@@ -122,7 +122,7 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
     </table>
     <p class="muted small">기준: {stats.public_record_start} ~ {stats.last_day} · 갱신 {stats.generated_at} (발행 사이클마다 자동 재계산)</p>
 
-    <!-- 12-08 숏 장부(합성) 별도 섹션 — 맥미니 short_book 표시 계약. 공개 집계 전에는 안내만(수치 없음). 위 롱 수치와 더하지 않는다. -->
+    {/* 12-08 숏 장부(합성) 별도 섹션 — 맥미니 short_book 표시 계약. 공개 집계 전에는 안내만(수치 없음). 위 롱 수치와 더하지 않는다. */}
     <h2>숏 장부 (합성) — 위 수치와 별도</h2>
     {anyPublic((stats as any).short) ? (
       <>
