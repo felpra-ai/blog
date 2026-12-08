@@ -5,6 +5,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JudgementRecord from '../../components/JudgementRecord.astro';
 import stats from '../../data/alltime.json';
+import { SHORT_KEYS, anyPublic, shortMarkets, shortRow } from '../../lib/shortLedger';
 
 const MK: Record<string, string> = { coin: '코인 (Crypto)', kr: '국장 (KR)', us: '미장 (US)' };
 const pf = (v: number | null) => (v === null || v === undefined ? '—' : v.toFixed(2));
@@ -121,6 +122,27 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
     </table>
     <p class="muted small">기준: {stats.public_record_start} ~ {stats.last_day} · 갱신 {stats.generated_at} (발행 사이클마다 자동 재계산)</p>
 
+    <!-- 12-08 숏 장부(합성) 별도 섹션 — 맥미니 short_book 표시 계약. 공개 집계 전에는 안내만(수치 없음). 위 롱 수치와 더하지 않는다. -->
+    <h2>숏 장부 (합성) — 위 수치와 별도</h2>
+    {anyPublic((stats as any).short) ? (
+      <>
+        <table>
+          <thead><tr><th>시장</th><th>마감</th><th>승률</th><th>손익비</th><th>PF</th></tr></thead>
+          <tbody>
+            {SHORT_KEYS.map((k) => (
+              <tr><td>{MK[k]}</td>{shortRow(shortMarkets((stats as any).short)[k], 'ko').map((v) => <td>{v}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted small">현물로는 집행할 수 없는 합성 모의 장부의 공개 집계입니다 — 마감 거래만, 개별 거래 · 미청산 포지션 없음.
+          위 롱 수치와 따로 계산하며 더하지 않습니다. 표시 계약 <code>{(stats as any).short?.contract}</code></p>
+      </>
+    ) : (
+      <p class="short-pending">준비 중입니다. 숏 장부(현물로는 집행할 수 없는 합성 모의 장부)의 공식 공개 집계가 아직
+        연결되지 않았습니다. 연결되면 롱 기록과 같은 기간 · 같은 기준(마감 거래만)으로 이 자리에 자동으로 채워집니다.
+        그 전까지는 수치나 개별 거래를 싣지 않으며, 위 롱 수치는 그대로입니다.</p>
+    )}
+
     <h2>자본 모델 — 이 곡선이 계산되는 방식</h2>
     <p>
       페이퍼 엔진은 실제 자본 풀 없이 거래하므로, 자본 곡선은 <strong>합성 고정 북 모델</strong>로
@@ -201,4 +223,5 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
   a { color: var(--amber); }
   .lt { margin-left: 10px; font-size: 11px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); letter-spacing: .5px; }
   hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0 16px; }
+  .short-pending { border: 1px dashed var(--border); border-radius: var(--radius-md, 10px); padding: 14px 16px; background: var(--panel-bg); }
 </style>
