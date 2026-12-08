@@ -5,6 +5,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import JudgementRecord from '../../../components/JudgementRecord.astro';
 import stats from '../../../data/alltime.json';
+import { SHORT_KEYS, anyPublic, shortMarkets, shortRow } from '../../../lib/shortLedger';
 
 const MK: Record<string, string> = { coin: 'Crypto', kr: 'Korea (KR)', us: 'US' };
 const pf = (v: number | null) => (v === null || v === undefined ? '—' : v.toFixed(2));
@@ -120,6 +121,29 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
     </table>
     <p class="muted small">Window: {stats.public_record_start} ~ {stats.last_day} · refreshed {stats.generated_at} (recomputed every publish cycle)</p>
 
+    <!-- 12-08 short ledger (synthetic) — Mac mini short_book display contract. Notice only until a public aggregate exists. Never added to the long figures. -->
+    <h2>Short ledger (synthetic) — separate from the figures above</h2>
+    {anyPublic((stats as any).short) ? (
+      <>
+        <table>
+          <thead><tr><th>Market</th><th>Closed</th><th>Win rate</th><th>Payoff ratio</th><th>PF</th></tr></thead>
+          <tbody>
+            {SHORT_KEYS.map((k) => (
+              <tr><td>{MK[k]}</td>{shortRow(shortMarkets((stats as any).short)[k], 'en').map((v) => <td>{v}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted small">Public aggregate of a synthetic paper ledger that cannot be executed in the spot market — closed
+          trades only, no individual trades or open positions. Computed separately from the long figures above and never added
+          to them. Display contract <code>{(stats as any).short?.contract}</code></p>
+      </>
+    ) : (
+      <p class="short-pending">Coming soon. The official public aggregate for the short ledger (a synthetic paper ledger that
+        cannot be executed in the spot market) is not connected yet. Once it is, this section fills in automatically — same
+        window and basis as the long record, closed trades only. Until then no figures and no individual trades are shown,
+        and the long figures above are unchanged.</p>
+    )}
+
     <h2>The capital model — how these curves are computed</h2>
     <p>
       The paper engine trades without a real capital pool, so equity is computed with a
@@ -201,4 +225,5 @@ const bret = (c: any, mo: string) => c.bench_monthly.find((x: any) => x.month ==
   a { color: var(--amber); }
   .lt { margin-left: 10px; font-size: 11px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); letter-spacing: .5px; }
   hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0 16px; }
+  .short-pending { border: 1px dashed var(--border); border-radius: var(--radius-md, 10px); padding: 14px 16px; background: var(--panel-bg); }
 </style>

@@ -67,6 +67,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       numbers, not a grade. Current figures:
       <a href="/en/track-record/all-time/">all-time track record</a>.
     </p>
+    <h3 id="long-short">Long | Short tabs in journals</h3>
+    <p>
+      From posts published 2026-12-09 on, each journal opens with a <strong>long vs short comparison</strong> (closed
+      trades, win rate, payoff ratio, profit factor) and a short recap, followed by Long trades | Short trades tabs. The
+      Long tab is the default and holds the journal exactly as before (metrics, review, notable trades, full CSV). The
+      short side is a <strong>synthetic paper ledger</strong> that cannot be executed in the spot market. Until an
+      official public aggregate is connected it shows a "coming soon" notice only — no figures, no individual trades.
+      Once connected it shows values computed separately over the same window, closed trades only, never added to the
+      long figures. The recap sentences are not written by the model; fixed rules build them from the table. Up/down
+      prediction hit rates are not trading results and live in the <a href="#judgement">judgment record</a>. The
+      <a href="/en/track-record/all-time/">all-time track record</a> has a separate short-ledger section in the same
+      state (existing figures unchanged).
+    </p>
     <h3 id="judgement">The judgment record — shown before P&amp;L</h3>
     <p>
       From 2026-12-06 the weekly track record and the <a href="/en/track-record/all-time/">all-time track record</a>
