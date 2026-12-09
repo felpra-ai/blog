@@ -219,6 +219,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <li>Applied from the 2026-12-07 US market read (the first grade comes with each market's second post).</li>
     </ul>
 
+    <h3 id="turnover">"Turnover flow" in each market read — temperature and sector shares</h3>
+    <ul>
+      <li><strong>Temperature</strong>: the market's turnover on its last completed trading day ÷ its average over the
+        previous 20 trading days, measured on one fixed basket (symbols FELPRA paper-trades with complete data on all
+        21 days).</li>
+      <li><strong>Sector shares</strong>: that day's turnover taken as 100%, each sector's share compared with its share
+        over the previous 20 days, in percentage points. Symbols without a classification sit in "Unclassified".</li>
+      <li><strong>Not net money flow.</strong> Turnover counts both sides of every trade, so a bigger share means trading
+        got busier there. Like the Spotlight, it is an attention gauge, not a pick list.</li>
+      <li><strong>Source</strong>: Korea and US use regular-session turnover summed from 30-minute bars (after-hours and
+        block trades excluded) — the newest daily bar is provisional, so every day is measured the same way. Crypto
+        uses Bithumb KRW-market daily bars (KST day, the day in progress excluded). Days with collection gaps are not
+        counted as trading days.</li>
+      <li>Markets are never added together or converted between currencies. Machine-readable: frontmatter
+        <code>metrics.turnover_*</code>; the three-market page (<a href="/en/market/compare/">/en/market/compare/</a>)
+        copies these values.</li>
+      <li>Applies from the market reads published on 2026-12-10. Earlier posts are left as they were.</li>
+    </ul>
+
     <h3 id="calibration">Weekly track record: "signal direction hits by confidence bucket"</h3>
     <ul>
       <li>Copies, per market, FELPRA MCP <code>get_signal_calibration</code> →

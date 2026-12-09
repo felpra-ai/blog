@@ -23,6 +23,7 @@ const T = en ? {
   item: 'Item', secRead: 'Market read', secJournal: 'Trading journal (paper)',
   post: 'Post (data day · published)', regime: 'Regime (at a glance)', bullbear: 'Bull / bear share', trend: 'Trend',
   structure: 'Market structure state (today\'s call)', prev: 'Yesterday\'s call graded', strong: 'Strong sectors', weak: 'Weak sectors', dom: 'Dominance (crypto only)',
+  secFlow: 'Turnover flow (not net money flow)', temp: 'Turnover vs. prior 20-day average', tUp: 'Sector share up', tDown: 'Sector share down', tNot: (s: string) => (s === 'insufficient' ? 'baseline too short' : 'source lookup failed'),
   jpost: 'Journal (data day)', n: 'Closed trades', win: 'Win rate', pf: 'Profit factor', rr: 'Payoff ratio',
   none: 'n/a', noClaim: 'no call this edition', noPrev: 'nothing to grade', noPost: 'no post yet',
   verdict: { hit: 'Held', invalidated: 'Invalidated', undecidable: 'Undecidable' } as Record<string, string>,
@@ -34,6 +35,7 @@ const T = en ? {
     '"Regime (at a glance)" and "market structure state" are different fields. The first sums up per-symbol regimes as bull/bear shares; the second is the MCP\'s structure reading for the market as a whole and is the value the daily call is graded on. They can disagree.',
     'Journal figures are each market\'s closed paper trades over its own latest one-day window. The three markets close at different times, so the windows do not line up even on the same date. The figures are never added together.',
     'Sector names follow each market\'s own classification, so they are not comparable one-to-one across markets.',
+    'Turnover flow is copied from each market read: the last completed trading day vs. that market\'s own previous 20 trading days, on a fixed basket of the symbols FELPRA paper-trades. Turnover counts both sides of every trade, so it shows where trading got busier — not net money in or out. Markets are not added together or converted between currencies.',
     'An "n/a" cell means the source post did not carry that value (for example an MCP lookup failed that day). It is not filled from anywhere else.',
   ],
   more: 'Each market\'s full read and journal are linked in the table. Method: ',
@@ -46,6 +48,7 @@ const T = en ? {
   item: '항목', secRead: '시황', secJournal: '매매일지 (모의매매)',
   post: '글 (데이터 기준일 · 발행)', regime: '국면 (레짐 한눈에)', bullbear: '강세 / 약세 비율', trend: '추세',
   structure: '시장 구조 상태 (오늘의 판단)', prev: '전일 판단 채점', strong: '강세 섹터', weak: '약세 섹터', dom: '도미넌스 (코인만)',
+  secFlow: '거래대금 흐름 (돈의 순유입 아님)', temp: '거래대금 온도 (직전 20거래일 평균 대비)', tUp: '비중 늘어난 섹터', tDown: '비중 줄어든 섹터', tNot: (s: string) => (s === 'insufficient' ? '기준 기간 부족' : '원천 조회 실패'),
   jpost: '매매일지 (데이터 기준일)', n: '마감 건수', win: '승률', pf: '프로핏팩터', rr: '손익비',
   none: '값 없음', noClaim: '이 회차엔 판단 없음', noPrev: '채점할 판단 없음', noPost: '아직 글 없음',
   verdict: { hit: '적중', invalidated: '무효', undecidable: '판정 불가' } as Record<string, string>,
@@ -57,6 +60,7 @@ const T = en ? {
     "'국면(레짐 한눈에)'과 '시장 구조 상태'는 다른 칸입니다. 앞의 것은 종목별 레짐을 모아 강세·약세 비율로 요약한 값이고, 뒤의 것은 MCP 가 시장 전체에 매기는 구조 분석 값으로 매일의 판단이 이 값으로 채점됩니다. 둘이 다를 수 있습니다.",
     '매매일지 수치는 시장마다 가장 최근 하루치 마감 모의 거래입니다. 세 시장의 마감 시각이 달라 같은 날짜라도 집계 창이 겹치지 않으며, 세 시장을 더하지 않습니다.',
     '섹터 이름은 시장마다 자기 분류를 따르므로 시장끼리 일대일로 견줄 수 없습니다.',
+    '거래대금 흐름은 각 시황 글에서 옮깁니다 — 그 시장의 마지막 완결 거래일을 자기 직전 20거래일과 비교한 값이고, FELPRA 가 모의매매하는 고정 종목 묶음 기준입니다. 거래대금은 사고판 양쪽이 같이 잡히는 양이라 거래가 어디서 활발해졌는지를 보여 줄 뿐, 돈이 들어오고 나간 양이 아닙니다. 세 시장을 더하거나 통화를 환산하지 않습니다.',
     "'값 없음'은 원래 글에 그 값이 없었다는 뜻입니다(예: 그날 MCP 조회 실패). 다른 곳에서 가져와 채우지 않습니다.",
   ],
   more: '시장별 전체 글과 매매일지는 표 안 링크로 이어집니다. 기록 방식: ',
@@ -94,6 +98,17 @@ const readRows: Row[] = [
   { k: T.weak, v: (c) => sectorCell(c, 'weak') },
   ...(hasDom ? [{ k: T.dom, v: (c: MarketCol) => (c.sectors ? c.sectors.dominance ?? '—' : null) }] : []),
 ];
+const tv = (c: MarketCol) => (c.turnover?.status === 'ok' ? c.turnover : null);
+const flowRows: Row[] = [
+  { k: T.temp, v: (c) => {
+      if (!c.turnover) return null;
+      const t = tv(c);
+      if (!t) return T.tNot(c.turnover.status);
+      return t.ratio === null ? null : `${t.ratio.toFixed(2)}${en ? '×' : '배'} · ${t.date ?? ''}`;
+    }, cls: 'num' },
+  { k: T.tUp, v: (c) => tv(c)?.up ?? null },
+  { k: T.tDown, v: (c) => tv(c)?.down ?? null },
+];
 const journalRows: Row[] = [
   { k: T.n, v: (c) => (c.journal?.n == null ? null : c.journal.n.toLocaleString(en ? 'en-US' : 'ko-KR')), cls: 'num' },
   { k: T.win, v: (c) => pct(c.journal?.winRate ?? null), cls: 'num' },
@@ -124,6 +139,13 @@ const lk = (href: string) => href;
             {cols.map((c) => <td>{c.post ? <a href={lk(c.post.href)}>{c.post.asOf}<span class="pub"> · {c.post.published}</span></a> : <span class="na">{T.noPost}</span>}</td>)}
           </tr>
           {readRows.map((r) => (
+            <tr>
+              <th scope="row">{r.k}</th>
+              {cols.map((c) => { const v = r.v(c); return <td class={r.cls}>{v ?? <span class="na">{T.none}</span>}</td>; })}
+            </tr>
+          ))}
+          <tr class="sec"><th colspan={cols.length + 1}><span>{T.secFlow}</span></th></tr>
+          {flowRows.map((r) => (
             <tr>
               <th scope="row">{r.k}</th>
               {cols.map((c) => { const v = r.v(c); return <td class={r.cls}>{v ?? <span class="na">{T.none}</span>}</td>; })}

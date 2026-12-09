@@ -29,6 +29,8 @@ export interface MarketCol {
   prev: { verdict: string; reason: string | null } | null;
   sectors: Sectors | null;
   journal: { href: string; asOf: string; n: number | null; winRate: number | null; pf: number | null; payoff: number | null } | null;
+  /** 거래대금 흐름(12-10 발행분부터) — frontmatter turnover_*. 키가 없는 글(그 전 글)이면 null. */
+  turnover: { status: string; date: string | null; ratio: number | null; up: string | null; down: string | null } | null;
 }
 export interface CompareData { cols: MarketCol[]; macro: { rows: GlanceRow[]; from: Mkt; asOf: string; href: string } | null }
 
@@ -113,6 +115,10 @@ export async function compareData(lang: Lang): Promise<CompareData> {
       claimId: str(fm.claim_id),
       prev: verdict ? { verdict, reason: str(fm.prev_claim_reason) } : null,
       sectors: p ? parseSectors(p.body) : null,
+      turnover: str(fm.turnover_status) ? {
+        status: str(fm.turnover_status)!, date: str(fm.turnover_date), ratio: num(fm.turnover_ratio_20d),
+        up: str(fm.turnover_up), down: str(fm.turnover_down),
+      } : null,
       journal: j ? {
         href: `/journal/${j.slug}/`, asOf: day(j.data.data_as_of ?? j.data.date),
         n: num(jm.closed_trades), winRate: num(jm.win_rate_pct), pf: num(jm.profit_factor), payoff: num(jm.payoff_ratio),
