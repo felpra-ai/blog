@@ -61,6 +61,7 @@ ${latest.join('\n')}
 
 ## Verify the record
 
+- [Three markets side by side](${SITE}/en/market/compare/): crypto, Korea and US in one table — each column copies the latest market read and trading journal of that market (regime at a glance, bull/bear share, trend, market structure call and its grading, sectors, closed trades, win rate, payoff ratio, profit factor) with its own data day and publish time. Nothing recomputed, ranked or summed; missing values stay "n/a". Korean: ${SITE}/market/compare/
 - [All-time track record](${SITE}/en/track-record/all-time/): the judgment record first (same fields as the weekly post, fixed windows, all_time first), then every closed paper trade since public attestation began (All — includes exploration trades).
 - [Methodology](${SITE}/en/methodology/): fill model, fees, reporting windows, known biases, and why paper trading is a lab book (books: exploit = live-eligible entries, explore = paper-only exploration entries, legacy = before tagging).
 - [Corrections](${SITE}/en/corrections/): defects found in the record and how they were fixed.

@@ -32,6 +32,8 @@ const koPath = en ? Astro.url.pathname.replace(/^\/en/, '') : Astro.url.pathname
 const koHref = new URL(koPath, Astro.site).href;
 const enHref = new URL('/en' + koPath, Astro.site).href;
 const lab = T.lab ? { href: `${en ? '/en' : ''}/methodology/#lab-book`, label: en ? 'Why it is a lab book →' : '실험 장부란 →' } : null;
+// 12-09 세 시장 비교 — 시황 목록 머리에서 들어간다.
+const compare = col === 'market' ? { href: `${en ? '/en' : ''}/market/compare/`, label: en ? 'Three markets side by side →' : '세 시장 한눈에 비교 →' } : null;
 const allTime = col === 'track-record' ? { href: `${en ? '/en' : ''}/track-record/all-time/`, label: en ? 'All-time record →' : '전체 기간 성적 →' } : null;
 ---
 <BaseLayout title={`${T.title} — FELPRA`} description={T.desc} lang={lang}>
@@ -41,7 +43,7 @@ const allTime = col === 'track-record' ? { href: `${en ? '/en' : ''}/track-recor
   <section class="head container-wide">
     <p class="eyebrow">{T.eyebrow}</p>
     <h1>{T.title}</h1>
-    <p class="muted lede">{T.desc} {lab && <a href={lab.href}>{lab.label}</a>} {allTime && <a href={allTime.href}>{allTime.label}</a>}</p>
+    <p class="muted lede">{T.desc} {lab && <a href={lab.href}>{lab.label}</a>} {allTime && <a href={allTime.href}>{allTime.label}</a>}{compare && <a href={compare.href}>{compare.label}</a>}</p>
   </section>
   <section class="feed container-wide">
     {page.data.length === 0

@@ -1,0 +1,198 @@
+---
+// 세 시장 비교 — /market/compare/(KO) · /en/market/compare/(EN) 이 같이 쓴다 (2026-12-09).
+// 값은 시장별 최신 시황 글·매매일지에 이미 실린 것을 그대로 옮긴다(src/lib/marketCompare.ts). 새 계산·순위·합산 없음.
+// 칸마다 기준 시각이 다르므로 날짜·발행 시각을 칸마다 적는다. 못 읽은 칸은 '값 없음' — 다른 값으로 채우지 않는다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { compareData, regimeWords, trendWords, type Lang, type MarketCol } from '../lib/marketCompare';
+
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const p = en ? '/en' : '';
+const site = Astro.site!;
+const koHref = new URL('/market/compare/', site).href;
+const enHref = new URL('/en/market/compare/', site).href;
+const { cols, macro } = await compareData(lang);
+
+const T = en ? {
+  title: 'Three markets side by side — FELPRA',
+  desc: 'Crypto, Korea and US on one page: regime, market structure call, sector breadth and the latest paper-trading journal — copied from each market\'s latest post, nothing recomputed.',
+  eyebrow: 'market / compare', h1: 'Three markets side by side',
+  lede: 'Each column copies the values already published in that market\'s latest market read and trading journal. Every column has its own as-of time — the US read goes out at 09:05, Korea at 17:00 and crypto at 21:00 (KST) — so read the dates before comparing. Nothing on this page is recomputed, ranked or added together.',
+  mk: { crypto: 'Crypto', kr: 'Korea', us: 'US' },
+  item: 'Item', secRead: 'Market read', secJournal: 'Trading journal (paper)',
+  post: 'Post (data day · published)', regime: 'Regime (at a glance)', bullbear: 'Bull / bear share', trend: 'Trend',
+  structure: 'Market structure state (today\'s call)', prev: 'Yesterday\'s call graded', strong: 'Strong sectors', weak: 'Weak sectors', dom: 'Dominance (crypto only)',
+  jpost: 'Journal (data day)', n: 'Closed trades', win: 'Win rate', pf: 'Profit factor', rr: 'Payoff ratio',
+  none: 'n/a', noClaim: 'no call this edition', noPrev: 'nothing to grade', noPost: 'no post yet',
+  verdict: { hit: 'Held', invalidated: 'Invalidated', undecidable: 'Undecidable' } as Record<string, string>,
+  reason: { lookup_failed: 'MCP lookup failed', no_new_snapshot: 'no new snapshot yet' } as Record<string, string>,
+  macroH: 'Shared macro backdrop', macroSub: (d: string, m: string) => `The macro rows are the same source for every market — shown once, from the most recently published read (${m}, data day ${d}).`,
+  area: 'Area', regimeCol: 'Regime', bull: 'Bull', bear: 'Bear',
+  notesH: 'How to read this',
+  notes: [
+    '"Regime (at a glance)" and "market structure state" are different fields. The first sums up per-symbol regimes as bull/bear shares; the second is the MCP\'s structure reading for the market as a whole and is the value the daily call is graded on. They can disagree.',
+    'Journal figures are each market\'s closed paper trades over its own latest one-day window. The three markets close at different times, so the windows do not line up even on the same date. The figures are never added together.',
+    'Sector names follow each market\'s own classification, so they are not comparable one-to-one across markets.',
+    'An "n/a" cell means the source post did not carry that value (for example an MCP lookup failed that day). It is not filled from anywhere else.',
+  ],
+  more: 'Each market\'s full read and journal are linked in the table. Method: ',
+} : {
+  title: '세 시장 한눈에 비교 — FELPRA',
+  desc: '코인·국장·미장을 한 화면에: 국면, 시장 구조 판단, 섹터 강약, 최신 모의매매 일지 — 시장별 최신 글에 실린 값을 그대로 옮겼고 새로 계산하지 않습니다.',
+  eyebrow: 'market / compare', h1: '세 시장 한눈에 비교',
+  lede: '시장마다 가장 최근 시황 글과 매매일지에 이미 실린 값을 한 표에 옮겼습니다. 칸마다 기준 시각이 다릅니다 — 미장 시황은 아침 09:05, 국장은 17:00, 코인은 21:00(KST)에 나가므로 비교 전에 날짜부터 확인하세요. 이 페이지에서 새로 계산하거나 순위를 매기거나 더하지 않습니다.',
+  mk: { crypto: '코인', kr: '국장', us: '미장' },
+  item: '항목', secRead: '시황', secJournal: '매매일지 (모의매매)',
+  post: '글 (데이터 기준일 · 발행)', regime: '국면 (레짐 한눈에)', bullbear: '강세 / 약세 비율', trend: '추세',
+  structure: '시장 구조 상태 (오늘의 판단)', prev: '전일 판단 채점', strong: '강세 섹터', weak: '약세 섹터', dom: '도미넌스 (코인만)',
+  jpost: '매매일지 (데이터 기준일)', n: '마감 건수', win: '승률', pf: '프로핏팩터', rr: '손익비',
+  none: '값 없음', noClaim: '이 회차엔 판단 없음', noPrev: '채점할 판단 없음', noPost: '아직 글 없음',
+  verdict: { hit: '적중', invalidated: '무효', undecidable: '판정 불가' } as Record<string, string>,
+  reason: { lookup_failed: 'MCP 재조회 실패', no_new_snapshot: '새 스냅샷 없음' } as Record<string, string>,
+  macroH: '공통 매크로 배경', macroSub: (d: string, m: string) => `매크로 행은 세 시장 글이 같은 원천을 씁니다 — 가장 늦게 발행된 시황 글(${m}, 데이터 기준일 ${d})의 표에서 한 번만 옮겼습니다.`,
+  area: '영역', regimeCol: '국면', bull: '강세', bear: '약세',
+  notesH: '읽는 법',
+  notes: [
+    "'국면(레짐 한눈에)'과 '시장 구조 상태'는 다른 칸입니다. 앞의 것은 종목별 레짐을 모아 강세·약세 비율로 요약한 값이고, 뒤의 것은 MCP 가 시장 전체에 매기는 구조 분석 값으로 매일의 판단이 이 값으로 채점됩니다. 둘이 다를 수 있습니다.",
+    '매매일지 수치는 시장마다 가장 최근 하루치 마감 모의 거래입니다. 세 시장의 마감 시각이 달라 같은 날짜라도 집계 창이 겹치지 않으며, 세 시장을 더하지 않습니다.',
+    '섹터 이름은 시장마다 자기 분류를 따르므로 시장끼리 일대일로 견줄 수 없습니다.',
+    "'값 없음'은 원래 글에 그 값이 없었다는 뜻입니다(예: 그날 MCP 조회 실패). 다른 곳에서 가져와 채우지 않습니다.",
+  ],
+  more: '시장별 전체 글과 매매일지는 표 안 링크로 이어집니다. 기록 방식: ',
+};
+
+const pct = (v: number | null) => (v === null ? null : `${v.toFixed(1)}%`);
+const f2 = (v: number | null) => (v === null ? null : v.toFixed(2));
+const regimeCell = (code: string | null | undefined) => {
+  if (!code) return null;
+  const w = regimeWords(code, lang);
+  return w === code ? code : `${w} (${code})`;
+};
+const prevCell = (c: MarketCol) => {
+  if (!c.post) return null;
+  if (!c.prev) return T.noPrev;
+  const v = T.verdict[c.prev.verdict] ?? c.prev.verdict;
+  const r = c.prev.reason ? T.reason[c.prev.reason] ?? c.prev.reason : null;
+  return r ? `${v} — ${r}` : v;
+};
+const sectorCell = (c: MarketCol, k: 'strong' | 'weak') => {
+  if (!c.sectors) return null;
+  const xs = c.sectors[k];
+  return xs.length ? xs.join(', ') : '—';
+};
+// 도미넌스는 코인 글에만 있는 칸 — 한 시장이라도 값이 있으면 행을 두고, 해당 없는 시장은 '—'(값 없음 아님).
+const hasDom = cols.some((c) => c.sectors?.dominance);
+type Row = { k: string; v: (c: MarketCol) => string | null; cls?: string };
+const readRows: Row[] = [
+  { k: T.regime, v: (c) => regimeCell(c.glance?.regime) },
+  { k: T.bullbear, v: (c) => (c.glance ? `${c.glance.bull} / ${c.glance.bear}` : null), cls: 'num' },
+  { k: T.trend, v: (c) => (c.glance ? trendWords(c.glance.trend, lang) : null) },
+  { k: T.structure, v: (c) => (c.post ? regimeCell(c.structure) ?? T.noClaim : null) },
+  { k: T.prev, v: prevCell },
+  { k: T.strong, v: (c) => sectorCell(c, 'strong') },
+  { k: T.weak, v: (c) => sectorCell(c, 'weak') },
+  ...(hasDom ? [{ k: T.dom, v: (c: MarketCol) => (c.sectors ? c.sectors.dominance ?? '—' : null) }] : []),
+];
+const journalRows: Row[] = [
+  { k: T.n, v: (c) => (c.journal?.n == null ? null : c.journal.n.toLocaleString(en ? 'en-US' : 'ko-KR')), cls: 'num' },
+  { k: T.win, v: (c) => pct(c.journal?.winRate ?? null), cls: 'num' },
+  { k: T.rr, v: (c) => f2(c.journal?.payoff ?? null), cls: 'num' },
+  { k: T.pf, v: (c) => f2(c.journal?.pf ?? null), cls: 'num' },
+];
+// 글 주소는 언어와 상관없이 /<분류>/<슬러그>/ (EN 글은 슬러그가 -en 으로 끝남).
+const lk = (href: string) => href;
+---
+<BaseLayout title={T.title} description={T.desc} lang={lang}>
+  <link rel="alternate" hreflang="ko" href={koHref} slot="head" />
+  <link rel="alternate" hreflang="en" href={enHref} slot="head" />
+  <link rel="alternate" hreflang="x-default" href={enHref} slot="head" />
+  <article class="container-wide mc">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.h1}</h1>
+    <p class="muted lede">{T.lede}</p>
+
+    <div class="tw">
+      <table class="mct">
+        <thead>
+          <tr><th scope="col">{T.item}</th>{cols.map((c) => <th scope="col">{T.mk[c.m]}</th>)}</tr>
+        </thead>
+        <tbody>
+          <tr class="sec"><th colspan={cols.length + 1}><span>{T.secRead}</span></th></tr>
+          <tr>
+            <th scope="row">{T.post}</th>
+            {cols.map((c) => <td>{c.post ? <a href={lk(c.post.href)}>{c.post.asOf}<span class="pub"> · {c.post.published}</span></a> : <span class="na">{T.noPost}</span>}</td>)}
+          </tr>
+          {readRows.map((r) => (
+            <tr>
+              <th scope="row">{r.k}</th>
+              {cols.map((c) => { const v = r.v(c); return <td class={r.cls}>{v ?? <span class="na">{T.none}</span>}</td>; })}
+            </tr>
+          ))}
+          <tr class="sec"><th colspan={cols.length + 1}><span>{T.secJournal}</span></th></tr>
+          <tr>
+            <th scope="row">{T.jpost}</th>
+            {cols.map((c) => <td>{c.journal ? <a href={lk(c.journal.href)}>{c.journal.asOf}</a> : <span class="na">{T.noPost}</span>}</td>)}
+          </tr>
+          {journalRows.map((r) => (
+            <tr>
+              <th scope="row">{r.k}</th>
+              {cols.map((c) => { const v = r.v(c); return <td class={r.cls}>{v ?? <span class="na">{T.none}</span>}</td>; })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {macro && (
+      <section class="macro">
+        <h2>{T.macroH}</h2>
+        <p class="muted small">{T.macroSub(macro.asOf, T.mk[macro.from])} <a href={lk(macro.href)}>↗</a></p>
+        <div class="tw">
+          <table class="mct">
+            <thead><tr><th scope="col">{T.area}</th><th scope="col">{T.regimeCol}</th><th scope="col">{T.bull}</th><th scope="col">{T.bear}</th><th scope="col">{T.trend}</th></tr></thead>
+            <tbody>
+              {macro.rows.map((r) => (
+                <tr><th scope="row">{r.label}</th><td>{regimeCell(r.regime) ?? r.regime}</td><td class="num">{r.bull}</td><td class="num">{r.bear}</td><td>{trendWords(r.trend, lang)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section class="notes">
+      <h2>{T.notesH}</h2>
+      <ul>{T.notes.map((n) => <li>{n}</li>)}</ul>
+      <p class="muted small">{T.more}<a href={`${p}/methodology/`}>{en ? 'Methodology' : '방법론'}</a></p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .mc { padding: 8px 24px 40px; }
+  .mc h1 { margin: 4px 0 8px; }
+  .lede { max-width: 760px; line-height: 1.65; }
+  .tw { overflow-x: auto; margin: 18px 0 8px; }
+  .mct { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+  .mct th, .mct td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .mct thead th { color: var(--amber); font-weight: 600; font-size: 13px; letter-spacing: .3px; }
+  .mct tbody th[scope='row'] { color: var(--text-muted); font-weight: 500; font-size: 13px; white-space: nowrap; }
+  .mct td.num { font-family: var(--font-mono); white-space: nowrap; }
+  .mct tr.sec th { padding-top: 16px; font-size: 12px; font-weight: 600; color: var(--text); letter-spacing: .5px; border-bottom: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); }
+  .mct a:hover { color: var(--amber); }
+  .pub { color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; }
+  .na { color: var(--text-muted); font-style: italic; }
+  .macro h2, .notes h2 { font-size: 17px; margin: 28px 0 6px; }
+  .small { font-size: 13px; }
+  .notes ul { padding-left: 18px; line-height: 1.65; font-size: 14px; max-width: 820px; }
+  .notes li { margin: 4px 0; }
+  /* 좁은 화면: 항목 칸을 줄바꿈 허용 + 왼쪽 고정, 시장 칸만 가로로 밀린다. */
+  @media (max-width: 560px) {
+    .mc { padding: 4px 14px 32px; }
+    .mct { font-size: 13px; min-width: 500px; }
+    .mct th, .mct td { padding: 7px 8px; }
+    .mct tbody th[scope='row'], .mct thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); white-space: normal; width: 104px; min-width: 104px; }
+    .mct tr.sec th span { display: inline-block; position: sticky; left: 8px; }
+  }
+</style>

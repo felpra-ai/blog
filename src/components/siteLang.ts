@@ -10,6 +10,7 @@ const EN_TWIN = [
   /^\/(\d+\/)?$/,                                          // 홈 + 페이지네이션
   /^\/(journal|market|spotlight|track-record)\/(\d+\/)?$/, // 카테고리 목록
   /^\/track-record\/all-time\/$/,
+  /^\/market\/compare\/$/,                         // 세 시장 비교 (12-09)
   /^\/(methodology|corrections|anchors|about)\/$/,
   /^\/tags\/[^/]+\/$/,                                     // 태그 (KO·EN 이 같은 태그 집합으로 빌드됨)
   /^\/toon\/$/,                                           // 툰 목록

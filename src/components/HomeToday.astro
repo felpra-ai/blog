@@ -20,14 +20,15 @@ const asOf = (e?: { a?: string; d: string }) => (e ? (e.a ?? e.d).slice(5) : '')
 const spots = latestByMarket(spotlight, ['kr', 'us']);
 const anchor = latestAnchor();
 const T = en
-  ? { h: 'Latest reads', sub: 'Most recent close in each market · dates are the data day', week: 'This week', asof: 'as of', anchor: 'Ledger anchor', all: 'All', spot: 'Volume spotlight' }
-  : { h: '최신 리포트', sub: '시장마다 가장 최근 장 마감 기준 · 날짜는 데이터 기준일', week: '이번 주', asof: '기준', anchor: '원장 앵커', all: '전체', spot: '거래량 스포트라이트' };
+  ? { h: 'Latest reads', sub: 'Most recent close in each market · dates are the data day', week: 'This week', asof: 'as of', anchor: 'Ledger anchor', all: 'All', spot: 'Volume spotlight', cmp: 'Compare the three markets →' }
+  : { h: '최신 리포트', sub: '시장마다 가장 최근 장 마감 기준 · 날짜는 데이터 기준일', week: '이번 주', asof: '기준', anchor: '원장 앵커', all: '전체', spot: '거래량 스포트라이트', cmp: '세 시장 한눈에 비교 →' };
 const strip = (t: string) => t.replace(/^\d{4}-\d{2}-\d{2}\s*/, '');
 ---
 <section class="today container-wide" aria-labelledby="todayH">
   <div class="th">
     <h2 id="todayH">{T.h}</h2>
     <p class="muted">{T.sub}</p>
+    <a class="cmp" href={`${pfx}/market/compare/`}>{T.cmp}</a>
   </div>
   <div class="grid">
     {cards.map((c) => (
@@ -55,6 +56,8 @@ const strip = (t: string) => t.replace(/^\d{4}-\d{2}-\d{2}\s*/, '');
   .th { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin-bottom:12px; }
   .th h2 { font-size:18px; font-weight:600; margin:0; color: var(--text); }
   .th p { font-size:12px; margin:0; }
+  .th .cmp { font-size:12px; color: var(--amber); margin-left:auto; }
+  .th .cmp:hover { text-decoration: underline; }
   .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; }
   .card { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background: var(--panel-bg); }
   .card h3 { font-size:14px; font-weight:600; margin:0 0 6px; color: var(--amber); letter-spacing:.5px; }
