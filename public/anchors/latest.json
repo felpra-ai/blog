@@ -3,6 +3,9 @@
   "chain_hash": "042c38bcaa648a6f097e5ae81052b1742f1202561435f0c5dee34438ad7ff411",
   "url": "https://blog.felpra.ai/anchors/2026-12-06/",
   "url_en": "https://blog.felpra.ai/anchors/2026-12-06-en/",
-  "wayback": [],
+  "wayback": [
+    "https://web.archive.org/web/20261210213004/https://blog.felpra.ai/anchors/2026-12-06/",
+    "https://web.archive.org/web/20261210213124/https://blog.felpra.ai/anchors/2026-12-06-en/"
+  ],
   "published_at": "2026-12-09T21:30:01Z"
 }
