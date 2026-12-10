@@ -3,11 +3,11 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 166039,
-   "wins": 72097,
-   "losses": 93942,
+   "n": 166188,
+   "wins": 72172,
+   "losses": 94016,
    "win_rate": 43.4,
-   "avg_pnl": -0.255,
+   "avg_pnl": -0.254,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.8
@@ -34,9 +34,9 @@
   }
  },
  "total": {
-  "n": 244022,
-  "wins": 102437,
-  "losses": 141585,
+  "n": 244171,
+  "wins": 102512,
+  "losses": 141659,
   "win_rate": 42.0,
   "profit_factor": 0.8
  },
@@ -583,7 +583,7 @@
     63.83,
     63.98,
     68.95,
-    66.21
+    66.12
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
@@ -594,8 +594,8 @@
    },
    "metrics": {
     "cum_return": -46.46,
-    "sharpe": -7.74,
-    "sortino": -8.0,
+    "sharpe": -7.75,
+    "sortino": -8.01,
     "calmar": -1.52
    },
    "monthly": [
@@ -625,7 +625,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -4.3
+     "ret": -4.32
     }
    ],
    "bench_monthly": [
@@ -655,7 +655,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -18.39
+     "ret": -18.51
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1596,7 +1596,7 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-10T08:01:33+00:00",
+ "generated_at": "2026-12-10T12:01:31+00:00",
  "judgement": {
   "as_of": "2026-12-10",
   "signal": {
