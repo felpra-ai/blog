@@ -156,8 +156,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <h3 id="spotlight">Volume surge (Spotlight)</h3>
     <ul>
       <li><strong>What gets picked</strong>: among the symbols our engine trades, those whose average volume over the
-        last 3 trading days is at least 1.5× their prior average, ranked by that multiple, up to 12 (at least 6 daily
-        bars within 16 calendar days, and a latest bar within 4 days of the market's latest bar).</li>
+        last 3 trading days is at least 1.5× their prior average, ranked by that multiple, up to 12. The source value
+        is turnover (won or dollars), so strictly it is a turnover multiple.</li>
+      <li><strong>How it is measured (from the Korea edition of 2026-12-12 and the US edition of 12-13)</strong>: the
+        last 10 completed trading days, each measured as regular-session turnover summed from 30-minute bars
+        (after-hours and block trades excluded). The newest daily bar is provisional (for the US, about half its later
+        value), so the earlier daily-bar method understated the last 3 days, and US multiples and surge counts came out
+        too small. Days with collection gaps are not counted as trading days; a symbol is skipped if any of its last 3
+        days is incomplete or it has fewer than 6 complete days. Earlier editions used daily bars (at least 6 within 16
+        calendar days) and are left as they were.</li>
       <li><strong>A volume surge signals attention, not direction.</strong> It shows up on rising and falling names
         alike, so the table's moves are mixed and the list is not a list of buy candidates. This explanation lives here
         once; each post links to it, and the post's narrative covers only that week's names and numbers.</li>
@@ -236,6 +243,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <code>metrics.turnover_*</code>; the three-market page (<a href="/en/market/compare/">/en/market/compare/</a>)
         copies these values.</li>
       <li>Applies from the market reads published on 2026-12-10. Earlier posts are left as they were.</li>
+      <li><strong>Weekly Spotlight</strong> (from the Korea edition of 2026-12-12 and the US edition of 12-13): the same
+        method opens the post as "daily average over the last 5 trading days ÷ daily average over the previous 20",
+        with 5-day sector shares (fixed basket complete on all 25 days). It also gives the share of basket turnover
+        taken by that week's surge names — they were picked for rising volume, so a bigger share is expected; the
+        point is the size. Machine-readable: frontmatter <code>metrics.turnover5_*</code>.</li>
     </ul>
 
     <h3 id="calibration">Weekly track record: "signal direction hits by confidence bucket"</h3>
