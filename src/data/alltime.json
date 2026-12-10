@@ -3,18 +3,18 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 165349,
-   "wins": 71729,
-   "losses": 93620,
+   "n": 165805,
+   "wins": 71977,
+   "losses": 93828,
    "win_rate": 43.4,
-   "avg_pnl": -0.257,
+   "avg_pnl": -0.255,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.8
   },
   "kr": {
-   "n": 41354,
-   "wins": 16679,
+   "n": 41355,
+   "wins": 16680,
    "losses": 24675,
    "win_rate": 40.3,
    "avg_pnl": -0.267,
@@ -23,9 +23,9 @@
    "profit_factor": 0.81
   },
   "us": {
-   "n": 35818,
-   "wins": 13299,
-   "losses": 22519,
+   "n": 36221,
+   "wins": 13448,
+   "losses": 22773,
    "win_rate": 37.1,
    "avg_pnl": -0.208,
    "best": 84.65,
@@ -34,15 +34,15 @@
   }
  },
  "total": {
-  "n": 242521,
-  "wins": 101707,
-  "losses": 140814,
-  "win_rate": 41.9,
+  "n": 243381,
+  "wins": 102105,
+  "losses": 141276,
+  "win_rate": 42.0,
   "profit_factor": 0.8
  },
  "first_day": "2026-06-16",
- "last_day": "2026-12-09",
- "days_operating": 177,
+ "last_day": "2026-12-10",
+ "days_operating": 178,
  "curves": {
   "coin": {
    "dates": [
@@ -222,7 +222,8 @@
     "2026-12-06",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
    ],
    "equity": [
     98.69,
@@ -401,7 +402,8 @@
     53.19,
     53.33,
     53.54,
-    53.45
+    53.47,
+    53.51
    ],
    "benchmark": [
     100.0,
@@ -580,19 +582,20 @@
     64.04,
     63.83,
     63.98,
-    66.4
+    68.95,
+    68.69
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
    "mdd": {
     "max_dd": -47.59,
-    "current_dd": -46.55,
-    "longest_underwater_days": 177
+    "current_dd": -46.49,
+    "longest_underwater_days": 178
    },
    "metrics": {
-    "cum_return": -46.55,
-    "sharpe": -7.79,
-    "sortino": -8.05,
+    "cum_return": -46.49,
+    "sharpe": -7.75,
+    "sortino": -8.01,
     "calmar": -1.52
    },
    "monthly": [
@@ -622,7 +625,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -4.46
+     "ret": -4.36
     }
    ],
    "bench_monthly": [
@@ -652,7 +655,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -18.16
+     "ret": -15.34
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1211,7 +1214,8 @@
     "2026-12-05",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
    ],
    "equity": [
     99.68,
@@ -1356,7 +1360,8 @@
     88.88,
     88.69,
     88.5,
-    88.4
+    88.44,
+    88.29
    ],
    "benchmark": [
     100.0,
@@ -1501,19 +1506,20 @@
     97.03,
     96.11,
     96.54,
-    96.54
+    96.59,
+    96.59
    ],
    "bench_label": "SPY (S&P500 proxy)",
    "bench_excluded": false,
    "mdd": {
     "max_dd": -12.3,
-    "current_dd": -11.6,
-    "longest_underwater_days": 143
+    "current_dd": -11.71,
+    "longest_underwater_days": 144
    },
    "metrics": {
-    "cum_return": -11.6,
-    "sharpe": -5.19,
-    "sortino": -5.34,
+    "cum_return": -11.71,
+    "sharpe": -5.22,
+    "sortino": -5.37,
     "calmar": -1.59
    },
    "monthly": [
@@ -1543,7 +1549,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -0.39
+     "ret": -0.51
     }
    ],
    "bench_monthly": [
@@ -1573,7 +1579,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -1.17
+     "ret": -1.11
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1587,9 +1593,9 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-09T12:01:34+00:00",
+ "generated_at": "2026-12-10T00:06:48+00:00",
  "judgement": {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "signal": {
    "crypto": [
     {
@@ -1651,29 +1657,29 @@
     {
      "window_id": "all_time",
      "start": "2026-05-08",
-     "end": "2026-12-09",
-     "n": 2748,
+     "end": "2026-12-10",
+     "n": 2749,
      "status": "ok",
-     "hit_rate": 0.4105,
-     "baseline": 0.5331,
+     "hit_rate": 0.4107,
+     "baseline": 0.5333,
      "edge": -0.1226
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-10",
-     "end": "2026-12-09",
-     "n": 380,
+     "start": "2026-11-11",
+     "end": "2026-12-10",
+     "n": 370,
      "status": "ok",
-     "hit_rate": 0.3974,
-     "baseline": 0.5526,
-     "edge": -0.1553
+     "hit_rate": 0.3838,
+     "baseline": 0.5432,
+     "edge": -0.1595
     }
    ],
    "kr_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-09",
+     "end": "2026-12-10",
      "n": 3826,
      "status": "ok",
      "hit_rate": 0.316,
@@ -1682,35 +1688,35 @@
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-10",
-     "end": "2026-12-09",
-     "n": 558,
+     "start": "2026-11-11",
+     "end": "2026-12-10",
+     "n": 540,
      "status": "ok",
-     "hit_rate": 0.3244,
-     "baseline": 0.3692,
-     "edge": -0.0448
+     "hit_rate": 0.3185,
+     "baseline": 0.3611,
+     "edge": -0.0426
     }
    ],
    "us_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-09",
-     "n": 4495,
+     "end": "2026-12-10",
+     "n": 4518,
      "status": "ok",
-     "hit_rate": 0.3301,
-     "baseline": 0.4234,
-     "edge": -0.0932
+     "hit_rate": 0.3298,
+     "baseline": 0.4214,
+     "edge": -0.0916
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-10",
-     "end": "2026-12-09",
+     "start": "2026-11-11",
+     "end": "2026-12-10",
      "n": 690,
      "status": "ok",
-     "hit_rate": 0.3319,
-     "baseline": 0.4072,
-     "edge": -0.0754
+     "hit_rate": 0.3304,
+     "baseline": 0.4261,
+     "edge": -0.0957
     }
    ]
   },
@@ -1824,7 +1830,7 @@
     "status": "not_connected",
     "window": {
      "start": null,
-     "end": "2026-12-09T00:00:00+00:00"
+     "end": "2026-12-10T00:00:00+00:00"
     },
     "complete_through": null,
     "sealed_until": null,
@@ -1836,7 +1842,7 @@
     "status": "not_connected",
     "window": {
      "start": null,
-     "end": "2026-12-09T00:00:00+00:00"
+     "end": "2026-12-10T00:00:00+00:00"
     },
     "complete_through": null,
     "sealed_until": null,
@@ -1848,7 +1854,7 @@
     "status": "not_connected",
     "window": {
      "start": null,
-     "end": "2026-12-09T00:00:00+00:00"
+     "end": "2026-12-10T00:00:00+00:00"
     },
     "complete_through": null,
     "sealed_until": null,
