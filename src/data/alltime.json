@@ -3,24 +3,24 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 166612,
-   "wins": 72352,
-   "losses": 94260,
+   "n": 166926,
+   "wins": 72453,
+   "losses": 94473,
    "win_rate": 43.4,
-   "avg_pnl": -0.255,
+   "avg_pnl": -0.256,
    "best": 185.07,
    "worst": -43.8,
    "profit_factor": 0.8
   },
   "kr": {
-   "n": 41767,
-   "wins": 16894,
-   "losses": 24873,
-   "win_rate": 40.4,
-   "avg_pnl": -0.262,
+   "n": 42153,
+   "wins": 17005,
+   "losses": 25148,
+   "win_rate": 40.3,
+   "avg_pnl": -0.275,
    "best": 49.22,
    "worst": -54.93,
-   "profit_factor": 0.82
+   "profit_factor": 0.81
   },
   "us": {
    "n": 36623,
@@ -34,9 +34,9 @@
   }
  },
  "total": {
-  "n": 245002,
-  "wins": 102758,
-  "losses": 142244,
+  "n": 245702,
+  "wins": 102970,
+  "losses": 142732,
   "win_rate": 41.9,
   "profit_factor": 0.8
  },
@@ -405,7 +405,7 @@
     53.54,
     53.47,
     53.56,
-    53.45
+    53.31
    ],
    "benchmark": [
     100.0,
@@ -586,20 +586,20 @@
     63.98,
     68.95,
     65.68,
-    64.48
+    63.6
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
    "mdd": {
     "max_dd": -47.59,
-    "current_dd": -46.55,
+    "current_dd": -46.69,
     "longest_underwater_days": 179
    },
    "metrics": {
-    "cum_return": -46.55,
-    "sharpe": -7.74,
-    "sortino": -8.0,
-    "calmar": -1.51
+    "cum_return": -46.69,
+    "sharpe": -7.78,
+    "sortino": -8.03,
+    "calmar": -1.52
    },
    "monthly": [
     {
@@ -628,7 +628,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -4.46
+     "ret": -4.73
     }
    ],
    "bench_monthly": [
@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -20.53
+     "ret": -21.6
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -784,7 +784,8 @@
     "2026-12-04",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "equity": [
     100.23,
@@ -906,9 +907,11 @@
     84.67,
     84.12,
     84.45,
-    84.55
+    84.55,
+    83.83
    ],
    "benchmark": [
+    null,
     null,
     null,
     null,
@@ -1034,14 +1037,14 @@
    "bench_excluded": true,
    "mdd": {
     "max_dd": -17.81,
-    "current_dd": -15.64,
-    "longest_underwater_days": 119
+    "current_dd": -16.36,
+    "longest_underwater_days": 120
    },
    "metrics": {
-    "cum_return": -15.45,
-    "sharpe": -3.04,
-    "sortino": -3.83,
-    "calmar": -1.67
+    "cum_return": -16.17,
+    "sharpe": -3.18,
+    "sortino": -3.97,
+    "calmar": -1.73
    },
    "monthly": [
     {
@@ -1070,7 +1073,7 @@
     },
     {
      "month": "2026-12",
-     "ret": 0.47
+     "ret": -0.38
     }
    ],
    "bench_monthly": [],
@@ -1602,20 +1605,20 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-11T00:06:44+00:00",
+ "generated_at": "2026-12-11T08:01:45+00:00",
  "judgement": {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "signal": {
    "crypto": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-10",
-     "end": "2026-12-10",
-     "n": 225526,
+     "start": "2026-11-11",
+     "end": "2026-12-11",
+     "n": 225919,
      "status": "ok",
-     "hit_rate": 0.4158,
-     "baseline": 0.6198,
-     "edge": -0.204,
+     "hit_rate": 0.4215,
+     "baseline": 0.6145,
+     "edge": -0.1931,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1623,13 +1626,13 @@
    "kr_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-10",
-     "end": "2026-12-10",
-     "n": 62599,
+     "start": "2026-11-11",
+     "end": "2026-12-11",
+     "n": 62572,
      "status": "ok",
-     "hit_rate": 0.5252,
-     "baseline": 0.5564,
-     "edge": -0.0312,
+     "hit_rate": 0.5179,
+     "baseline": 0.5447,
+     "edge": -0.0268,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1637,13 +1640,13 @@
    "us_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-10",
-     "end": "2026-12-10",
-     "n": 82664,
+     "start": "2026-11-11",
+     "end": "2026-12-11",
+     "n": 84086,
      "status": "ok",
-     "hit_rate": 0.4776,
-     "baseline": 0.5203,
-     "edge": -0.0427,
+     "hit_rate": 0.4519,
+     "baseline": 0.5549,
+     "edge": -0.103,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1666,51 +1669,51 @@
     {
      "window_id": "all_time",
      "start": "2026-05-08",
-     "end": "2026-12-10",
-     "n": 2761,
+     "end": "2026-12-11",
+     "n": 2781,
      "status": "ok",
-     "hit_rate": 0.4107,
-     "baseline": 0.5328,
-     "edge": -0.1221
+     "hit_rate": 0.411,
+     "baseline": 0.5325,
+     "edge": -0.1215
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-11",
-     "end": "2026-12-10",
-     "n": 382,
+     "start": "2026-11-12",
+     "end": "2026-12-11",
+     "n": 391,
      "status": "ok",
-     "hit_rate": 0.3848,
-     "baseline": 0.5393,
-     "edge": -0.1545
+     "hit_rate": 0.3785,
+     "baseline": 0.5396,
+     "edge": -0.1611
     }
    ],
    "kr_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-10",
-     "n": 3862,
+     "end": "2026-12-11",
+     "n": 3880,
      "status": "ok",
-     "hit_rate": 0.3167,
-     "baseline": 0.4379,
-     "edge": -0.1212
+     "hit_rate": 0.3162,
+     "baseline": 0.4361,
+     "edge": -0.1198
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-11",
-     "end": "2026-12-10",
+     "start": "2026-11-12",
+     "end": "2026-12-11",
      "n": 576,
      "status": "ok",
-     "hit_rate": 0.3229,
-     "baseline": 0.3733,
-     "edge": -0.0503
+     "hit_rate": 0.3281,
+     "baseline": 0.3594,
+     "edge": -0.0312
     }
    ],
    "us_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-10",
+     "end": "2026-12-11",
      "n": 4564,
      "status": "ok",
      "hit_rate": 0.3298,
@@ -1719,13 +1722,13 @@
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-11",
-     "end": "2026-12-10",
-     "n": 736,
+     "start": "2026-11-12",
+     "end": "2026-12-11",
+     "n": 713,
      "status": "ok",
-     "hit_rate": 0.3302,
-     "baseline": 0.4117,
-     "edge": -0.0815
+     "hit_rate": 0.3296,
+     "baseline": 0.4208,
+     "edge": -0.0912
     }
    ]
   },
@@ -1799,28 +1802,28 @@
     "layer": "structure",
     "market": "crypto",
     "interval": "1w",
-    "n": 45,
-    "hit_rate": 0.1111,
-    "baseline": 0.7556,
-    "edge": -0.6444
+    "n": 55,
+    "hit_rate": 0.2364,
+    "baseline": 0.7818,
+    "edge": -0.5455
    },
    {
     "layer": "signal_24h",
     "market": "crypto",
     "interval": "15m",
-    "n": 106648,
-    "hit_rate": 0.3639,
-    "baseline": 0.6414,
-    "edge": -0.2774
+    "n": 107167,
+    "hit_rate": 0.3683,
+    "baseline": 0.6367,
+    "edge": -0.2684
    },
    {
     "layer": "signal_24h",
     "market": "crypto",
     "interval": "1d",
-    "n": 2065,
-    "hit_rate": 0.4015,
-    "baseline": 0.6639,
-    "edge": -0.2625
+    "n": 2074,
+    "hit_rate": 0.4031,
+    "baseline": 0.6635,
+    "edge": -0.2604
    }
   ],
   "macro": {
