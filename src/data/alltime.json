@@ -3,9 +3,9 @@
  "public_record_start": "2026-06-16",
  "markets": {
   "coin": {
-   "n": 166926,
-   "wins": 72453,
-   "losses": 94473,
+   "n": 166950,
+   "wins": 72464,
+   "losses": 94486,
    "win_rate": 43.4,
    "avg_pnl": -0.256,
    "best": 185.07,
@@ -34,9 +34,9 @@
   }
  },
  "total": {
-  "n": 245702,
-  "wins": 102970,
-  "losses": 142732,
+  "n": 245726,
+  "wins": 102981,
+  "losses": 142745,
   "win_rate": 41.9,
   "profit_factor": 0.8
  },
@@ -586,7 +586,7 @@
     63.98,
     68.95,
     65.68,
-    63.6
+    64.47
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -21.6
+     "ret": -20.54
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1605,7 +1605,7 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-11T08:01:45+00:00",
+ "generated_at": "2026-12-11T12:01:42+00:00",
  "judgement": {
   "as_of": "2026-12-11",
   "signal": {
