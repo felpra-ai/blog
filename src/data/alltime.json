@@ -586,7 +586,7 @@
     63.98,
     68.95,
     65.68,
-    64.47
+    62.93
    ],
    "bench_label": "BTC",
    "bench_excluded": false,
@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -20.54
+     "ret": -20.41
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1519,7 +1519,7 @@
     96.54,
     96.59,
     93.76,
-    93.76
+    94.0
    ],
    "bench_label": "SPY (S&P500 proxy)",
    "bench_excluded": false,
@@ -1591,7 +1591,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -4.01
+     "ret": -3.77
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1605,9 +1605,9 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-11T12:01:42+00:00",
+ "generated_at": "2026-12-12T00:01:49+00:00",
  "judgement": {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "signal": {
    "crypto": [
     {
@@ -1669,29 +1669,29 @@
     {
      "window_id": "all_time",
      "start": "2026-05-08",
-     "end": "2026-12-11",
-     "n": 2781,
+     "end": "2026-12-12",
+     "n": 2782,
      "status": "ok",
-     "hit_rate": 0.411,
-     "baseline": 0.5325,
+     "hit_rate": 0.4109,
+     "baseline": 0.5324,
      "edge": -0.1215
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-12",
-     "end": "2026-12-11",
-     "n": 391,
+     "start": "2026-11-13",
+     "end": "2026-12-12",
+     "n": 380,
      "status": "ok",
-     "hit_rate": 0.3785,
-     "baseline": 0.5396,
-     "edge": -0.1611
+     "hit_rate": 0.3842,
+     "baseline": 0.55,
+     "edge": -0.1658
     }
    ],
    "kr_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-11",
+     "end": "2026-12-12",
      "n": 3880,
      "status": "ok",
      "hit_rate": 0.3162,
@@ -1700,35 +1700,35 @@
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-12",
-     "end": "2026-12-11",
-     "n": 576,
+     "start": "2026-11-13",
+     "end": "2026-12-12",
+     "n": 540,
      "status": "ok",
-     "hit_rate": 0.3281,
-     "baseline": 0.3594,
-     "edge": -0.0312
+     "hit_rate": 0.3315,
+     "baseline": 0.3537,
+     "edge": -0.0222
     }
    ],
    "us_stock": [
     {
      "window_id": "all_time",
      "start": "2026-04-21",
-     "end": "2026-12-11",
-     "n": 4564,
+     "end": "2026-12-12",
+     "n": 4587,
      "status": "ok",
-     "hit_rate": 0.3298,
-     "baseline": 0.4213,
-     "edge": -0.0916
+     "hit_rate": 0.3285,
+     "baseline": 0.4197,
+     "edge": -0.0911
     },
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-12",
-     "end": "2026-12-11",
-     "n": 713,
+     "start": "2026-11-13",
+     "end": "2026-12-12",
+     "n": 690,
      "status": "ok",
-     "hit_rate": 0.3296,
-     "baseline": 0.4208,
-     "edge": -0.0912
+     "hit_rate": 0.3261,
+     "baseline": 0.4435,
+     "edge": -0.1174
     }
    ]
   },
@@ -1842,7 +1842,7 @@
     "status": "not_connected",
     "window": {
      "start": null,
-     "end": "2026-12-11T00:00:00+00:00"
+     "end": "2026-12-12T00:00:00+00:00"
     },
     "complete_through": null,
     "sealed_until": null,
@@ -1854,7 +1854,7 @@
     "status": "not_connected",
     "window": {
      "start": null,
-     "end": "2026-12-11T00:00:00+00:00"
+     "end": "2026-12-12T00:00:00+00:00"
     },
     "complete_through": null,
     "sealed_until": null,
@@ -1866,7 +1866,7 @@
     "status": "not_connected",
     "window": {
      "start": null,
-     "end": "2026-12-11T00:00:00+00:00"
+     "end": "2026-12-12T00:00:00+00:00"
     },
     "complete_through": null,
     "sealed_until": null,
