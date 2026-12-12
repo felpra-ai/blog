@@ -538,3 +538,15 @@
 {"date": "2026-12-04", "market": "us", "symbol": "GM", "rvol": 1.6, "price_chg": 4.3, "rank": 8}
 {"date": "2026-12-04", "market": "us", "symbol": "OKTA", "rvol": 1.5, "price_chg": 10.7, "rank": 9}
 {"date": "2026-12-04", "market": "us", "symbol": "ULTA", "rvol": 1.5, "price_chg": 7.8, "rank": 10}
+{"date": "2026-12-11", "market": "kr", "symbol": "352480", "rvol": 9.5, "price_chg": -15.5, "rank": 1, "regime": "sideways_bearish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "025320", "rvol": 6.3, "price_chg": -5.2, "rank": 2, "regime": "sideways_bullish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "348210", "rvol": 6.1, "price_chg": -9.0, "rank": 3, "regime": "neutral", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "194480", "rvol": 5.4, "price_chg": -16.0, "rank": 4, "regime": "sideways_bearish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "009240", "rvol": 5.4, "price_chg": -3.6, "rank": 5, "regime": "bearish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "125490", "rvol": 4.7, "price_chg": 16.0, "rank": 6, "regime": "bullish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "025900", "rvol": 4.7, "price_chg": -21.5, "rank": 7, "regime": "sideways_bearish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "060280", "rvol": 4.6, "price_chg": -6.9, "rank": 8, "regime": "neutral", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "005420", "rvol": 4.2, "price_chg": -8.4, "rank": 9, "regime": "neutral", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "272290", "rvol": 4.1, "price_chg": -12.6, "rank": 10, "regime": "neutral", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "214430", "rvol": 3.9, "price_chg": -13.7, "rank": 11, "regime": "sideways_bearish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "kr", "symbol": "358570", "rvol": 3.7, "price_chg": 2.2, "rank": 12, "regime": "bullish", "regime_as_of": "2026-12-11T06:30:00Z"}
