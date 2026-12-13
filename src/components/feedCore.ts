@@ -60,7 +60,9 @@ export function renderDays(days: Day[], lang: Lang, inline = false): string {
   const mkt = MKT[lang];
   const tags = (m: string[]) => m.map((x) => mkt[x] ?? x).join(' · ');
   const chip = (d: string, c: Col, e: Entry) => {
-    const name = mkt[e.m[0]] ?? esc(e.m[0] ?? '');
+    const market = mkt[e.m[0]] ?? esc(e.m[0] ?? '');
+    const mapflow = c === 'journal' && /-mapflow-journal(?:-en)?$/.test(e.s);
+    const name = mapflow ? market + ' · MapFlow' : market;
     return `<a class="fd-chip" href="${hrefOf(e)}" aria-label="${d} ${name} ${cat[c]}">${name}</a>`;
   };
   if (inline) {
