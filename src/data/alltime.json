@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -19.48
+     "ret": -17.93
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1605,20 +1605,20 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-13T00:05:49+00:00",
+ "generated_at": "2026-12-13T08:00:55+00:00",
  "judgement": {
   "as_of": "2026-12-13",
   "signal": {
    "crypto": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-12",
-     "end": "2026-12-12",
-     "n": 220908,
+     "start": "2026-11-13",
+     "end": "2026-12-13",
+     "n": 213388,
      "status": "ok",
-     "hit_rate": 0.4278,
-     "baseline": 0.6077,
-     "edge": -0.1799,
+     "hit_rate": 0.4271,
+     "baseline": 0.6096,
+     "edge": -0.1825,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1626,13 +1626,13 @@
    "kr_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-12",
-     "end": "2026-12-12",
-     "n": 62824,
+     "start": "2026-11-13",
+     "end": "2026-12-13",
+     "n": 59733,
      "status": "ok",
-     "hit_rate": 0.5176,
-     "baseline": 0.5337,
-     "edge": -0.0161,
+     "hit_rate": 0.5093,
+     "baseline": 0.5233,
+     "edge": -0.014,
      "skill_status": "no_skill",
      "anti": false
     }
@@ -1640,13 +1640,13 @@
    "us_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-12",
-     "end": "2026-12-12",
-     "n": 79965,
+     "start": "2026-11-13",
+     "end": "2026-12-13",
+     "n": 75700,
      "status": "ok",
-     "hit_rate": 0.4478,
-     "baseline": 0.5581,
-     "edge": -0.1102,
+     "hit_rate": 0.45,
+     "baseline": 0.5534,
+     "edge": -0.1034,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1670,21 +1670,21 @@
      "window_id": "all_time",
      "start": "2026-05-08",
      "end": "2026-12-13",
-     "n": 2792,
+     "n": 2802,
      "status": "ok",
-     "hit_rate": 0.4108,
-     "baseline": 0.5322,
-     "edge": -0.1214
+     "hit_rate": 0.4118,
+     "baseline": 0.5325,
+     "edge": -0.1206
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-14",
      "end": "2026-12-13",
-     "n": 369,
+     "n": 379,
      "status": "ok",
-     "hit_rate": 0.3821,
-     "baseline": 0.5339,
-     "edge": -0.1518
+     "hit_rate": 0.3905,
+     "baseline": 0.5356,
+     "edge": -0.1451
     }
    ],
    "kr_stock": [
@@ -1802,10 +1802,10 @@
     "layer": "structure",
     "market": "crypto",
     "interval": "1w",
-    "n": 54,
-    "hit_rate": 0.2407,
-    "baseline": 0.7778,
-    "edge": -0.537
+    "n": 44,
+    "hit_rate": 0.2727,
+    "baseline": 0.75,
+    "edge": -0.4773
    },
    {
     "layer": "structure",
@@ -1820,17 +1820,17 @@
     "layer": "signal_24h",
     "market": "crypto",
     "interval": "15m",
-    "n": 104801,
-    "hit_rate": 0.3751,
-    "baseline": 0.6299,
-    "edge": -0.2549
+    "n": 101904,
+    "hit_rate": 0.3733,
+    "baseline": 0.6314,
+    "edge": -0.2581
    }
   ],
   "macro": {
    "window": null,
    "cells_total": null,
    "edge_cells": 0,
-   "below_baseline_cells": 17
+   "below_baseline_cells": 18
   },
   "source": "FELPRA MCP get_system_card · get_prediction_accuracy"
  },
