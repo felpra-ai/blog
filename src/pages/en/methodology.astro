@@ -155,9 +155,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <h3 id="spotlight">Volume surge (Spotlight)</h3>
     <ul>
-      <li><strong>What gets picked</strong>: among the symbols our engine trades, those whose average volume over the
-        last 3 trading days is at least 1.5× their prior average, ranked by that multiple, up to 12. The source value
-        is turnover (won or dollars), so strictly it is a turnover multiple.</li>
+      <li><strong>What gets picked</strong>: among the symbols FELPRA collects data for, those whose average volume
+        over the last 3 trading days is at least 1.5× their prior average, ranked by that multiple, up to 12. The source
+        value is turnover (won or dollars), so strictly it is a turnover multiple.</li>
+      <li><strong>Symbol range (from the Korea edition of 2026-12-19)</strong>: earlier editions picked from the symbols
+        FELPRA was paper-trading. The collection list covers nearly all of them and is a little wider (Korea 349 · US
+        503, previously 327 · 446). Earlier editions are not changed.</li>
       <li><strong>How it is measured (from the Korea edition of 2026-12-12 and the US edition of 12-13)</strong>: the
         last 10 completed trading days, each measured as regular-session turnover summed from 30-minute bars
         (after-hours and block trades excluded). The newest daily bar is provisional (for the US, about half its later
@@ -229,8 +232,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <h3 id="turnover">"Turnover flow" in each market read — temperature and sector shares</h3>
     <ul>
       <li><strong>Temperature</strong>: the market's turnover on its last completed trading day ÷ its average over the
-        previous 20 trading days, measured on one fixed basket (symbols FELPRA paper-trades with complete data on all
-        21 days).</li>
+        previous 20 trading days, measured on one fixed basket (symbols FELPRA collects data for, with complete data on
+        all 21 days). For crypto, pegged assets such as stablecoins are left out. Reads before the 2026-12-13 crypto read
+        used the symbols FELPRA was paper-trading. The two ranges overlap almost entirely; measuring the same day both
+        ways gave temperatures within 0.02 of each other in every market.</li>
       <li><strong>Sector shares</strong>: that day's turnover taken as 100%, each sector's share compared with its share
         over the previous 20 days, in percentage points. Symbols without a classification sit in "Unclassified".</li>
       <li><strong>Not net money flow.</strong> Turnover counts both sides of every trade, so a bigger share means trading
