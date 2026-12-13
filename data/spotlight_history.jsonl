@@ -550,3 +550,15 @@
 {"date": "2026-12-11", "market": "kr", "symbol": "272290", "rvol": 4.1, "price_chg": -12.6, "rank": 10, "regime": "neutral", "regime_as_of": "2026-12-11T06:30:00Z"}
 {"date": "2026-12-11", "market": "kr", "symbol": "214430", "rvol": 3.9, "price_chg": -13.7, "rank": 11, "regime": "sideways_bearish", "regime_as_of": "2026-12-11T06:30:00Z"}
 {"date": "2026-12-11", "market": "kr", "symbol": "358570", "rvol": 3.7, "price_chg": 2.2, "rank": 12, "regime": "bullish", "regime_as_of": "2026-12-11T06:30:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "ADBE", "rvol": 3.1, "price_chg": -8.2, "rank": 1, "regime": "sideways_bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "TDG", "rvol": 2.6, "price_chg": 8.4, "rank": 2, "regime": "sideways_bullish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "PFG", "rvol": 2.3, "price_chg": -18.5, "rank": 3, "regime": "extreme_bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "LUV", "rvol": 2.3, "price_chg": -6.0, "rank": 4, "regime": "extreme_bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "HBAN", "rvol": 2.3, "price_chg": -15.3, "rank": 5, "regime": "bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "AVGO", "rvol": 2.2, "price_chg": 8.3, "rank": 6, "regime": "neutral", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "FANG", "rvol": 2.2, "price_chg": -7.1, "rank": 7, "regime": "sideways_bullish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "LULU", "rvol": 2.0, "price_chg": -5.3, "rank": 8, "regime": "bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "SKYD", "rvol": 1.9, "price_chg": 7.7, "rank": 9, "regime": "sideways_bullish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "PNC", "rvol": 1.9, "price_chg": -10.3, "rank": 10, "regime": "bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "KKR", "rvol": 1.8, "price_chg": -6.6, "rank": 11, "regime": "sideways_bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-11", "market": "us", "symbol": "SNPS", "rvol": 1.8, "price_chg": 1.9, "rank": 12, "regime": "neutral", "regime_as_of": "2026-12-10T21:00:00Z"}
