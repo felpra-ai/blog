@@ -1,7 +1,7 @@
 ---
 title: "2026-12-11 Crypto Trading Journal — MapFlow experiment (partial window)"
 date: 2026-12-11T21:00:00+09:00
-description: "MapFlow paper-trading: 18 closed long trades, 50.0% win rate."
+description: "MapFlow paper-trading: 106 closed long trades, 53.8% win rate after costs."
 category: journal
 markets: [crypto]
 tags: [journal, mapflow]
@@ -9,23 +9,27 @@ lang: en
 draft: false
 data_as_of: 2026-12-11
 metrics:
-  closed_trades: 18
-  wins: 9
-  losses: 9
-  win_rate_pct: 50.0
-  avg_pnl_pct: 0.189
+  closed_trades: 106
+  wins: 57
+  losses: 49
+  win_rate_pct: 53.8
+  avg_pnl_pct: 1.534
   account: paper
   source: "FELPRA MapFlow experimental paper ledger"
-  profit_factor: 1.23
-  payoff_ratio: 1.23
+  profit_factor: 2.72
+  payoff_ratio: 2.34
+updated: 2026-12-14T00:05:08+09:00
 altUrl: /journal/2026-12-11-crypto-mapflow-journal/
 altLang: ko
 ---
 
-> Data as of 2026-12-11; cutoff (KST): 2026-12-11 18:02:46 inclusive to 2026-12-11 21:00 exclusive (by close time).
-> MapFlow experimental paper-trading only. The retired ledger is separate; these numbers are not combined. Returns exclude fees and taxes. Not investment advice.
+> **2026-12-14 correction**: The first version (2026-12-13 23:46 KST) showed returns before costs and only 18 of the closed trades. Recomputed from the designated ledger view.
 
-> Partial transition window: starts at the first public MapFlow cycle.
+> Data as of 2026-12-11; cutoff (KST): 2026-12-11 15:43:00 inclusive to 2026-12-11 21:00 exclusive (by close time).
+> MapFlow experimental paper-trading only — policy `mapflow-paper/0-unregistered` (for validation, unregistered); no position size or limit.
+> Returns are after costs (round-trip fees and taxes, 0.08 percentage points per trade). The retired engine (signal_engine_v1) ledger is separate; these numbers are not combined (engine boundary `mapflow-cutover-20261211`, 2026-12-11 17:55:53 KST). Not investment advice.
+
+> Partial transition window: starts at the first MapFlow ledger record (2026-12-11 15:43 KST).
 
 <div class="ls-tabs">
 <input type="radio" name="ls-tab" id="ls-tab-long" checked>
@@ -36,27 +40,27 @@ altLang: ko
 
 ## Closed long trades
 
-MapFlow paper-trading: 18 closed long trades, 50.0% win rate.
+MapFlow paper-trading: 106 closed long trades, 53.8% win rate after costs.
 
-- Wins / losses / flat: 9 / 9 / 0
-- Mean trade return: +0.189%
-- Payoff ratio: 1.23
-- Profit factor: 1.23
+- Wins / losses / flat: 57 / 49 / 0
+- Mean trade return (after costs): +1.534%
+- Payoff ratio: 2.34
+- Profit factor: 2.72
 
 ### Top 5 wins / losses
 
-| Symbol | Gross return | Held | Entry → Exit (KST) |
+| Symbol | Return after costs | Held | Entry → Exit (KST) |
 |---|---:|---:|---|
-| AT | +4.232804% | 2.00h | 12-11 18:30 → 12-11 20:30 |
-| AEON | +3.865337% | 2.00h | 12-11 18:30 → 12-11 20:30 |
-| JOE | +3.007519% | 2.00h | 12-11 18:30 → 12-11 20:30 |
-| SOON | +2.922078% | 2.00h | 12-11 18:30 → 12-11 20:30 |
-| ZKC | +1.143324% | 2.00h | 12-11 18:45 → 12-11 20:45 |
-| EDEN | -7.432432% | 0.50h | 12-11 20:00 → 12-11 20:30 |
-| BTW | -2.970297% | 2.00h | 12-11 18:45 → 12-11 20:45 |
-| BABY | -2.615024% | 2.00h | 12-11 18:30 → 12-11 20:30 |
-| US | -0.697527% | 0.25h | 12-11 19:15 → 12-11 19:30 |
-| TREE | -0.602837% | 2.00h | 12-11 18:45 → 12-11 20:45 |
+| AT | +72.892973% | 2.00h | 12-11 16:00 → 12-11 18:00 |
+| BARD | +41.423310% | 2.00h | 12-11 17:45 → 12-11 19:45 |
+| BABY | +12.948484% | 2.00h | 12-11 16:00 → 12-11 18:00 |
+| ROBO | +12.122008% | 2.00h | 12-11 18:00 → 12-11 20:00 |
+| BTW | +9.021869% | 2.00h | 12-11 16:15 → 12-11 18:15 |
+| EDEN | -7.512432% | 0.50h | 12-11 20:00 → 12-11 20:30 |
+| BLUE | -6.509752% | 1.00h | 12-11 16:00 → 12-11 17:00 |
+| HEMI | -5.980709% | 0.25h | 12-11 16:00 → 12-11 16:15 |
+| EDEN | -4.809730% | 2.00h | 12-11 16:45 → 12-11 18:45 |
+| AIA | -4.613811% | 2.25h | 12-11 16:00 → 12-11 18:15 |
 
 [Download all closed long trades (CSV)](/data/journal/2026-12-11-crypto-mapflow.csv)
 
