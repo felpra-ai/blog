@@ -34,6 +34,15 @@ const enHref = new URL('/en' + koPath, Astro.site).href;
 const lab = T.lab ? { href: `${en ? '/en' : ''}/methodology/#lab-book`, label: en ? 'Why it is a lab book →' : '실험 장부란 →' } : null;
 // 12-09 세 시장 비교 — 시황 목록 머리에서 들어간다.
 const compare = col === 'market' ? { href: `${en ? '/en' : ''}/market/compare/`, label: en ? 'Three markets side by side →' : '세 시장 한눈에 비교 →' } : null;
+// 12-13 국내장 매매일지 휴재 (사용자 결정 12-13) — 본체 새 엔진(mapflow) 국장 체결 0건 결함
+// (HANDOFF_2026_12_13_mapflow_paper_read_path §4-3: 진입 결정 675·체결 0, gate_bar_before_decision).
+// 0건을 정상처럼 싣지 않는다(본체 R-0 조건 5). 결함이 풀려 국장 일지를 다시 올리면 이 줄을 false 로.
+const KR_JOURNAL_PAUSED = true;
+const pause = col === 'journal' && KR_JOURNAL_PAUSED
+  ? (en
+    ? ['The Korea trading journal is paused.', "We are checking the new engine's Korea fills and will resume once that is done."]
+    : ['국내장 매매일지는 잠시 쉽니다.', '새 엔진의 국내장 체결을 점검하고 있어, 점검이 끝나면 다시 올립니다.'])
+  : null;
 const allTime = col === 'track-record' ? { href: `${en ? '/en' : ''}/track-record/all-time/`, label: en ? 'All-time record →' : '전체 기간 성적 →' } : null;
 ---
 <BaseLayout title={`${T.title} — FELPRA`} description={T.desc} lang={lang}>
@@ -44,6 +53,7 @@ const allTime = col === 'track-record' ? { href: `${en ? '/en' : ''}/track-recor
     <p class="eyebrow">{T.eyebrow}</p>
     <h1>{T.title}</h1>
     <p class="muted lede">{T.desc} {lab && <a href={lab.href}>{lab.label}</a>} {allTime && <a href={allTime.href}>{allTime.label}</a>}{compare && <a href={compare.href}>{compare.label}</a>}</p>
+    {pause && <p class="pause" role="status"><strong>{pause[0]}</strong> {pause[1]}</p>}
   </section>
   <section class="feed container-wide">
     {page.data.length === 0
@@ -59,4 +69,5 @@ const allTime = col === 'track-record' ? { href: `${en ? '/en' : ''}/track-recor
   .lede a { color: var(--amber); }
   .feed { padding: 8px 24px 40px; }
   .empty { padding:32px 0; }
+  .pause { max-width:560px; margin:14px 0 0; padding:10px 14px; font-size:14px; color:var(--text); border-left:3px solid var(--amber); background:color-mix(in srgb, var(--amber) 8%, transparent); border-radius:4px; }
 </style>
