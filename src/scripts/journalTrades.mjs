@@ -20,9 +20,10 @@ export function parseTrades(source) {
 }
 
 export function tradePage(rows, {query = '', order = 'recent', page = 0} = {}) {
-  const q = query.trim().toLocaleLowerCase();
+  const fold = s => s.normalize('NFC').toLocaleLowerCase().replace(/\s+/gu, '');
+  const q = fold(query);
   const recent = (a, b) => Date.parse(b.exit) - Date.parse(a.exit) || a.index - b.index;
-  const filtered = rows.filter(r => (r.label ?? r.symbol).toLocaleLowerCase().includes(q) || r.symbol.toLocaleLowerCase().includes(q));
+  const filtered = rows.filter(r => fold(r.label ?? r.symbol).includes(q) || fold(r.symbol).includes(q));
   filtered.sort(order === 'profit' ? (a,b) => b.pnl - a.pnl || recent(a,b) :
     order === 'loss' ? (a,b) => a.pnl - b.pnl || recent(a,b) : recent);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -34,6 +35,16 @@ const strings = {
   ko: ['대표 거래','전체 거래','종목 검색','정렬','최근 청산순','손익 높은순','손익 낮은순','이전','다음','불러오는 중…','거래를 불러오지 못했어. 다시 눌러줘.','일치하는 거래가 없어요.','이익','손실','보합','거래 보기'],
   en: ['Notable trades','All trades','Search symbols','Sort','Latest close','Highest P&L','Lowest P&L','Previous','Next','Loading…','Could not load trades. Select All trades to retry.','No matching trades.','Win','Loss','Flat','Trade view'],
 };
+
+export function labelTrades(rows, metadata, lang, fallback = new Map()) {
+  return rows.map(row => {
+    const pair = metadata && Object.hasOwn(metadata, row.symbol) ? metadata[row.symbol] : null;
+    const preferred = pair?.[lang];
+    const label = typeof preferred === 'string' && preferred.endsWith('(' + row.symbol + ')') ?
+      preferred : fallback.get(row.symbol) ?? row.symbol;
+    return {...row, label};
+  });
+}
 
 export function initTradeView(root, lang, fetcher = fetch) {
   const en = lang === 'en';
@@ -95,9 +106,16 @@ export function initTradeView(root, lang, fetcher = fetch) {
     if (rows) { render(); return; }
     message.textContent=s[9]; hideExtras();
     if (!request) request = (async () => {
-      const response = await fetcher(root.dataset.journalTrades);
+      const url = root.dataset.journalTrades;
+      const labels = (async () => {
+        try {
+          const data = await fetcher(url.replace(/\.csv$/, '.names.json'), {signal: AbortSignal.timeout(3000)});
+          return data.ok ? await data.json() : null;
+        } catch { return null; }
+      })();
+      const response = await fetcher(url);
       if (!response.ok) throw new Error('Journal unavailable');
-      rows = parseTrades(await response.text()).map(row => ({...row,label:names.get(row.symbol) ?? row.symbol}));
+      rows = labelTrades(parseTrades(await response.text()), await labels, en ? 'en' : 'ko', names);
       all.textContent = s[1] + ' (' + rows.length + ')';
     })().finally(() => {request=undefined;});
     try { await request; if (mode==='all') render(); }

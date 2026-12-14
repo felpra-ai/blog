@@ -43,3 +43,32 @@ if (process.env.CHECK_JOURNAL_DIST === '1') test('each built KO/EN journal has o
   }
   assert.ok(!read('dist/journal/2026-12-10-kr-journal/index.html').includes('data-journal-trades="/'));
 });
+
+test('language-specific metadata labels non-representative trades without changing trade fields', async () => {
+  const { labelTrades } = await import('../src/scripts/journalTrades.mjs');
+  const rows = parseTrades(read(dir+'/2026-12-14-crypto-mapflow.csv'));
+  const metadata = JSON.parse(read(dir+'/2026-12-14-crypto-mapflow.names.json'));
+  const ko = labelTrades(rows, metadata, 'ko');
+  assert.equal(ko.length, 471);
+  assert.ok(tradePage(ko,{query:'엑스알피'}).rows.some(r=>r.symbol==='XRP'));
+  assert.ok(tradePage(ko,{query:'리플'}).rows.every(r=>r.symbol==='XRP'));
+  assert.deepEqual(ko.map(({label,...row})=>row),rows);
+  const en = labelTrades(rows, metadata, 'en');
+  assert.ok(tradePage(en,{query:'리플'}).count === 0);
+  assert.equal(labelTrades([{symbol:'ABC'}],{ABC:{ko:'Wrong(ZZZ)'}},'ko')[0].label,'ABC');
+});
+test('each existing journal’s name asset contains only names of published symbols', () => {
+  for(const file of files) {
+    const rows = parseTrades(read(dir+'/'+file));
+    const symbols = new Set(rows.map(r=>r.symbol));
+    const map = JSON.parse(read(dir+'/'+file.replace('.csv','.names.json')));
+    assert.ok(Object.keys(map).length > symbols.size * .9,file);
+    for(const [sym,labels] of Object.entries(map)) {
+      assert.ok(symbols.has(sym),file+' '+sym);
+      for(const [lang,label] of Object.entries(labels)) {
+        assert.ok(['ko','en'].includes(lang) && typeof label==='string' && label.endsWith('('+sym+')'));
+        if(lang==='en') assert.doesNotMatch(label,/[가-힣]/);
+      }
+    }
+  }
+});
