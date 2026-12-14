@@ -22,7 +22,7 @@ metrics:
   held_for_check: 3
   profit_factor: 1.13
   payoff_ratio: 1.13
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-14T19:43:56+09:00
 ogImage: /og/journal/2026-12-11-crypto-mapflow-journal-en--crypto--01_joy.jpg
 altUrl: /journal/2026-12-11-crypto-mapflow-journal/
 altLang: ko
@@ -30,7 +30,7 @@ altLang: ko
 
 > **2026-12-14 correction**: The first version (2026-12-13 23:46 KST) showed returns before costs and only 18 of the closed trades. Recomputed from the designated ledger view.
 
-> **STAMP_DATE correction**: Scope aligned to longs entered after the first public run (2026-12-11 18:02:46 KST) whose check is complete. The previous version (2026-12-14 00:05 KST, 106 trades) included 85 trades entered before that time and closed in this window. 3 trades whose decision time is still being checked are held back; this version has 18. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
+> **2026-12-14 correction**: Scope aligned to longs entered after the first public run (2026-12-11 18:02:46 KST) whose check is complete. The previous version (2026-12-14 00:05 KST, 106 trades) included 85 trades entered before that time and closed in this window. 3 trades whose decision time is still being checked are held back; this version has 18. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
 
 > Data as of 2026-12-11; cutoff (KST): 2026-12-11 15:43:00 inclusive to 2026-12-11 21:00 exclusive (by close time).
 > Validation paper trading — the policy is for validation and unregistered; no position size or limit.

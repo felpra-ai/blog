@@ -20,7 +20,7 @@ metrics:
   public_from: "2026-12-11T18:10:27+09:00"
   profit_factor: 0.25
   payoff_ratio: 1.04
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-14T19:43:56+09:00
 ogImage: /og/journal/2026-12-12-us-mapflow-journal-en--us--02_sad.jpg
 altUrl: /journal/2026-12-12-us-mapflow-journal/
 altLang: ko
@@ -28,7 +28,7 @@ altLang: ko
 
 > **2026-12-14 correction**: The first version (2026-12-13 23:46 KST) showed returns before costs. Recomputed from the designated ledger view.
 
-> **STAMP_DATE correction**: Re-checked against the first public run (2026-12-11 18:10:27 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
+> **2026-12-14 correction**: Re-checked against the first public run (2026-12-11 18:10:27 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
 
 > Data as of 2026-12-12; cutoff (KST): 2026-12-11 17:03:00 inclusive to 2026-12-12 09:05 exclusive (by close time).
 > Validation paper trading — the policy is for validation and unregistered; no position size or limit.

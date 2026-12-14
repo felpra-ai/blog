@@ -20,13 +20,13 @@ metrics:
   public_from: "2026-12-11T18:07:40+09:00"
   profit_factor: 0.46
   payoff_ratio: 1.31
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-14T19:43:56+09:00
 ogImage: /og/journal/2026-12-14-kr-mapflow-journal-en--kr--02_sad.jpg
 altUrl: /journal/2026-12-14-kr-mapflow-journal/
 altLang: ko
 ---
 
-> **STAMP_DATE correction**: Re-checked against the first public run (2026-12-11 18:07:40 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
+> **2026-12-14 correction**: Re-checked against the first public run (2026-12-11 18:07:40 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
 
 > Data as of 2026-12-14; cutoff (KST): 2026-12-13 17:00:00 inclusive to 2026-12-14 17:00 exclusive (by close time).
 > Validation paper trading — the policy is for validation and unregistered; no position size or limit.
