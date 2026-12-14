@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -19.71
+     "ret": -20.55
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1605,20 +1605,20 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-14T00:05:51+00:00",
+ "generated_at": "2026-12-14T08:01:02+00:00",
  "judgement": {
   "as_of": "2026-12-14",
   "signal": {
    "crypto": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-13",
-     "end": "2026-12-13",
-     "n": 213388,
+     "start": "2026-11-14",
+     "end": "2026-12-14",
+     "n": 203426,
      "status": "ok",
-     "hit_rate": 0.4271,
-     "baseline": 0.6096,
-     "edge": -0.1825,
+     "hit_rate": 0.4358,
+     "baseline": 0.598,
+     "edge": -0.1622,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1626,13 +1626,13 @@
    "kr_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-13",
-     "end": "2026-12-13",
-     "n": 59733,
+     "start": "2026-11-14",
+     "end": "2026-12-14",
+     "n": 57664,
      "status": "ok",
-     "hit_rate": 0.5093,
-     "baseline": 0.5233,
-     "edge": -0.014,
+     "hit_rate": 0.5097,
+     "baseline": 0.5261,
+     "edge": -0.0164,
      "skill_status": "no_skill",
      "anti": false
     }
@@ -1640,13 +1640,13 @@
    "us_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-13",
-     "end": "2026-12-13",
-     "n": 75700,
+     "start": "2026-11-14",
+     "end": "2026-12-14",
+     "n": 71251,
      "status": "ok",
-     "hit_rate": 0.45,
-     "baseline": 0.5534,
-     "edge": -0.1034,
+     "hit_rate": 0.4431,
+     "baseline": 0.5628,
+     "edge": -0.1197,
      "skill_status": "no_skill",
      "anti": true
     }
@@ -1670,21 +1670,21 @@
      "window_id": "all_time",
      "start": "2026-05-08",
      "end": "2026-12-14",
-     "n": 2802,
+     "n": 2812,
      "status": "ok",
      "hit_rate": 0.4118,
-     "baseline": 0.5325,
-     "edge": -0.1206
+     "baseline": 0.5313,
+     "edge": -0.1195
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-15",
      "end": "2026-12-14",
-     "n": 369,
+     "n": 379,
      "status": "ok",
-     "hit_rate": 0.3902,
-     "baseline": 0.5312,
-     "edge": -0.1409
+     "hit_rate": 0.3905,
+     "baseline": 0.5224,
+     "edge": -0.1319
     }
    ],
    "kr_stock": [
@@ -1692,21 +1692,21 @@
      "window_id": "all_time",
      "start": "2026-04-21",
      "end": "2026-12-14",
-     "n": 3880,
+     "n": 3916,
      "status": "ok",
-     "hit_rate": 0.3162,
-     "baseline": 0.4361,
-     "edge": -0.1198
+     "hit_rate": 0.3136,
+     "baseline": 0.4405,
+     "edge": -0.1269
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-15",
      "end": "2026-12-14",
-     "n": 522,
+     "n": 558,
      "status": "ok",
-     "hit_rate": 0.3352,
-     "baseline": 0.3525,
-     "edge": -0.0172
+     "hit_rate": 0.3154,
+     "baseline": 0.3889,
+     "edge": -0.0735
     }
    ],
    "us_stock": [
@@ -1819,11 +1819,11 @@
    {
     "layer": "signal_24h",
     "market": "crypto",
-    "interval": "15m",
-    "n": 101904,
-    "hit_rate": 0.3733,
-    "baseline": 0.6314,
-    "edge": -0.2581
+    "interval": "1d",
+    "n": 1859,
+    "hit_rate": 0.4013,
+    "baseline": 0.646,
+    "edge": -0.2448
    }
   ],
   "macro": {
