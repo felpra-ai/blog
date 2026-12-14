@@ -15,13 +15,13 @@ const { col, lang, page } = Astro.props;
 const TEXT: Record<Lang, Record<Sec, { eyebrow: string; title: string; desc: string; lab?: boolean }>> = {
   ko: {
     market: { eyebrow: '매일 · 시황', title: '시황', desc: '장 마감 뒤 시장별(코인·국장·미장) 레짐, 업종 흐름, 다가오는 일정을 정리합니다.' },
-    journal: { eyebrow: '매일 · 매매일지', title: '매매일지', desc: '그날 마감된 모의 거래 전부(진입·청산 시각, 손익률, 보유 시간)와 승률·손익비, 전체 거래 CSV 입니다. 진입 조건을 일부러 넓힌 실험 매매가 섞인 실험 장부라, 승률은 실험 결과이지 시스템 실력 지표가 아닙니다. 수수료·세금은 빠져 있습니다.', lab: true },
+    journal: { eyebrow: '매일 · 매매일지', title: '매매일지', desc: '그날 마감된 모의 거래 전부(진입·청산 시각, 손익률, 보유 시간)와 승률·손익비, 전체 거래 CSV 입니다. 진입 조건을 일부러 넓힌 실험 매매가 섞인 실험 장부라, 승률은 실험 결과이지 시스템 실력 지표가 아닙니다. 손익률 기준은 장부마다 다릅니다 — 이전 장부 일지는 수수료·세금이 빠진 값(비용 차감 전), 검증용 모의매매 일지(2026-12-11 첫 공개 회차 이후 진입분)는 왕복 비용을 뺀 값(비용 차감 뒤)이고, 둘은 합산하지 않습니다.', lab: true },
     spotlight: { eyebrow: '매주 · 스포트라이트', title: '스포트라이트', desc: '평소보다 거래대금이 크게 몰린 종목을 주 1회 정리합니다(국장·미장). 관심도 지표일 뿐 추천 목록이 아닙니다.' },
     'track-record': { eyebrow: '매주 · 트랙 레코드', title: '트랙 레코드', desc: '시장별 모의매매 결과를 주 1회 요약합니다. 2026-12-11 까지는 옛 엔진의 Quorum 회의록, 그 뒤는 새 엔진(MapFlow) 실험 장부의 주간 기록(손익은 비용 차감 뒤)이며 둘을 합치지 않습니다. 실험 매매가 포함된 수치입니다.', lab: true },
   },
   en: {
     market: { eyebrow: 'Daily · Market', title: 'Market', desc: "Each market's read after the close — regime, sector breadth and upcoming events for crypto, Korea and US." },
-    journal: { eyebrow: 'Daily · Journal', title: 'Journal', desc: 'Every paper trade that closed that day (entry/exit time, % P&L, holding time), win rate and profit factor, with a CSV of all trades. This is a lab book that includes exploration trades with deliberately widened entry conditions, so the win rate is an experiment result, not a measure of system skill. Fees and taxes not included.', lab: true },
+    journal: { eyebrow: 'Daily · Journal', title: 'Journal', desc: 'Every paper trade that closed that day (entry/exit time, % P&L, holding time), win rate and profit factor, with a CSV of all trades. This is a lab book that includes exploration trades with deliberately widened entry conditions, so the win rate is an experiment result, not a measure of system skill. The return basis differs by ledger: previous-ledger journals exclude fees and taxes (before costs); validation paper-trading journals (entries after the first public run on 2026-12-11) are after round-trip costs. The two are never combined.', lab: true },
     spotlight: { eyebrow: 'Weekly · Spotlight', title: 'Spotlight', desc: 'Weekly volume radar (Korea, US) — symbols trading far above their usual turnover. An attention gauge, not a pick list.' },
     'track-record': { eyebrow: 'Weekly · Track Record', title: 'Track Record', desc: 'Weekly summary of paper-trading results by market. Through 2026-12-11 these are the retired engine\'s Quorum minutes; after that, the new engine (MapFlow) experiment ledger\'s weekly record (returns after costs). The two are not combined. Figures include exploration trades.', lab: true },
   },
@@ -34,14 +34,15 @@ const enHref = new URL('/en' + koPath, Astro.site).href;
 const lab = T.lab ? { href: `${en ? '/en' : ''}/methodology/#lab-book`, label: en ? 'Why it is a lab book →' : '실험 장부란 →' } : null;
 // 12-09 세 시장 비교 — 시황 목록 머리에서 들어간다.
 const compare = col === 'market' ? { href: `${en ? '/en' : ''}/market/compare/`, label: en ? 'Three markets side by side →' : '세 시장 한눈에 비교 →' } : null;
-// 12-13 국내장 매매일지 휴재 (사용자 결정 12-13) — 본체 새 엔진(mapflow) 국장 체결 0건 결함
-// (HANDOFF_2026_12_13_mapflow_paper_read_path §4-3: 진입 결정 675·체결 0, gate_bar_before_decision).
-// 0건을 정상처럼 싣지 않는다(본체 R-0 조건 5). 결함이 풀려 국장 일지를 다시 올리면 이 줄을 false 로.
-const KR_JOURNAL_PAUSED = true;
+// 12-13 국내장 매매일지 휴재 안내(사용자 결정 12-13) → 12-14 해제(사용자 결정 12-14, 일일 목록만).
+// 빠진 국장 일지는 없다: 국장 일지는 평일만 나가고, 12-11(금) 이전 장부 다음이 12-14(월) 17:00 검증용 모의매매다.
+// kr 체결 0 은 엔진 결함이 아니라 장부가 12-11(금) 장 마감 뒤 시작한 탓(본체 notice_admin_v1_sources 12-14 00:00 줄).
+// 주간 공개는 이것과 별개로 계속 꺼져 있다(트랙레코드 공개 종료 f73ce0aa · mac_admin mapflow_weekly KR_PAUSED).
+const KR_JOURNAL_PAUSED = false;
 const pause = col === 'journal' && KR_JOURNAL_PAUSED
   ? (en
-    ? ['The Korea trading journal is paused.', "We are checking the new engine's Korea fills and will resume once that is done."]
-    : ['국내장 매매일지는 잠시 쉽니다.', '새 엔진의 국내장 체결을 점검하고 있어, 점검이 끝나면 다시 올립니다.'])
+    ? ['The Korea trading journal is paused.', 'We are checking the Korea fills of validation paper trading and will resume once that is done.']
+    : ['국내장 매매일지는 잠시 쉽니다.', '검증용 모의매매의 국내장 체결을 점검하고 있어, 점검이 끝나면 다시 올립니다.'])
   : null;
 const allTime = col === 'track-record' ? { href: `${en ? '/en' : ''}/track-record/all-time/`, label: en ? 'All-time record →' : '전체 기간 성적 →' } : null;
 ---

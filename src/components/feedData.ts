@@ -31,11 +31,12 @@ export function latestByMarket(list: Entry[], markets: string[] = ['crypto', 'kr
   return markets.filter((m) => out[m]).map((m) => [m, out[m]]);
 }
 
-/** 생성기 규약: /data/journal/<data_as_of>-<market>.csv — 파일이 있을 때만 경로를 준다. */
+/** 생성기 규약: /data/journal/<data_as_of>-<market>.csv — 파일이 있을 때만 경로를 준다.
+ *  검증용 모의매매 일지(slug …-mapflow-journal[-en])는 /data/journal/<data_as_of>-<market>-mapflow.csv (비용 차감 뒤). */
 export function journalCsv(e: Entry): string | null {
   const m = e.m[0];
   if (!m || !e.a) return null;
-  const rel = `/data/journal/${e.a}-${m}.csv`;
+  const rel = `/data/journal/${e.a}-${m}${/-mapflow-journal(?:-en)?$/.test(e.s) ? '-mapflow' : ''}.csv`;
   return fs.existsSync(path.join(process.cwd(), 'public', rel)) ? rel : null;
 }
 

@@ -415,3 +415,67 @@ describe('공개 빌드 B — 트랙레코드 라우트가 되살아난 경우',
   });
   commonExposureChecks('B', () => ctx);
 });
+
+// ── 매매일지 장부 구분 (2026-12-14 16:51 사용자 결정) ─────────────────────────────────────
+// 검증용 모의매매 일지 = 시장별 첫 공개 회차 이후 진입분 · 비용 차감 뒤 한 기준(본문·목록·CSV·회고) · 독자 글자에 내부 코드명 없음.
+// 이전 장부 일지·CSV 는 비용 차감 전 표기 그대로. 주소·슬러그·CSV 파일명(…-mapflow…)은 내부 식별자라 그대로 둔다.
+
+describe('매매일지 장부 구분', () => {
+  const J = path.join(ROOT, 'src/content/journal');
+  const D = path.join(ROOT, 'public/data/journal');
+  const FIRST_PUBLIC = { crypto: '2026-12-11T18:02:46+09:00', kr: '2026-12-11T18:07:40+09:00', us: '2026-12-11T18:10:27+09:00' };
+  const NEW_HEAD = 'symbol,pnl_pct_after_costs,holding_hours,entry_kst,exit_kst';
+
+  test('검증용 모의매매 CSV = 비용 차감 뒤 5열 · 첫 공개 회차 정각 이후 진입분만 · 글 건수와 같음', () => {
+    const files = fs.readdirSync(D).filter((f) => /-mapflow\.csv$/.test(f));
+    assert.ok(files.length >= 4);
+    for (const f of files) {
+      const [head, ...rows] = fs.readFileSync(path.join(D, f), 'utf8').trimEnd().split('\n');
+      assert.equal(head, NEW_HEAD, f);
+      const m = f.match(/^\d{4}-\d{2}-\d{2}-(crypto|kr|us)-mapflow\.csv$/)[1];
+      for (const r of rows) assert.ok(Date.parse(r.split(',')[3]) >= Date.parse(FIRST_PUBLIC[m]), `${f}: ${r}`);
+      const md = fs.readFileSync(path.join(J, f.replace('-mapflow.csv', '-mapflow-journal.md')), 'utf8');
+      assert.equal(Number(md.match(/^\s+closed_trades: (\d+)$/m)[1]), rows.length, f);
+    }
+  });
+
+  test('검증용 모의매매 글: 독자 글자에 내부 코드명 없음 · 비용 차감 뒤 · 정정 이력 유지', () => {
+    const files = fs.readdirSync(J).filter((f) => /-mapflow-journal(?:-en)?\.md$/.test(f));
+    assert.ok(files.length >= 8);
+    for (const f of files) {
+      const md = fs.readFileSync(path.join(J, f), 'utf8');
+      const en = f.endsWith('-en.md');
+      const visible = md.replace(/\]\([^)]*\)/g, '')
+        .replace(/^\s*(altUrl|policy_version|source|ogImage|public_from):.*$/gm, '')
+        .replace(/\/[\w/.-]*mapflow[\w/.-]*/g, '');
+      assert.doesNotMatch(visible, /mapflow|signal_engine|cutover|엔진|engine/i, f);
+      assert.match(md, en ? /after costs/ : /비용 차감 뒤/, f);
+      assert.match(md, en ? /Validation paper trading/ : /검증용 모의매매/, f);
+      assert.doesNotMatch(md, /pnl_pct_before_costs/, f);
+    }
+  });
+
+  test('이전 장부 일지·CSV 는 비용 차감 전 표기 그대로 (새 문구 · 새 CSV 열 없음)', () => {
+    const csvs = fs.readdirSync(D).filter((f) => /^\d{4}-\d{2}-\d{2}-(crypto|kr|us)\.csv$/.test(f));
+    assert.ok(csvs.length > 100);
+    for (const f of csvs) assert.match(fs.readFileSync(path.join(D, f), 'utf8').split('\n')[0], /^symbol,pnl_pct,/, f);
+    for (const f of fs.readdirSync(J).filter((x) => /-journal(?:-en)?\.md$/.test(x) && !/mapflow/.test(x))) {
+      assert.doesNotMatch(fs.readFileSync(path.join(J, f), 'utf8'), /검증용 모의매매|Validation paper trading|pnl_pct_after_costs/, f);
+    }
+  });
+
+  test('목록 칩: 같은 날 · 같은 시장에 두 장부가 있을 때만 일반어로 구분', async () => {
+    const { renderDays, groupDays } = await import('../src/components/feedCore.ts');
+    const E = (d, s, m = 'crypto') => ({ d, c: 'journal', m: [m], s, t: `${d} ${s}`, a: d });
+    const days = groupDays([E('2026-12-12', '2026-12-12-crypto-mapflow-journal'),
+      E('2026-12-11', '2026-12-11-crypto-mapflow-journal'), E('2026-12-11', '2026-12-11-crypto-journal'),
+      E('2026-12-11', '2026-12-11-kr-journal', 'kr')]);
+    const ko = renderDays(days, 'ko');
+    assert.match(ko, />코인 · 검증용 모의매매</);
+    assert.match(ko, />코인 · 이전 장부</);
+    assert.match(ko, />국장</);
+    assert.equal((ko.match(/검증용 모의매매/g) ?? []).length, 2);     // 12-11 칩 글자 + aria-label 한 쌍뿐(12-12 는 시장 이름만)
+    assert.doesNotMatch((ko + renderDays(days, 'en')).replace(/href="[^"]*"/g, ''), /mapflow/i);   // 주소(내부 식별자)만 예외
+    assert.match(renderDays(days, 'en'), />Crypto · validation paper trading</);
+  });
+});

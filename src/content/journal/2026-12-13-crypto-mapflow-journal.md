@@ -1,33 +1,42 @@
 ---
-title: "2026-12-13 코인 매매일지 — MapFlow 실험 장부"
+title: "2026-12-13 코인 매매일지 — 벵갈"
 date: 2026-12-13T21:00:00+09:00
-description: "MapFlow 모의매매 롱 청산 483건, 승률 34.4%(비용 차감 뒤)."
+description: "벵갈(암호화폐) 매매일지: 480건, 승률 34.2%, 평균 -0.48% (모의매매, 비용 차감 뒤)"
 category: journal
 markets: [crypto]
-tags: [journal, mapflow]
+tags: [journal, review]
 lang: ko
 draft: false
 data_as_of: 2026-12-13
 metrics:
-  closed_trades: 483
-  wins: 166
-  losses: 317
-  win_rate_pct: 34.4
-  avg_pnl_pct: -0.477
+  closed_trades: 480
+  wins: 164
+  losses: 316
+  win_rate_pct: 34.2
+  avg_pnl_pct: -0.48
   account: paper
   source: "FELPRA MapFlow experimental paper ledger"
-  profit_factor: 0.57
-  payoff_ratio: 1.08
-updated: 2026-12-14T00:05:08+09:00
+  policy_version: "mapflow-paper/0-unregistered"
+  public_from: "2026-12-11T18:02:46+09:00"
+  held_for_check: 3
+  profit_factor: 0.56
+  payoff_ratio: 1.09
+persona_source: "content_studio r1249"
+updated: STAMP_AT_PUBLISH
+ogImage: /og/journal/2026-12-13-crypto-mapflow-journal--crypto--02_sad.jpg
 altUrl: /journal/2026-12-13-crypto-mapflow-journal-en/
 altLang: en
 ---
 
 > **2026-12-14 정정**: 처음 올린 판(2026-12-13 23:46 KST)은 손익률이 비용 차감 전 값이었고, 청산 거래도 480건만 담겼습니다. 본체가 지정한 장부 뷰로 다시 계산했습니다.
 
+> **STAMP_DATE 정정**: 첫 공개 회차(2026-12-11 18:02:46 KST) 이후 진입 기준으로 다시 확인했습니다. 결정 시각 대조가 끝나지 않은 3건은 이번 판에서 빼, 483건에서 480건이 됐습니다. 공개 CSV 는 비용 차감 뒤 손익만 남기고 비용 차감 전 열을 뺐습니다. 제목·안내는 일반어(검증용 모의매매)로 바꾸고 마감 회고를 덧붙였습니다. 주소는 그대로입니다.
+
 > 기준: KST 2026-12-12 21:00:00 포함 ~ 2026-12-13 21:00 제외 (청산 시각 기준).
-> MapFlow 실험용 모의매매만 집계합니다 — 정책 판 `mapflow-paper/0-unregistered`(검증용·미등록), 포지션 크기·한도 없음.
-> 손익률은 수수료·세금(왕복 비용, 거래당 0.08%p)을 뺀 값입니다. 이전 엔진 장부와 합산하지 않습니다(옛 엔진 signal_engine_v1 · 엔진 경계 `mapflow-cutover-20261211`, 2026-12-11 17:55:53 KST). 투자 조언이 아닙니다.
+> 검증용 모의매매 기록입니다 — 정책은 검증용·미등록이고, 포지션 크기·한도가 없습니다.
+> 손익률은 수수료·세금(왕복 비용, 거래당 0.08%p)을 뺀 값입니다 — 본문·CSV·회고 모두 같은 기준. 비용 차감 전 값인 이전 장부와 합산하지 않습니다(장부 전환 2026-12-11 17:55:53 KST). 투자 조언이 아닙니다.
+
+> 첫 공개 회차 직후에 진입한 3건은 결정 시각을 본체 원장과 대조하는 중이라 이번 글에서 뺐습니다. 확인되면 정정으로 더합니다.
 
 <div class="ls-tabs">
 <input type="radio" name="ls-tab" id="ls-tab-long" checked>
@@ -36,16 +45,21 @@ altLang: en
 <label for="ls-tab-short">숏 거래</label>
 <div class="ls-panel ls-panel-long">
 
-## 롱 청산 거래
+## 핵심 요약
 
-MapFlow 모의매매 롱 청산 483건, 승률 34.4%(비용 차감 뒤).
+- **롱 청산 480건**, 승률 **34.2%**, 거래당 평균 손익률 **-0.480%** — 모두 비용 차감 뒤.
+- 이익 / 손실 / 보합: 164 / 316 / 0
+- 손익비 **1.09** · 프로핏팩터 **0.56**
 
-- 이익 / 손실 / 보합: 166 / 317 / 0
-- 거래당 평균 손익률(비용 차감 뒤): -0.477%
-- 손익비: 1.08
-- 프로핏팩터: 0.57
+## 마감 회고
 
-### 이익·손실 각 상위 5건
+비용을 뺀 뒤 닫힌 롱 거래 480건 가운데 164건이 이익, 316건이 손실로 끝났다. 승률은 34.2%, 거래당 평균 손익률은 -0.480%였다. 이익이 가장 컸던 거래는 CFX +56.75%였다.
+
+## 다음을 위해
+
+비용을 뺀 뒤 손실이 가장 컸던 거래는 META2 -16.00%(보유 2시간), TRUST -14.61%(보유 2시간), XTER -11.71%(보유 2시간)였다.
+
+### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
 | 종목 | 손익률(비용 차감 뒤) | 보유 | 진입 → 청산 (KST) |
 |---|---:|---:|---|
@@ -60,7 +74,7 @@ MapFlow 모의매매 롱 청산 483건, 승률 34.4%(비용 차감 뒤).
 | MNT | -9.603810% | 4.00h | 12-13 11:30 → 12-13 15:30 |
 | UB | -9.089009% | 4.50h | 12-13 13:30 → 12-13 18:00 |
 
-[전체 롱 청산 거래 CSV](/data/journal/2026-12-13-crypto-mapflow.csv)
+**전체 데이터** — 롱 청산 480건 전량: [CSV 다운로드](/data/journal/2026-12-13-crypto-mapflow.csv)
 
 </div>
 <div class="ls-panel ls-panel-short">

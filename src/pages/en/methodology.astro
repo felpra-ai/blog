@@ -25,7 +25,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         fills</strong> and <strong>no tick-size rounding is applied</strong> — which is why Korean
         symbols can record prices that don't align with KRX tick sizes.</li>
       <li><strong>Fees & taxes = 0</strong>: the current model does not include commissions or
-        transaction taxes. Real-money results would be lower — read these numbers conservatively.</li>
+        transaction taxes. Real-money results would be lower — read these numbers conservatively. This is the
+        <strong>previous ledger</strong>; its journal CSV column <code>pnl_pct</code> is before costs too.</li>
+      <li><strong>Validation paper trading (from 2026-12-11)</strong>: only longs entered and closed after each market's
+        first public run (2026-12-11 KST) are included — trades entered earlier are left out even if they closed later.
+        Returns are <strong>after</strong> round-trip costs (fees and taxes; the per-trade deduction is stated in each
+        post), the same basis in the post, lists, CSV (<code>pnl_pct_after_costs</code>) and recap. Never combined with
+        the previous ledger.</li>
       <li><strong>Position sizing</strong>: trades are recorded with a per-trade sizing multiplier
         (0.25–2.0) and no capital pool. Equity curves therefore use a synthetic fixed-book model
         (400 slots) — see the model section on the

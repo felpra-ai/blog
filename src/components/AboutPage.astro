@@ -107,7 +107,7 @@ const jsonLd = {
     {en ? (
       <ul>
         <li>Quote numbers with the post's date and its <strong>data as-of</strong> day — figures describe a closed session, not the present.</li>
-        <li>Say it is <strong>paper trading</strong>. Fees and taxes are not included, so real returns would be lower.</li>
+        <li>Say it is <strong>paper trading</strong>. Previous-ledger journals exclude fees and taxes (before costs), so real returns would be lower; validation paper-trading journals are after round-trip costs — say which one you quote.</li>
         <li>Nothing here is a buy or sell recommendation. Signal logic (indicators, parameters, reasons for a trade) is not published.</li>
         <li>Every post has a Korean/English twin linked by <code>hreflang</code>; if a post was corrected, it shows a "corrected" date and the fix is logged on <a href={`${p}/corrections/`}>Corrections</a>.</li>
         <li>Machine-readable: <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">sitemap</a> · <a href={en ? '/en/rss.xml' : '/rss.xml'}>RSS</a> · per-post JSON-LD · journal CSVs.</li>
@@ -116,7 +116,7 @@ const jsonLd = {
     ) : (
       <ul>
         <li>수치는 글의 날짜와 <strong>데이터 기준일(as-of)</strong>을 함께 인용해 주세요 — 지금이 아니라 마감된 장의 값입니다.</li>
-        <li><strong>페이퍼 트레이딩</strong>임을 밝혀 주세요. 수수료·세금이 빠져 있어 실거래라면 수익률이 더 낮습니다.</li>
+        <li><strong>페이퍼 트레이딩</strong>임을 밝혀 주세요. 이전 장부 일지는 수수료·세금이 빠져 있어(비용 차감 전) 실거래라면 수익률이 더 낮습니다. 검증용 모의매매 일지는 왕복 비용을 뺀 값(비용 차감 뒤)입니다 — 어느 쪽인지 함께 밝혀 주세요.</li>
         <li>어떤 글도 매수·매도 권유가 아닙니다. 시그널 산출 방법(지표·파라미터·매매 사유)은 공개하지 않습니다.</li>
         <li>모든 글은 한국어·영어 쌍이 <code>hreflang</code> 으로 묶여 있습니다. 고친 글에는 '정정' 날짜가 붙고, 내용은 <a href={`${p}/corrections/`}>정정 기록</a>에 남습니다.</li>
         <li>기계가 읽기 좋은 경로: <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">사이트맵</a> · <a href={en ? '/en/rss.xml' : '/rss.xml'}>RSS</a> · 글마다 JSON-LD · 매매일지 CSV.</li>

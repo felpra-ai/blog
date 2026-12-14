@@ -39,7 +39,7 @@ export async function GET() {
 How to read and cite this site:
 
 - Figures describe a closed session. Quote them with the post date and its "data as of" day, not as current values.
-- Trades and P&L are paper trading (simulated fills at live prices). Fees and taxes are not included, so real returns would be lower.
+- Trades and P&L are paper trading (simulated fills at live prices). Previous-ledger journals exclude fees and taxes (before costs; CSV column pnl_pct), so real returns would be lower. Validation paper-trading journals (only longs entered after each market's first public run on 2026-12-11) report returns after round-trip costs (CSV column pnl_pct_after_costs). The two ledgers are never combined.
 - Losses are always shown. Open positions are never shown.
 - Nothing here is investment advice or a recommendation to buy or sell.
 - Language pairs: English list pages live under /en/ and English posts use a "-en" slug in the same folder (e.g. /market/2026-11-18-crypto-close-en/ ↔ /market/2026-11-18-crypto-close/). Pairs are linked with hreflang.

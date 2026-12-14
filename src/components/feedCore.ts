@@ -51,6 +51,12 @@ export function groupDays(entries: Entry[]): Day[] {
   return days;
 }
 
+/** 검증용 모의매매 일지 = 생성기 slug 규약 `<날짜>-<시장>-mapflow-journal[-en]` (주소는 그대로 두고 화면 글자에만 쓰지 않는다). */
+export const isNewLedger = (c: Col, e: Entry) => c === 'journal' && /-mapflow-journal(?:-en)?$/.test(e.s);
+export const LEDGER: Record<Lang, { fresh: string; prev: string }> = {
+  ko: { fresh: '검증용 모의매매', prev: '이전 장부' },
+  en: { fresh: 'validation paper trading', prev: 'previous ledger' },
+};
 const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
 const stripDate = (t: string) => t.replace(/^\d{4}-\d{2}-\d{2}\s*/, '');
 
@@ -59,16 +65,19 @@ export function renderDays(days: Day[], lang: Lang, inline = false): string {
   const cat = CAT[lang];
   const mkt = MKT[lang];
   const tags = (m: string[]) => m.map((x) => mkt[x] ?? x).join(' · ');
-  const chip = (d: string, c: Col, e: Entry) => {
+  // 2026-12-14 장부 전환: 내부 코드명은 쓰지 않는다. 같은 날 · 같은 시장에 새 장부 일지와 이전 장부 일지가
+  // 함께 있을 때만 일반어로 구분하고, 다른 날은 옛 목록과 똑같이 시장 이름만.
+  const both = (c: Col, items: Entry[]) => new Set(items.filter((e) => isNewLedger(c, e)
+    && items.some((x) => x !== e && x.m[0] === e.m[0] && !isNewLedger(c, x))).map((e) => e.m[0]));
+  const chip = (d: string, c: Col, e: Entry, dup: Set<string> = new Set()) => {
     const market = mkt[e.m[0]] ?? esc(e.m[0] ?? '');
-    const mapflow = c === 'journal' && /-mapflow-journal(?:-en)?$/.test(e.s);
-    const name = mapflow ? market + ' · MapFlow' : market;
+    const name = dup.has(e.m[0]) ? `${market} · ${isNewLedger(c, e) ? LEDGER[lang].fresh : LEDGER[lang].prev}` : market;
     return `<a class="fd-chip" href="${hrefOf(e)}" aria-label="${d} ${name} ${cat[c]}">${name}</a>`;
   };
   if (inline) {
     return `<ul class="fd-inline">${days.map((day) => {
       const parts = day.lines.map((l) => (l.kind === 'merged'
-        ? l.items.map((e) => chip(day.d, l.c, e)).join('')
+        ? ((dup) => l.items.map((e) => chip(day.d, l.c, e, dup)).join(''))(both(l.c, l.items))
         : `<a class="fd-title" href="${hrefOf(l.e)}">${esc(stripDate(l.e.t))}</a>`)).join('');
       return `<li class="fd-iday"><time datetime="${day.d}">${day.d}</time><span class="fd-chips">${parts}</span></li>`;
     }).join('')}</ul>`;
@@ -77,7 +86,8 @@ export function renderDays(days: Day[], lang: Lang, inline = false): string {
     const lines = day.lines.map((l) => {
       const badge = `<span class="fd-cat fd-${l.c}">${cat[l.c]}</span>`;
       if (l.kind === 'merged') {
-        const chips = l.items.map((e) => chip(day.d, l.c, e)).join('');
+        const dup = both(l.c, l.items);
+        const chips = l.items.map((e) => chip(day.d, l.c, e, dup)).join('');
         return `<li class="fd-line">${badge}<span class="fd-chips">${chips}</span></li>`;
       }
       const m = l.e.m.length ? `<span class="fd-mk">${tags(l.e.m)}</span>` : '';

@@ -1,10 +1,10 @@
 ---
-title: "2026-12-14 국내장 매매일지 — MapFlow 실험 장부"
+title: "2026-12-14 국내장 매매일지 — 코숏"
 date: 2026-12-14T17:00:00+09:00
-description: "MapFlow 모의매매 롱 청산 501건, 승률 26.1%(비용 차감 뒤)."
+description: "코숏(국내 주식) 매매일지: 501건, 승률 26.1%, 평균 -0.39% (모의매매, 비용 차감 뒤)"
 category: journal
 markets: [kr]
-tags: [journal, mapflow]
+tags: [journal, review]
 lang: ko
 draft: false
 data_as_of: 2026-12-14
@@ -16,15 +16,22 @@ metrics:
   avg_pnl_pct: -0.394
   account: paper
   source: "FELPRA MapFlow experimental paper ledger"
+  policy_version: "mapflow-paper/0-unregistered"
+  public_from: "2026-12-11T18:07:40+09:00"
   profit_factor: 0.46
   payoff_ratio: 1.31
+persona_source: "content_studio r1249"
+updated: STAMP_AT_PUBLISH
+ogImage: /og/journal/2026-12-14-kr-mapflow-journal--kr--02_sad.jpg
 altUrl: /journal/2026-12-14-kr-mapflow-journal-en/
 altLang: en
 ---
 
+> **STAMP_DATE 정정**: 첫 공개 회차(2026-12-11 18:07:40 KST) 이후 진입 기준으로 다시 확인했고 집계 숫자는 바뀌지 않았습니다. 공개 CSV 는 비용 차감 뒤 손익만 남기고 비용 차감 전 열을 뺐습니다. 제목·안내는 일반어(검증용 모의매매)로 바꾸고 마감 회고를 덧붙였습니다. 주소는 그대로입니다.
+
 > 기준: KST 2026-12-13 17:00:00 포함 ~ 2026-12-14 17:00 제외 (청산 시각 기준).
-> MapFlow 실험용 모의매매만 집계합니다 — 정책 판 `mapflow-paper/0-unregistered`(검증용·미등록), 포지션 크기·한도 없음.
-> 손익률은 수수료·세금(왕복 비용, 거래당 0.18%p)을 뺀 값입니다. 이전 엔진 장부와 합산하지 않습니다(옛 엔진 signal_engine_v1 · 엔진 경계 `mapflow-cutover-20261211`, 2026-12-11 17:55:53 KST). 투자 조언이 아닙니다.
+> 검증용 모의매매 기록입니다 — 정책은 검증용·미등록이고, 포지션 크기·한도가 없습니다.
+> 손익률은 수수료·세금(왕복 비용, 거래당 0.18%p)을 뺀 값입니다 — 본문·CSV·회고 모두 같은 기준. 비용 차감 전 값인 이전 장부와 합산하지 않습니다(장부 전환 2026-12-11 17:55:53 KST). 투자 조언이 아닙니다.
 
 <div class="ls-tabs">
 <input type="radio" name="ls-tab" id="ls-tab-long" checked>
@@ -33,16 +40,23 @@ altLang: en
 <label for="ls-tab-short">숏 거래</label>
 <div class="ls-panel ls-panel-long">
 
-## 롱 청산 거래
+## 핵심 요약
 
-MapFlow 모의매매 롱 청산 501건, 승률 26.1%(비용 차감 뒤).
-
+- **롱 청산 501건**, 승률 **26.1%**, 거래당 평균 손익률 **-0.394%** — 모두 비용 차감 뒤.
 - 이익 / 손실 / 보합: 131 / 370 / 0
-- 거래당 평균 손익률(비용 차감 뒤): -0.394%
-- 손익비: 1.31
-- 프로핏팩터: 0.46
+- 손익비 **1.31** · 프로핏팩터 **0.46**
 
-### 이익·손실 각 상위 5건
+## 마감 회고
+
+나는 오늘 장부에서 진 거래가 얼마나 잦았는지부터 확인했다. 다섯 번 들어가면 네 번 가까이 손실로 닫혔고, 승률은 26.1%에 그쳤다. 거래당 평균 손익률은 -0.394%다. 한 건에서 잃은 폭은 작지만 마이너스인 것은 분명하다.
+
+이긴 쪽을 따로 보면 053800, 298380 같은 종목이 이익을 냈다. 평균이익 폭은 평균손실 폭보다 조금 컸다. 다만 그 차이가 크지 않았고, 하루를 다 더해 보니 이익 합이 손실 합보다 작았다. 장부에 적힌 결과는 여기까지다.
+
+## 다음을 위해
+
+진 거래 가운데 124500은 -10.24%로 손실 폭이 가장 컸다. 090710은 0.25시간만 들고 있다가 -5.96%로 닫혔다. 아주 짧은 보유였는데도 손실이 작지 않았다. 000240도 -5.11%로 손실 폭이 비슷한 쪽에 머물렀다. 세 건 모두 손실 폭이 가볍지 않았다는 점이 마음에 걸린다. <img class="emoji-char" src="/characters/v2/kr/face/02_sad.png" alt="코숏" /> <img class="emoji-char" src="/characters/v2/kr/face/10_suspicious.png" alt="코숏" />
+
+### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
 | 종목 | 손익률(비용 차감 뒤) | 보유 | 진입 → 청산 (KST) |
 |---|---:|---:|---|
@@ -57,7 +71,7 @@ MapFlow 모의매매 롱 청산 501건, 승률 26.1%(비용 차감 뒤).
 | 006650 | -4.700397% | 1.75h | 12-14 09:15 → 12-14 11:00 |
 | 006800 | -4.680978% | 1.67h | 12-14 09:15 → 12-14 10:55 |
 
-[전체 롱 청산 거래 CSV](/data/journal/2026-12-14-kr-mapflow.csv)
+**전체 데이터** — 롱 청산 501건 전량: [CSV 다운로드](/data/journal/2026-12-14-kr-mapflow.csv)
 
 </div>
 <div class="ls-panel ls-panel-short">

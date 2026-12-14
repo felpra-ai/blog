@@ -1,10 +1,10 @@
 ---
-title: "2026-12-14 Korea Trading Journal — MapFlow experiment"
+title: "2026-12-14 Korea Trading Journal — Kosho"
 date: 2026-12-14T17:00:00+09:00
-description: "MapFlow paper-trading: 501 closed long trades, 26.1% win rate after costs."
+description: "Kosho (Korean equities) journal: 501 trades, 26.1% win rate, avg -0.39% (paper-trading, after costs)"
 category: journal
 markets: [kr]
-tags: [journal, mapflow]
+tags: [journal, review]
 lang: en
 draft: false
 data_as_of: 2026-12-14
@@ -16,15 +16,21 @@ metrics:
   avg_pnl_pct: -0.394
   account: paper
   source: "FELPRA MapFlow experimental paper ledger"
+  policy_version: "mapflow-paper/0-unregistered"
+  public_from: "2026-12-11T18:07:40+09:00"
   profit_factor: 0.46
   payoff_ratio: 1.31
+updated: STAMP_AT_PUBLISH
+ogImage: /og/journal/2026-12-14-kr-mapflow-journal-en--kr--02_sad.jpg
 altUrl: /journal/2026-12-14-kr-mapflow-journal/
 altLang: ko
 ---
 
+> **STAMP_DATE correction**: Re-checked against the first public run (2026-12-11 18:07:40 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
+
 > Data as of 2026-12-14; cutoff (KST): 2026-12-13 17:00:00 inclusive to 2026-12-14 17:00 exclusive (by close time).
-> MapFlow experimental paper-trading only — policy `mapflow-paper/0-unregistered` (for validation, unregistered); no position size or limit.
-> Returns are after costs (round-trip fees and taxes, 0.18 percentage points per trade). The retired engine (signal_engine_v1) ledger is separate; these numbers are not combined (engine boundary `mapflow-cutover-20261211`, 2026-12-11 17:55:53 KST). Not investment advice.
+> Validation paper trading — the policy is for validation and unregistered; no position size or limit.
+> Returns are after costs (round-trip fees and taxes, 0.18 percentage points per trade) — the same basis in this post, its CSV and the recap. Not combined with the previous ledger, whose returns are before costs (ledger switch 2026-12-11 17:55:53 KST). Not investment advice.
 
 <div class="ls-tabs">
 <input type="radio" name="ls-tab" id="ls-tab-long" checked>
@@ -33,16 +39,19 @@ altLang: ko
 <label for="ls-tab-short">Short trades</label>
 <div class="ls-panel ls-panel-long">
 
-## Closed long trades
+## Key takeaways
 
-MapFlow paper-trading: 501 closed long trades, 26.1% win rate after costs.
-
+- **501 closed long trades**, win rate **26.1%**, mean trade return **-0.394%** — all after costs.
 - Wins / losses / flat: 131 / 370 / 0
-- Mean trade return (after costs): -0.394%
-- Payoff ratio: 1.31
-- Profit factor: 0.46
+- Payoff ratio **1.31** · Profit factor **0.46**
 
-### Top 5 wins / losses
+## Recap
+Most of the closed trades lost, and the ledger records that plainly. The average win did come out a little larger than the average loss, though only by a small margin. That margin was not enough in aggregate: the wins summed to less than the losses, and each trade gave back a little on average. After costs, 26.1% of the longs closed as winners. <img class="emoji-char" src="/characters/v2/kr/face/10_suspicious.png" alt="Kosho" />
+
+## For next time
+The deepest loss was 124500 at -10.24%, closed after 2h. 090710 lost less but closed within 0.25h. 000240 posted a loss close to that one, held for a somewhat longer stretch. <img class="emoji-char" src="/characters/v2/kr/face/02_sad.png" alt="Kosho" />
+
+### Notable trades (top 5 wins · top 5 losses)
 
 | Symbol | Return after costs | Held | Entry → Exit (KST) |
 |---|---:|---:|---|
@@ -57,7 +66,7 @@ MapFlow paper-trading: 501 closed long trades, 26.1% win rate after costs.
 | 006650 | -4.700397% | 1.75h | 12-14 09:15 → 12-14 11:00 |
 | 006800 | -4.680978% | 1.67h | 12-14 09:15 → 12-14 10:55 |
 
-[Download all closed long trades (CSV)](/data/journal/2026-12-14-kr-mapflow.csv)
+**Full data** — all 501 closed long trades: [CSV download](/data/journal/2026-12-14-kr-mapflow.csv)
 
 </div>
 <div class="ls-panel ls-panel-short">
