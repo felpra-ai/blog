@@ -3,9 +3,11 @@
 // Policy + incident report + auto-generated list of corrected EN posts (frontmatter `updated`).
 // Trust principle: corrections are never hidden — same URL, visible notice, dateModified, listed here.
 import { getCollection } from 'astro:content';
+import { publicCols } from '../../lib/publicScope.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const cols = ['track-record', 'market', 'spotlight', 'journal'] as const;
+// 2026-12-14 트랙레코드 공개 종료 — 정정된 글 목록도 공개 컬렉션만(정정 사건 서술은 그대로).
+const cols = publicCols(['market', 'spotlight', 'journal']) as ('market' | 'spotlight' | 'journal')[];
 let corrected: any[] = [];
 for (const c of cols) {
   const e = await getCollection(c, ({ data }) => !data.draft && data.updated);

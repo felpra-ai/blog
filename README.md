@@ -1,15 +1,17 @@
 # FELPRA Blog (blog.felpra.ai)
 
-Static Astro site that auto-publishes FELPRA's daily trading journals, market reads, and
-verified track record — built to be read and cited by AI crawlers (GPTBot, ClaudeBot,
-PerplexityBot, Google-Extended).
+Static Astro site that auto-publishes FELPRA's daily trading journals and market reads —
+built to be read and cited by AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
 
 **Owned & published by Mac mini.** See vault `mac_mini_tasks/task_blog_publishing_pipeline.md`
 and `mac_mini_tasks/blog_repo_blueprint.md`.
 
 ## Categories
 
-- `src/content/track-record/` — verified prediction accuracy (results public, method private)
+- `src/content/track-record/` — **not public since 2026-12-14** (user decision: track record publication ended
+  on the blog and MCP). Source, git history and internal evaluation data stay; the public build drops the
+  list/weekly/all-time pages, their OG images, feed/index/llms.txt/tag/menu/sitemap entries and in-body links.
+  One place: `src/lib/publicScope.mjs`. Retired routes live in `src/pages/_track-record/` (underscore = not built).
 - `src/content/market/` — daily regime reads
 - `src/content/journal/` — trading log, published on a delay
 
@@ -42,6 +44,7 @@ File name = URL slug: `<category>/<YYYY-MM-DD>-<slug>.md` → `/market/2026-06-1
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # outputs ./dist
+npm test         # public-scope tests (builds a throwaway copy; never touches this tree)
 ```
 
 ## AI-discoverability

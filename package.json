@@ -8,6 +8,7 @@
     "prebuild": "node scripts/rebrand.mjs && node scripts/anchor_ld.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "node --test tests/public_scope.test.mjs",
     "astro": "astro"
   },
   "dependencies": {

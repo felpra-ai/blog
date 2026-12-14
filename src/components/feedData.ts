@@ -3,14 +3,16 @@ import { getCollection } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Col, Entry, Lang } from './feedCore';
+import { publicCols } from '../lib/publicScope.mjs';
 
-export const ALL_COLS: Col[] = ['track-record', 'market', 'spotlight', 'journal', 'toon'];
+// 2026-12-14 트랙레코드 공개 종료 — 홈·/posts.json·llms.txt 가 공개 컬렉션만 본다(src/lib/publicScope.mjs).
+export const ALL_COLS: Col[] = publicCols(['market', 'spotlight', 'journal', 'toon']);
 const day = (d?: Date) => (d ? new Date(d).toISOString().slice(0, 10) : undefined);
 
 /** lang 글만, 최신순. */
 export async function entries(lang: Lang, cols: Col[] = ALL_COLS): Promise<Entry[]> {
   const rows: [number, Entry][] = [];
-  for (const c of cols) {
+  for (const c of publicCols(cols) as Col[]) {
     const xs = await getCollection(c, ({ data }: any) => !data.draft && (lang === 'en' ? data.lang === 'en' : data.lang !== 'en'));
     for (const x of xs as any[]) {
       const e: Entry = { d: day(x.data.date)!, c, m: x.data.markets ?? [], s: x.slug, t: x.data.title };

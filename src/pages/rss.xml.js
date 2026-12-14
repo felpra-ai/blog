@@ -1,9 +1,11 @@
 // RSS 2.0 피드 — 네이버 서치어드바이저 RSS 제출 + 구독·디스커버리용.
 // 의존성 없이 직접 생성(정적 빌드 시 /rss.xml 로 prerender). KO 글만(홈과 동일 기준).
 import { getCollection } from 'astro:content';
+import { publicCols } from '../lib/publicScope.mjs';
 
 const SITE = 'https://blog.felpra.ai';
-const COLS = ['track-record', 'market', 'spotlight', 'journal'];
+// 2026-12-14 트랙레코드 공개 종료 — 공개 컬렉션만(src/lib/publicScope.mjs).
+const COLS = publicCols(['market', 'spotlight', 'journal']);
 
 const esc = (s) =>
   String(s ?? '')
@@ -40,7 +42,7 @@ export async function GET() {
     <title>FELPRA — Daily Market Intelligence</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>AI-published daily trading journals, market reads, and a verified track record across crypto, KR and US markets.</description>
+    <description>AI-published daily trading journals and market reads across crypto, KR and US markets.</description>
     <language>ko</language>
 ${items}
   </channel>

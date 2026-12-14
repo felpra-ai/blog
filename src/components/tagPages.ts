@@ -3,8 +3,10 @@
 //   ① EN 글 태그가 한국어 목록으로 갔고 ② spotlight·toon 글의 태그(#screener·#toon 등)는 404 였다.
 // 태그 집합은 두 언어 글을 합쳐서 만든다 → KO·EN 태그 페이지가 언제나 같은 목록으로 짝을 이룬다(siteLang EN_TWIN).
 import { getCollection } from 'astro:content';
+import { publicCols } from '../lib/publicScope.mjs';
 
-const COLLECTIONS = ['track-record', 'market', 'spotlight', 'journal', 'toon'] as const;
+// 2026-12-14 트랙레코드 공개 종료 — 그 글에만 있던 태그(#hitrate 등)는 태그 페이지도 생기지 않는다.
+const COLLECTIONS = publicCols(['market', 'spotlight', 'journal', 'toon']) as ('market' | 'spotlight' | 'journal' | 'toon')[];
 
 export async function tagPaths(lang: 'ko' | 'en') {
   const tagMap = new Map<string, any[]>();
