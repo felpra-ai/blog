@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { rehypeJournalTrades } from "./src/lib/rehypeJournalTrades.mjs";
 import sitemap from '@astrojs/sitemap';
 import { publicScopeGuard, rehypeRetiredLinks, sitemapAllows } from './src/lib/publicScope.mjs';
 
@@ -10,7 +11,7 @@ export default defineConfig({
   site: 'https://blog.felpra.ai',
   trailingSlash: 'always',
   markdown: {
-    rehypePlugins: [rehypeRetiredLinks],
+    rehypePlugins: [rehypeRetiredLinks, rehypeJournalTrades],
   },
   integrations: [
     sitemap({ filter: sitemapAllows }),

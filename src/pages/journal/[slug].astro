@@ -14,3 +14,28 @@ const d = entry.data;
 <PostLayout title={d.title} description={d.description} date={d.date} category="journal" markets={d.markets} tags={d.tags} lang={d.lang} ogImage={d.ogImage} altUrl={d.altUrl} altLang={d.altLang} updated={d.updated}>
   <Content />
 </PostLayout>
+
+<script>
+  import { initTradeView } from '../../scripts/journalTrades.mjs';
+  document.querySelectorAll('[data-journal-trades]').forEach(root => {
+    initTradeView(root, document.documentElement.lang);
+  });
+</script>
+
+<style is:global>
+  .journal-trade-view { min-width: 0; }
+  .journal-trade-view .journal-trade-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+  .journal-trade-view [hidden] { display: none !important; }
+  .journal-trade-view button, .journal-trade-view input, .journal-trade-view select {
+    font: inherit; color: var(--text); background: var(--panel-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 11px; min-height: 44px;
+  }
+  .journal-trade-view button { cursor: pointer; }
+  .journal-trade-view button[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); font-weight: 600; }
+  .journal-trade-view button:disabled { opacity: .5; cursor: default; }
+  .journal-trade-view :is(button,input,select):focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+  .journal-trade-view label { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .9em; }
+  .journal-trade-view input { width: 12rem; max-width: 100%; }
+  .journal-trade-view .journal-trade-count { font-size: .9em; }
+  .journal-trade-view .journal-trade-message:empty { display: none; }
+</style>
