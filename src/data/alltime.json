@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -24.62
+     "ret": -23.39
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1605,34 +1605,34 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-16T00:06:57+00:00",
+ "generated_at": "2026-12-16T04:48:50+00:00",
  "judgement": {
   "as_of": "2026-12-16",
   "signal": {
    "crypto": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-15",
-     "end": "2026-12-15",
-     "n": 197405,
+     "start": "2026-11-16",
+     "end": "2026-12-16",
+     "n": 190177,
      "status": "ok",
-     "hit_rate": 0.4415,
-     "baseline": 0.5928,
-     "edge": -0.1513,
+     "hit_rate": 0.4454,
+     "baseline": 0.5879,
+     "edge": -0.1425,
      "skill_status": "no_skill",
-     "anti": true
+     "anti": false
     }
    ],
    "kr_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-15",
-     "end": "2026-12-15",
-     "n": 57664,
+     "start": "2026-11-16",
+     "end": "2026-12-16",
+     "n": 57402,
      "status": "ok",
-     "hit_rate": 0.5097,
-     "baseline": 0.5261,
-     "edge": -0.0164,
+     "hit_rate": 0.5107,
+     "baseline": 0.5278,
+     "edge": -0.017,
      "skill_status": "no_skill",
      "anti": false
     }
@@ -1640,8 +1640,8 @@
    "us_stock": [
     {
      "window_id": "trailing_30d",
-     "start": "2026-11-15",
-     "end": "2026-12-15",
+     "start": "2026-11-16",
+     "end": "2026-12-16",
      "n": 71251,
      "status": "ok",
      "hit_rate": 0.4431,
@@ -1660,7 +1660,6 @@
   ],
   "signal_epochs": {
    "trailing_30d": [
-    "signal-session-close-label",
     "placeholder-rows-excluded"
    ]
   },
@@ -1692,21 +1691,21 @@
      "window_id": "all_time",
      "start": "2026-04-21",
      "end": "2026-12-16",
-     "n": 3934,
+     "n": 3943,
      "status": "ok",
-     "hit_rate": 0.3139,
-     "baseline": 0.4385,
-     "edge": -0.1246
+     "hit_rate": 0.3137,
+     "baseline": 0.4382,
+     "edge": -0.1245
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-17",
      "end": "2026-12-16",
-     "n": 540,
+     "n": 549,
      "status": "ok",
-     "hit_rate": 0.3074,
-     "baseline": 0.3778,
-     "edge": -0.0704
+     "hit_rate": 0.306,
+     "baseline": 0.377,
+     "edge": -0.071
     }
    ],
    "us_stock": [
@@ -1744,7 +1743,6 @@
    ]
   },
   "methodology_epochs": {
-   "signal-session-close-label": "2026-11-16 [kr_stock, us_stock]: The last kr/us session cycle is labeled as the session close.",
    "placeholder-rows-excluded": "2026-11-20: Identified placeholder-indicator rows are excluded from public figures.",
    "struct-horizon-fix": "2026-07-28, retroactive: 1w/1M horizon fixed; 1w/1M calls made before 2026-07-28 (2-day horizon) are excluded.",
    "struct-baseline-band": "2026-09-18 (approx.): Majority-class baseline and skill_pp published; neutral band = p33.",
@@ -1820,10 +1818,10 @@
     "layer": "signal_24h",
     "market": "crypto",
     "interval": "1d",
-    "n": 1822,
-    "hit_rate": 0.404,
-    "baseline": 0.6438,
-    "edge": -0.2398
+    "n": 1729,
+    "hit_rate": 0.4043,
+    "baseline": 0.6403,
+    "edge": -0.236
    }
   ],
   "macro": {
