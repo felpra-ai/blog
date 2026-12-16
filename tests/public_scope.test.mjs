@@ -210,8 +210,8 @@ function makeCopy(name, { restoreRoutes }) {
   // 맥미니 게시기가 월요일에 커밋하는 것
   w(`src/content/track-record/${FX.trSlug}.md`, trPost(false));
   w(`src/content/track-record/${FX.trSlug}-en.md`, trPost(true));
-  const anyOg = fs.readdirSync(path.join(ROOT, 'public/og/track-record'))[0];
-  fs.copyFileSync(path.join(ROOT, 'public/og/track-record', anyOg), path.join(dir, 'public', OG));
+  // 2026-12-16 부터 저장소에 트랙레코드 OG 이미지가 없다(.gitignore) — 아무 그림 바이트로 같은 자리에 넣는다
+  w(`public${OG}`, fs.readFileSync(path.join(ROOT, 'public/og/default.png')));
   // 누적 데이터 — 2026-12-16 부터 저장소에 없다(.gitignore · 맥미니 갱신 꺼짐). 다시 들어와도 막히는지 합성 fixture 로 본다.
   const at = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/alltime.fixture.json'), 'utf8'));
   at.generated_at = FX.allMark;
@@ -272,7 +272,9 @@ function commonExposureChecks(name, get) {
     const { dir, dist } = get();
     const urls = retiredUrls(dir);
     assert.ok(urls.includes(`/track-record/${FX.trSlug}/`) && urls.includes(OG), '게시기 픽스처 포함');
-    assert.ok(urls.length > 100, String(urls.length));
+    // 2026-12-16 부터 실제 주간 글은 저장소에 없다(.gitignore): 고정 9 + 게시기 픽스처 ko·en 4 + OG 1 = 14.
+    // 맥미니 로컬 클론에서는 무시된 실제 글·OG 까지 더해져 100 을 넘는다.
+    assert.ok(urls.length >= 14, String(urls.length));
     const served = urls.filter((u) => serve(dist, u).status !== 404);
     assert.deepEqual(served, []);
     for (const rel of ['track-record', 'en/track-record', 'og/track-record']) assert.equal(fs.existsSync(path.join(dist, rel)), false, rel);

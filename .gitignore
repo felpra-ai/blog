@@ -10,3 +10,9 @@ npm-debug.log*
 # 누적 트랙레코드 데이터 — 2026-12-14 트랙레코드 공개 중단. 저장소가 공개라 커밋하지 않는다(2026-12-16).
 # 맥미니 게시기가 다시 쓰더라도 git add -A 에 실리지 않게 한다. 시험은 tests/fixtures/alltime.fixture.json 을 쓴다.
 src/data/alltime.json
+
+# 트랙레코드 — 2026-12-16 사용자 "트랙레코드는 제거해줘". 저장소가 공개라 주간 글(Quorum 회의록·MapFlow 주간)·
+# 그 OG 이미지·구간별 적중률 이력을 커밋하지 않는다. 맥미니 생성도 기본 꺼짐(settings.mac_admin_blog_track_record).
+src/content/track-record/
+public/og/track-record/
+data/calibration_history.jsonl
