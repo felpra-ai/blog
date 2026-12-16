@@ -21,10 +21,13 @@ metrics:
   profit_factor: 0.49
   payoff_ratio: 1.17
 persona_source: "content_studio r1858 · en 44fb1f673c · voice s2/b9a53ea9"
+updated: 2026-12-16T17:59:04+09:00
 ogImage: /og/journal/2026-12-16-kr-mapflow-journal-en--kr--02_sad.jpg
 altUrl: /journal/2026-12-16-kr-mapflow-journal/
 altLang: ko
 ---
+
+> **2026-12-16 correction**: The recap said 'roughly two in three' of the closed trades lost, which understated the actual share (597 of 844 losers = 70.7%); it now reads 'about seven in ten' (first version 2026-12-16 17:02 KST). The totals, table and CSV are unchanged.
 
 ## Long vs short — closed trades
 
@@ -70,7 +73,7 @@ _Long = this post's paper-trading ledger (the Long trades tab below). Short = a 
 *Break-even = the value at which expectancy is zero with the other figures unchanged (break-even win rate: non-flat share ÷ (1 + payoff); break-even payoff: losses ÷ wins). A reference line, not a grade.*
 
 ## Recap
-Losing trades outnumbered winning ones by a wide margin in this window, and that is where I begin. Of the 844 closed long trades, roughly two in three ended below cost. Each winner, on average, earned slightly more than each loser gave up. The margin between the two was small, however, and it could not cover the much larger count of losses. Taken together, the losses outweighed the gains, and the typical trade closed at -0.458% <img class="emoji-char" src="/characters/v2/kr/face/10_suspicious.png" alt="Kosho" />
+Losing trades outnumbered winning ones by a wide margin in this window, and that is where I begin. Of the 844 closed long trades, about seven in ten ended below cost. Each winner, on average, earned slightly more than each loser gave up. The margin between the two was small, however, and it could not cover the much larger count of losses. Taken together, the losses outweighed the gains, and the typical trade closed at -0.458% <img class="emoji-char" src="/characters/v2/kr/face/10_suspicious.png" alt="Kosho" />
 
 The winners still deserve a fair account. 101730, 100790 and 053800 each closed with a solid gain. They were a minority of the ledger, and I record them as such.
 

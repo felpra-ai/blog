@@ -21,10 +21,13 @@ metrics:
   profit_factor: 0.49
   payoff_ratio: 1.17
 persona_source: "content_studio r1858 · voice s2/b9a53ea9"
+updated: 2026-12-16T17:59:04+09:00
 ogImage: /og/journal/2026-12-16-kr-mapflow-journal--kr--02_sad.jpg
 altUrl: /journal/2026-12-16-kr-mapflow-journal-en/
 altLang: en
 ---
+
+> **2026-12-16 정정**: 마감 회고의 '셋 중 둘 가까이가 손실'은 실제 비율(진 거래 597건 / 844건 = 70.7%)보다 낮게 풀어 쓴 표현이라 '열 건 중 일곱 건꼴'로 고쳤습니다(처음 올린 판 2026-12-16 17:02 KST). 집계·표·CSV 숫자는 바뀌지 않았습니다.
 
 ## 롱·숏 마감 비교
 
@@ -71,7 +74,7 @@ _롱 = 이 글의 모의매매 장부(아래 '롱 거래' 탭). 숏 = 현물로�
 
 ## 마감 회고
 
-오늘은 이긴 거래보다 진 거래가 훨씬 많았습니다. 셋 중 둘 가까이가 손실로 닫혔고, 승률은 29.3%에 머물렀습니다. 건당으로 따지면 평균 -0.458%를 잃었고, 이익을 모두 더해도 손실을 다 덮지 못했습니다. <img class="emoji-char" src="/characters/v2/kr/face/02_sad.png" alt="코숏" /> <img class="emoji-char" src="/characters/v2/kr/face/10_suspicious.png" alt="코숏" />
+오늘은 이긴 거래보다 진 거래가 훨씬 많았습니다. 열 건 중 일곱 건꼴이 손실로 닫혔고, 승률은 29.3%에 머물렀습니다. 건당으로 따지면 평균 -0.458%를 잃었고, 이익을 모두 더해도 손실을 다 덮지 못했습니다. <img class="emoji-char" src="/characters/v2/kr/face/02_sad.png" alt="코숏" /> <img class="emoji-char" src="/characters/v2/kr/face/10_suspicious.png" alt="코숏" />
 
 그렇다고 이긴 거래가 작았던 것은 아닙니다. 101730, 100790, 053800 같은 이익도 있었고, 평균으로 보면 한 번 이길 때의 폭이 한 번 질 때보다 조금 더 컸습니다. 다만 그 차이가 크지 않아서, 진 횟수가 많은 쪽으로 저울이 기울었습니다.
 
