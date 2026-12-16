@@ -658,7 +658,7 @@
     },
     {
      "month": "2026-12",
-     "ret": -23.39
+     "ret": -24.05
     }
    ],
    "source": "mcp:get_performance_metrics"
@@ -1605,7 +1605,7 @@
   "public_anchor": "2026-06-16",
   "note": "페이퍼 엔진에는 자본/현금 실계열이 없어(무자본 사이징 배수 체결) 합성 고정 북 모델을 사용. 근거: 2026-06-16 이후 동시 노출(Σ배수) 최대 371 < 400 — 노출이 자본 100%를 넘지 않음. 미사용 슬롯은 현금 0% (cash drag 포함). 정의 단일 소스 = admin.v1_daily_equity."
  },
- "generated_at": "2026-12-16T04:48:50+00:00",
+ "generated_at": "2026-12-16T08:02:08+00:00",
  "judgement": {
   "as_of": "2026-12-16",
   "signal": {
@@ -1669,21 +1669,21 @@
      "window_id": "all_time",
      "start": "2026-05-08",
      "end": "2026-12-16",
-     "n": 2825,
+     "n": 2835,
      "status": "ok",
      "hit_rate": 0.4127,
-     "baseline": 0.5299,
-     "edge": -0.1172
+     "baseline": 0.5312,
+     "edge": -0.1185
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-17",
      "end": "2026-12-16",
-     "n": 370,
+     "n": 380,
      "status": "ok",
-     "hit_rate": 0.3649,
-     "baseline": 0.4865,
-     "edge": -0.1216
+     "hit_rate": 0.3658,
+     "baseline": 0.4974,
+     "edge": -0.1316
     }
    ],
    "kr_stock": [
@@ -1691,21 +1691,21 @@
      "window_id": "all_time",
      "start": "2026-04-21",
      "end": "2026-12-16",
-     "n": 3943,
+     "n": 3952,
      "status": "ok",
-     "hit_rate": 0.3137,
-     "baseline": 0.4382,
-     "edge": -0.1245
+     "hit_rate": 0.3143,
+     "baseline": 0.4375,
+     "edge": -0.1232
     },
     {
      "window_id": "trailing_30d",
      "start": "2026-11-17",
      "end": "2026-12-16",
-     "n": 549,
+     "n": 558,
      "status": "ok",
-     "hit_rate": 0.306,
-     "baseline": 0.377,
-     "edge": -0.071
+     "hit_rate": 0.31,
+     "baseline": 0.3728,
+     "edge": -0.0627
     }
    ],
    "us_stock": [
