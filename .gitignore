@@ -6,3 +6,7 @@ dist/
 npm-debug.log*
 .env
 .env.production
+
+# 누적 트랙레코드 데이터 — 2026-12-14 트랙레코드 공개 중단. 저장소가 공개라 커밋하지 않는다(2026-12-16).
+# 맥미니 게시기가 다시 쓰더라도 git add -A 에 실리지 않게 한다. 시험은 tests/fixtures/alltime.fixture.json 을 쓴다.
+src/data/alltime.json

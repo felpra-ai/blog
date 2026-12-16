@@ -3,10 +3,12 @@
 // 2026-12-14 사용자 결정: 트랙레코드(성적 전용) 공개 종료 — 블로그·MCP 둘 다. 이 파일은 블로그 쪽.
 //   막는 것: KO/EN 트랙레코드 목록·주간 글·누적(all-time) 페이지, 그 OG 이미지, 피드·색인·llms.txt·
 //            태그·메뉴·사이트맵에서의 노출, 다른 글 본문에서 그 주소로 가는 링크.
-//   남기는 것: 소스(src/content/track-record · src/data/alltime.json · public/og/track-record ·
+//   남기는 것: 소스(src/content/track-record · public/og/track-record ·
 //            src/pages/_track-record), Git 이력, 내부 평가자료(data/*.jsonl). 매매일지(/journal/ · /en/journal/)와
 //            그 CSV(/data/journal/), 시황·스포트라이트·앵커 등 다른 글은 그대로.
-// 맥미니 게시기는 월요일마다 주간 글·OG 이미지를, 발행 사이클마다 alltime.json 을 계속 커밋한다.
+//   2026-12-16: src/data/alltime.json 은 저장소에서 뺐다(.gitignore). 저장소가 공개라 운영자 전용 성과값
+//            (MDD·샤프·월별)이 그대로 보였다. 맥미니 쪽 갱신도 기본 꺼짐(settings.mac_admin_blog_alltime).
+// 맥미니 게시기는 월요일마다 주간 글·OG 이미지를 계속 커밋한다.
 // 그래도 공개되지 않도록 소스가 아니라 빌드 단계(feedData·피드·태그·rehype·사이트맵·빌드 뒤 가드)에서 막는다.
 // 다시 공개하려면: RETIRED_COLS 에서 빼고 src/pages/_track-record → track-record 로 되돌린다.
 import fs from 'node:fs';

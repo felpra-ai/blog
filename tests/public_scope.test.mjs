@@ -212,8 +212,8 @@ function makeCopy(name, { restoreRoutes }) {
   w(`src/content/track-record/${FX.trSlug}-en.md`, trPost(true));
   const anyOg = fs.readdirSync(path.join(ROOT, 'public/og/track-record'))[0];
   fs.copyFileSync(path.join(ROOT, 'public/og/track-record', anyOg), path.join(dir, 'public', OG));
-  // 발행 사이클마다 갱신되는 누적 데이터
-  const at = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/alltime.json'), 'utf8'));
+  // 누적 데이터 — 2026-12-16 부터 저장소에 없다(.gitignore · 맥미니 갱신 꺼짐). 다시 들어와도 막히는지 합성 fixture 로 본다.
+  const at = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/alltime.fixture.json'), 'utf8'));
   at.generated_at = FX.allMark;
   w('src/data/alltime.json', JSON.stringify(at));
   // 매일 자동 게시되는 매매일지(트랙레코드 링크가 붙은 형태) + CSV
