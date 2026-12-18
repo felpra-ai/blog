@@ -20,21 +20,27 @@ metrics:
   public_from: "2026-12-11T18:10:27+09:00"
   profit_factor: 0.25
   payoff_ratio: 1.04
-updated: 2026-12-14T19:43:56+09:00
+updated: STAMP_AT_PUBLISH
 ogImage: /og/journal/2026-12-12-us-mapflow-journal-en--us--02_sad.jpg
 altUrl: /journal/2026-12-12-us-mapflow-journal/
 altLang: ko
 ---
 
-> **2026-12-14 correction**: The first version (2026-12-13 23:46 KST) showed returns before costs. Recomputed from the designated ledger view.
+## Long vs short — closed trades
 
-> **2026-12-14 correction**: Re-checked against the first public run (2026-12-11 18:10:27 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
+| Item | Long | Short (synthetic ledger) |
+|---|---|---|
+| Closed trades | 866 | Coming soon |
+| Win rate | 19.2% | Coming soon |
+| Payoff ratio | 1.04 | Coming soon |
+| Profit factor | 0.25 | Coming soon |
 
-> Data as of 2026-12-12; cutoff (KST): 2026-12-11 17:03:00 inclusive to 2026-12-12 09:05 exclusive (by close time).
-> Validation paper trading — the policy is for validation and unregistered; no position size or limit.
-> Returns are after costs (round-trip fees and taxes, 0.50 percentage points per trade) — the same basis in this post, its CSV and the recap. Not combined with the previous ledger, whose returns are before costs (ledger switch 2026-12-11 17:55:53 KST). Not investment advice.
+_Long = this post's paper-trading ledger (the Long trades tab below). Short = a synthetic paper ledger that cannot be executed in the spot market. Both use the same window and closed trades only, are computed separately, and are never added together._
 
-> Only longs entered after the first public run (2026-12-11 18:10:27 KST) are included; trades entered before it are left out even if they closed in this window. Previous-ledger trades are not included here.
+### Overall recap (long and short not combined)
+
+- **Long**: 866 closed trades · win rate 19.2% · payoff ratio 1.04 · profit factor 0.25 — below 1.00, so total losses exceeded total gains in this window.
+- **Short**: coming soon — once the official public aggregate is connected it goes side by side here.
 
 <div class="ls-tabs">
 <input type="radio" name="ls-tab" id="ls-tab-long" checked>
@@ -45,9 +51,23 @@ altLang: ko
 
 ## Key takeaways
 
-- **866 closed long trades**, win rate **19.2%**, mean trade return **-0.466%** — all after costs.
-- Wins / losses / flat: 166 / 700 / 0
-- Payoff ratio **1.04** · Profit factor **0.25**
+- **866 closed long trades**, win rate **19.2%**, expectancy **-0.47%** per trade — all after costs.
+- Profit factor **0.25** · avg win **+0.79%** vs avg loss **-0.76%** (R:R **1.04**).
+- Best **+3.54%** / worst **-2.56%** — every closed trade counted, losses included.
+
+### Metrics
+
+| Metric | Value | Break-even |
+|---|---|---|
+| Closed trades | 866 (166W / 700L / 0 flat) | |
+| Win rate | 19.2% | 49.1% |
+| Payoff ratio (avg win ÷ avg loss) | 1.04 | 4.22 |
+| Expectancy / trade | -0.47% | 0% |
+| Profit factor | 0.25 | 1.00 |
+| Avg win / avg loss | +0.79% / -0.76% | |
+| Best / worst | +3.54% / -2.56% | |
+
+*Break-even = the value at which expectancy is zero with the other figures unchanged (break-even win rate: non-flat share ÷ (1 + payoff); break-even payoff: losses ÷ wins). A reference line, not a grade.*
 
 ## Recap
 
@@ -59,25 +79,41 @@ The three largest losses landed at almost the same depth, with MOS the worst of 
 
 ### Notable trades (top 5 wins · top 5 losses)
 
-| Symbol | Return after costs | Held | Entry → Exit (KST) |
-|---|---:|---:|---|
-| AVGO | +3.542047% | 2.00h | 12-11 23:45 → 12-12 01:45 |
-| MU | +2.933401% | 2.00h | 12-11 23:45 → 12-12 01:45 |
-| LULU | +2.577081% | 2.00h | 12-11 23:45 → 12-12 01:45 |
-| GDDY | +2.505832% | 2.00h | 12-12 00:15 → 12-12 02:15 |
-| DAL | +2.474652% | 2.00h | 12-11 23:45 → 12-12 01:45 |
-| MOS | -2.555617% | 1.50h | 12-12 01:30 → 12-12 03:00 |
-| VST | -2.403692% | 0.17h | 12-11 23:45 → 12-11 23:55 |
-| FLEX | -2.388376% | 0.50h | 12-12 05:00 → 12-12 05:30 |
-| MOS | -2.316444% | 0.25h | 12-11 23:45 → 12-12 00:00 |
-| HRL | -2.077450% | 1.83h | 12-11 23:45 → 12-12 01:35 |
+<table class="trades"><thead><tr><th>Result</th><th>Symbol</th><th>P&L after costs</th><th>Held</th><th>Entry → Exit (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">win</td><td>Broadcom Inc.(AVGO)</td><td class="pnl">+3.54%</td><td>2.00h</td><td>12-11 23:45 → 12-12 01:45</td></tr><tr class="t-win"><td class="res">win</td><td>Micron Technology, Inc.(MU)</td><td class="pnl">+2.93%</td><td>2.00h</td><td>12-11 23:45 → 12-12 01:45</td></tr><tr class="t-win"><td class="res">win</td><td>lululemon athletica inc.(LULU)</td><td class="pnl">+2.58%</td><td>2.00h</td><td>12-11 23:45 → 12-12 01:45</td></tr><tr class="t-win"><td class="res">win</td><td>GoDaddy Inc.(GDDY)</td><td class="pnl">+2.51%</td><td>2.00h</td><td>12-12 00:15 → 12-12 02:15</td></tr><tr class="t-win"><td class="res">win</td><td>Delta Air Lines, Inc.(DAL)</td><td class="pnl">+2.47%</td><td>2.00h</td><td>12-11 23:45 → 12-12 01:45</td></tr><tr class="t-loss"><td class="res">loss</td><td>Mosaic Company (The)(MOS)</td><td class="pnl">-2.56%</td><td>1.50h</td><td>12-12 01:30 → 12-12 03:00</td></tr><tr class="t-loss"><td class="res">loss</td><td>Vistra Corp.(VST)</td><td class="pnl">-2.40%</td><td>0.17h</td><td>12-11 23:45 → 12-11 23:55</td></tr><tr class="t-loss"><td class="res">loss</td><td>Flex Ltd.(FLEX)</td><td class="pnl">-2.39%</td><td>0.50h</td><td>12-12 05:00 → 12-12 05:30</td></tr><tr class="t-loss"><td class="res">loss</td><td>Mosaic Company (The)(MOS)</td><td class="pnl">-2.32%</td><td>0.25h</td><td>12-11 23:45 → 12-12 00:00</td></tr><tr class="t-loss"><td class="res">loss</td><td>Hormel Foods Corporation(HRL)</td><td class="pnl">-2.08%</td><td>1.83h</td><td>12-11 23:45 → 12-12 01:35</td></tr></tbody></table>
+_P&L distribution (all 866 closed long trades, after costs): min -2.56% · P25 -0.91% · median -0.63% · P75 -0.25% · max +3.54%_
 
-**Full data** — all 866 closed long trades: [CSV download](/data/journal/2026-12-12-us-mapflow.csv)
+**Full data** — all 866 closed long trades: [CSV download](/data/journal/2026-12-12-us-mapflow.csv) · for related market context, see [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp).
 
 </div>
 <div class="ls-panel ls-panel-short">
+
+### Short metrics
+
+| Metric | Value | Break-even |
+|---|---|---|
+| Closed trades | — | — |
+| Win rate | — | — |
+| Payoff ratio | — | — |
+| Expectancy / trade | — | — |
+| Profit factor | — | — |
+| Avg win / avg loss | — | — |
+| Best / worst | — | — |
 
 **Short trades — coming soon.** The official public aggregate for the short ledger is not connected yet. Once it is, it will appear here automatically for the same window and the same basis as long (closed trades only). Until then no figures and no individual trades are shown.
 
 </div>
 </div>
+
+---
+
+> Data as of 2026-12-12; cutoff (KST): 2026-12-11 17:03:00 inclusive to 2026-12-12 09:05 exclusive (by close time).
+> Validation paper trading — the policy is for validation and unregistered; no position size or limit.
+> Returns are after costs (round-trip fees and taxes, 0.50 percentage points per trade) — the same basis in this post, its CSV and the recap. Not combined with the previous ledger, whose returns are before costs (ledger switch 2026-12-11 17:55:53 KST). Not investment advice.
+
+> Only longs entered after the first public run (2026-12-11 18:10:27 KST) are included; trades entered before it are left out even if they closed in this window. Previous-ledger trades are not included here.
+
+> **2026-12-14 correction**: The first version (2026-12-13 23:46 KST) showed returns before costs. Recomputed from the designated ledger view.
+
+> **2026-12-14 correction**: Re-checked against the first public run (2026-12-11 18:10:27 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
+
+> **STAMP_DATE correction**: Restored the long/short comparison, overall recap, tab metrics, notable trades and return distribution. The ledger and CSV are unchanged. The URL is unchanged.
