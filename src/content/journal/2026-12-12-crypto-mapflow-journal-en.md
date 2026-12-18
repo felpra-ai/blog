@@ -22,7 +22,7 @@ metrics:
   held_for_check: 28
   profit_factor: 0.44
   payoff_ratio: 1.01
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-19T01:03:39+09:00
 ogImage: /og/journal/2026-12-12-crypto-mapflow-journal-en--crypto--02_sad.jpg
 altUrl: /journal/2026-12-12-crypto-mapflow-journal/
 altLang: ko
@@ -120,4 +120,4 @@ _P&L distribution (all 508 closed long trades, after costs): min -19.13% · P25 
 
 > **2026-12-14 correction**: Scope aligned to longs entered after the first public run (2026-12-11 18:02:46 KST) whose check is complete. The previous version (2026-12-14 00:05 KST, 558 trades) included 22 trades entered before that time and closed in this window. 28 trades whose decision time is still being checked are held back; this version has 508. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
 
-> **STAMP_DATE correction**: Restored the long/short comparison, overall recap, tab metrics, notable trades and return distribution. The ledger and CSV are unchanged. The URL is unchanged.
+> **2026-12-19 correction**: Restored the long/short comparison, overall recap, tab metrics, notable trades and return distribution. The ledger and CSV are unchanged. The URL is unchanged.

@@ -20,7 +20,7 @@ metrics:
   public_from: "2026-12-11T18:10:27+09:00"
   profit_factor: 0.25
   payoff_ratio: 1.04
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-19T01:03:39+09:00
 ogImage: /og/journal/2026-12-12-us-mapflow-journal-en--us--02_sad.jpg
 altUrl: /journal/2026-12-12-us-mapflow-journal/
 altLang: ko
@@ -116,4 +116,4 @@ _P&L distribution (all 866 closed long trades, after costs): min -2.56% · P25 -
 
 > **2026-12-14 correction**: Re-checked against the first public run (2026-12-11 18:10:27 KST); the figures are unchanged. The public CSV now carries only after-cost returns (the before-cost column was removed); the title and notes now use plain wording (validation paper trading), and a recap was added. The URL is unchanged.
 
-> **STAMP_DATE correction**: Restored the long/short comparison, overall recap, tab metrics, notable trades and return distribution. The ledger and CSV are unchanged. The URL is unchanged.
+> **2026-12-19 correction**: Restored the long/short comparison, overall recap, tab metrics, notable trades and return distribution. The ledger and CSV are unchanged. The URL is unchanged.
