@@ -6,7 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-19T11:21:32+09:00
 draft: false
 data_as_of: 2026-06-26
 ogImage: /characters/us/01_joy.png
@@ -14,7 +14,7 @@ altUrl: /journal/2026-06-26-us-journal-en
 altLang: en
 ---
 
-> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 9곳을 바로잡았습니다 — AME 는 AMETEK, Inc., APH 는 Amphenol Corporation, BAX 는 Baxter International Inc., CAG 는 ConAgra Brands, Inc., CCI 는 Crown Castle Inc., CCL 는 Carnival Corporation Ltd., CMS 는 CMS Energy Corporation. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
+> ⚠️ **정정 (2026-12-19)**: 미국 종목 이름 9곳을 바로잡았습니다 — AME 는 AMETEK, Inc., APH 는 Amphenol Corporation, BAX 는 Baxter International Inc., CAG 는 ConAgra Brands, Inc., CCI 는 Crown Castle Inc., CCL 는 Carnival Corporation Ltd., CMS 는 CMS Energy Corporation. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 

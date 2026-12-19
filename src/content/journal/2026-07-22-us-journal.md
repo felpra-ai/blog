@@ -6,7 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
-updated: STAMP_AT_PUBLISH
+updated: 2026-12-19T11:21:32+09:00
 draft: false
 data_as_of: 2026-07-22
 ogImage: /characters/us/01_joy.png
@@ -14,7 +14,7 @@ altUrl: /journal/2026-07-22-us-journal-en
 altLang: en
 ---
 
-> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 2곳을 바로잡았습니다 — CMS 는 CMS Energy Corporation. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
+> ⚠️ **정정 (2026-12-19)**: 미국 종목 이름 2곳을 바로잡았습니다 — CMS 는 CMS Energy Corporation. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
