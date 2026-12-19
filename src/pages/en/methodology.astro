@@ -1,5 +1,6 @@
 ---
 // 2026-12-14 트랙레코드 공개 종료 — 이 페이지의 /track-record/ 링크만 풀었다(문구는 그대로). src/lib/publicScope.mjs
+// 2026-12-19 문구 정리 — 옛 시그널 엔진 정지(12-11)·트랙레코드 공개 종료(12-14)·적중률 표 Pro 이전(12-19)에 맞춰 낡은 문장을 고쳤다. 지난 사실은 날짜를 붙여 남겼다.
 // Methodology (EN — primary for the global AI/reader audience; KO twin at /methodology/).
 // Documents execution & aggregation assumptions only. Signal logic stays private (moat/patents).
 // Principle: verified facts only — unconfirmed items are explicitly deferred, never estimated.
@@ -20,7 +21,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <h2>1. Simulated fill model (measured from engine code)</h2>
     <ul>
-      <li><strong>Entry price</strong> = signal reference price × 1.001 (slippage assumption).
+      <li><strong>Previous ledger</strong> (the old signal engine's paper trading, stopped 2026-12-11): <strong>entry
+        price</strong> = signal reference price × 1.001 (slippage assumption).
         <strong>Exit price</strong> = candle close at exit × 0.999. Both are <strong>synthetic
         fills</strong> and <strong>no tick-size rounding is applied</strong> — which is why Korean
         symbols can record prices that don't align with KRX tick sizes.</li>
@@ -32,14 +34,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         Returns are <strong>after</strong> round-trip costs (fees and taxes; the per-trade deduction is stated in each
         post), the same basis in the post, lists, CSV (<code>pnl_pct_after_costs</code>) and recap. Never combined with
         the previous ledger.</li>
-      <li><strong>Position sizing</strong>: trades are recorded with a per-trade sizing multiplier
-        (0.25–2.0) and no capital pool. Equity curves therefore use a synthetic fixed-book model
-        (400 slots) — see the model section on the
-        all-time track record.</li>
-      <li><strong>Exit evaluation</strong>: judged on finalized candle closes. Timestamps are
+      <li><strong>Position sizing</strong> (previous ledger): trades were recorded with a per-trade sizing multiplier
+        (0.25–2.0) and no capital pool, so equity curves used a synthetic fixed-book model (400 slots). The all-time
+        track record that showed them was taken down on 2026-12-14.</li>
+      <li><strong>Exit evaluation</strong> (previous ledger): judged on finalized candle closes. Timestamps are
         <strong>candle-bar times</strong>, not wall-clock — rows land a few minutes late
         (crypto measured: median 9.4 min, p95 16.2 min).</li>
-      <li><strong>Since 2026-07-15</strong>: entries carry live-price validation (deviation guard +
+      <li><strong>Since 2026-07-15</strong> (previous ledger): entries carried live-price validation (deviation guard +
         signal-freshness gate). Defects from the period before these guards, and their corrections,
         are disclosed at <a href="/en/corrections/">corrections</a>.</li>
     </ul>
@@ -47,18 +48,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <h2>2. Data boundaries — what each post counts</h2>
     <ul>
       <li><strong>Closed trades only.</strong> Open positions are never included in any statistic.</li>
-      <li>Daily journals cover the 24 hours before publication. The weekly track record uses a
-        T+1 boundary (through the day before publication), 7-day window.</li>
+      <li>Daily journals cover the 24 hours before publication. (The weekly track record used a
+        T+1 boundary over a 7-day window; it was taken down on 2026-12-14.)</li>
       <li><strong>As-of snapshot principle</strong>: each post's numbers are a snapshot of the ledger
         at publication time. The ledger is INSERT-only (no update path), but because timestamps are
         candle-bar times rows arrive late — and crypto trades 24/7, so same-day exits keep accruing
         until midnight after the 21:00 KST publication. Re-querying later can therefore show small
         upward drift (measured: ~34% of journals, +1–5%, additions only). That is recording latency,
         not correction.</li>
-      <li><strong>The all-time record counts only the public-record period</strong> (since
+      <li><strong>The all-time record counted only the public-record period</strong> (since
         2026-06-16, the start of contemporaneous publication) — only the period with same-day public
-        attestation qualifies as a verified track record. See the boundary section on the
-        all-time page.</li>
+        attestation qualified as a verified track record. The page was taken down on 2026-12-14.</li>
     </ul>
 
     <h2>3. Reading win rates — a low win rate is not a bad system per se</h2>
@@ -67,12 +67,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       a 2.6 win/loss ratio still yields positive expectancy; a high win rate with a poor ratio can
       still lose money cumulatively. That is why this blog always publishes win rate, win/loss ratio
       and profit factor (PF) together — <strong>PF&lt;1 means a cumulative-loss period, and we show
-      that as-is.</strong> From posts published 2026-12-05 on, the metrics table in journals and weekly
-      track records has a <strong>Break-even</strong> column: the value at which expectancy is zero with
+      that as-is.</strong> From posts published 2026-12-05 on, the metrics table in journals (and, until 2026-12-14, weekly
+      track records) has a <strong>Break-even</strong> column: the value at which expectancy is zero with
       the other figures unchanged (break-even win rate = 1 ÷ (1 + payoff ratio), break-even payoff ratio =
       (1 − win rate) ÷ win rate, PF 1.00, expectancy 0%). It is a reference line computed from that day's
-      numbers, not a grade. Current figures:
-      all-time track record.
+      numbers, not a grade. Current figures are in the daily journals.
     </p>
     <h3 id="long-short">Long | Short tabs in journals</h3>
     <p>
@@ -83,32 +82,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       official public aggregate is connected it shows a "coming soon" notice only — no figures, no individual trades.
       Once connected it shows values computed separately over the same window, closed trades only, never added to the
       long figures. The recap sentences are not written by the model; fixed rules build them from the table. Up/down
-      prediction hit rates are not trading results and live in the <a href="#judgement">judgment record</a>. The
-      all-time track record has a separate short-ledger section in the same
-      state (existing figures unchanged).
+      prediction hit rates are not trading results and are not part of the journal (see the
+      <a href="#judgement">judgment record</a> note).
     </p>
-    <h3 id="judgement">The judgment record — shown before P&amp;L</h3>
+    <h3 id="judgement">The judgment record (until 2026-12-14)</h3>
     <p>
-      From 2026-12-06 the weekly track record and the all-time track record
-      open with the <strong>judgment record</strong>. FELPRA writes each call to its ledger before the outcome
-      and scores it afterwards; we copy those scores (signal and sector direction hit rates, macro forecast
-      cells, the pre-registered test status, the weakest cells) from the FELPRA MCP
-      (<code>get_system_card</code>, <code>get_prediction_accuracy</code>) without recomputing them.
-      A hit rate always travels with its <strong>baseline</strong> (the hit rate of always calling the most
-      common outcome), its sample size and its verdict, and windows keep a fixed order (all time → calendar
-      year → last 90 days → last 30 days) — never picked by result. The paper win rate is the share of trades
-      that closed with a gain, a different question from direction accuracy.
+      From 2026-12-06 the weekly track record and the all-time track record opened with a
+      <strong>judgment record</strong>: FELPRA writes each call to its ledger before the outcome and scores it
+      afterwards, and we copied those scores (signal and sector direction hit rates, macro forecast cells, the
+      pre-registered test status, the weakest cells) from the FELPRA MCP without recomputing them — each hit rate
+      with its <strong>baseline</strong> (the hit rate of always calling the most common outcome), its sample size
+      and its verdict, in a fixed window order (all time → calendar year → last 90 days → last 30 days), never
+      picked by result. Both pages were taken down on 2026-12-14, and since 2026-12-19 the MCP serves its
+      hit-rate tables on the Pro plan only. The paper win rate is the share of trades that closed with a gain, a
+      different question from direction accuracy.
     </p>
     <h3 id="lab-book">Paper trading is a lab book, not a report card</h3>
     <p>
       Paper trading is a <strong>lab book whose entry conditions are deliberately wider than live
       trading</strong>, so that it collects results across many conditions. The win rate and win/loss
       ratio on this blog are therefore <strong>experiment results</strong>, not a measure of system
-      skill. Skill is measured by signal hit rates against a baseline and by pre-registered
-      measurements — see <code>get_system_card</code> on
-      <a href="https://github.com/felpra-ai/felpra-trading-mcp">FELPRA MCP</a>.
+      skill. Skill would be measured by direction hit rates against a baseline and by pre-registered
+      measurements, not by paper win rate. The position map readings that replaced the old signal engine on
+      2026-12-11 have no published hit rate yet.
     </p>
-    <p>The engine tags every paper entry with a <strong>book</strong>:</p>
+    <p>In the previous ledger the engine tagged every paper entry with a <strong>book</strong>:</p>
     <ul>
       <li><strong>Live-eligible entries</strong> (exploit): entries that pass every live-only entry
         filter. Only the entry conditions match live trading; <strong>exit rules differ</strong> —
@@ -124,9 +122,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       Splitting by book <strong>has not shown a performance difference so far.</strong> For
       2026-11-04 to 12-03 (KST close dates, three markets combined), live-eligible entries won 39.9%
       (14,938 trades) and exploration entries 41.6% (23,814 trades) — no evidence that the
-      live-eligible book does better. These values are copied from the MCP
-      <code>get_performance_metrics</code> response (<code>book=exploit</code> / <code>explore</code>)
-      and can be re-checked with the same call.
+      live-eligible book does better. These values were copied from the MCP
+      <code>get_performance_metrics</code> response (<code>book=exploit</code> / <code>explore</code>);
+      that tool has been operator-only since 2026-12-14.
     </p>
     <p class="muted small">
       Added 2026-12-03: the "lab book" label now appears on the journal and track-record lists, the
@@ -147,13 +145,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <ul>
       <li><strong>MCP re-query</strong>: connect <a href="https://github.com/felpra-ai/felpra-trading-mcp">FELPRA MCP</a>
         to an AI and query the same ledger directly (<code>get_trade_history</code>,
-        <code>get_performance_metrics</code>, …).</li>
+        <code>get_resolved_predictions</code>, <code>get_ledger_integrity</code>, …).</li>
       <li><strong>Full CSV</strong>: every daily journal links a download of all closed trades in
         its window (columns: symbol, % P&amp;L, holding hours, entry/exit time). Fill prices are not
         published because of our market-data providers' terms — since 2026-12-03, past CSVs included.</li>
       <li><strong>Ledger hash chain</strong>: the prediction ledger is sealed by a daily SHA-256
-        chain with the latest anchor published in weekly track records — post-hoc edits break the
-        chain.</li>
+        chain, with anchors published on the <a href="/en/anchors/">ledger anchors</a> page — post-hoc edits
+        break the chain.</li>
       <li><strong>Corrections policy</strong>: errors are disclosed with reasons at
         <a href="/en/corrections/">corrections</a>; original URLs never change.</li>
     </ul>
@@ -186,9 +184,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         from FELPRA MCP <code>get_symbol_context</code>, queried at publish time and copied as is (with a plain-words
         gloss). It is a 7-stage position of a composite indicator score within the symbol's own recent bars — a relative
         position, not an up/down call. A source line under the table gives the tool, arguments, bar time per name and
-        MCP version. A name the lookup misses reads "n/a"; if every lookup fails the column is dropped.</li>
-      <li><strong>Signal scores are not published.</strong> The same response carries a score, but scores have no proven
-        hit-rate edge yet (MCP score exposure policy) and this blog does not publish trading logic.</li>
+        MCP version. A name the lookup misses reads "n/a"; if every lookup fails the column is dropped.
+        <strong>Since 2026-12-18</strong> the MCP no longer serves this old signal engine field as a current value (that
+        engine stopped on 2026-12-11), so the lookups come back empty: from the 2026-12-19 Korea edition the column is
+        dropped and the "now" side of the revisit reads "untrackable".</li>
+      <li><strong>Signal scores are not published.</strong> Until 2026-12-18 the same response carried the old engine's
+        score; it had no proven hit-rate edge (MCP score exposure policy), and this blog does not publish trading logic.</li>
       <li><strong>Last round, revisited</strong>: the next round (about 5 trading days later) shows last round's names
         with their regime <em>then</em> (recorded when that post was published) and <em>now</em> (the same tool queried
         again). Both are MCP values; if either is missing it reads "untrackable". Bad outcomes are shown as they are.
@@ -264,9 +265,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <h3 id="calibration">Weekly track record: "signal direction hits by confidence bucket"</h3>
     <ul>
+      <li><strong>Taken down with the weekly track record on 2026-12-14</strong> — kept here as a record of how that table
+        was built. <code>get_signal_calibration</code> describes the old signal engine and has been on the MCP Pro plan since
+        2026-12-19.</li>
       <li>Copies, per market, FELPRA MCP <code>get_signal_calibration</code> →
         <code>all_intervals_excluding_withheld</code> (the aggregate the MCP names as the one to cite). Both confidence
-        definitions are shown: v1 (the value on each signal row, what <code>get_signals</code> serves) and v2
+        definitions are shown: v1 (the value on each signal row, what <code>get_signals</code> served) and v2
         (outcome-based, promoted 2026-08-20, used in the trade wait-gate).</li>
       <li><strong>This is not a win rate by trade score.</strong> Direction is judged on the price change from the signal
         to a moment 30 minutes to 6.5 hours later; the table shows whether the confidence number ranks signals. It is a
