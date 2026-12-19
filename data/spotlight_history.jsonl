@@ -562,3 +562,15 @@
 {"date": "2026-12-11", "market": "us", "symbol": "PNC", "rvol": 1.9, "price_chg": -10.3, "rank": 10, "regime": "bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
 {"date": "2026-12-11", "market": "us", "symbol": "KKR", "rvol": 1.8, "price_chg": -6.6, "rank": 11, "regime": "sideways_bearish", "regime_as_of": "2026-12-10T21:00:00Z"}
 {"date": "2026-12-11", "market": "us", "symbol": "SNPS", "rvol": 1.8, "price_chg": 1.9, "rank": 12, "regime": "neutral", "regime_as_of": "2026-12-10T21:00:00Z"}
+{"date": "2026-12-18", "market": "kr", "symbol": "032190", "rvol": 10.1, "price_chg": 37.9, "rank": 1, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "377300", "rvol": 4.7, "price_chg": -2.2, "rank": 2, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "036540", "rvol": 4.0, "price_chg": 19.8, "rank": 3, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "183300", "rvol": 3.3, "price_chg": 12.0, "rank": 4, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "195940", "rvol": 3.1, "price_chg": 5.3, "rank": 5, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "101730", "rvol": 3.0, "price_chg": 23.1, "rank": 6, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "232140", "rvol": 2.9, "price_chg": 19.5, "rank": 7, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "293490", "rvol": 2.8, "price_chg": -8.0, "rank": 8, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "112040", "rvol": 2.7, "price_chg": 11.8, "rank": 9, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "001450", "rvol": 2.6, "price_chg": 13.7, "rank": 10, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "100790", "rvol": 2.5, "price_chg": 12.6, "rank": 11, "regime": null, "regime_as_of": null}
+{"date": "2026-12-18", "market": "kr", "symbol": "017960", "rvol": 2.1, "price_chg": 4.1, "rank": 12, "regime": null, "regime_as_of": null}
