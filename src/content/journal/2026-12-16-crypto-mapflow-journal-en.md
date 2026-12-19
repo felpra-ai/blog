@@ -18,10 +18,11 @@ metrics:
   source: "FELPRA MapFlow experimental paper ledger"
   policy_version: "mapflow-paper/0-unregistered"
   public_from: "2026-12-11T18:02:46+09:00"
-  policy_pending: 355
+  policy_other: 355
   profit_factor: 0.75
   payoff_ratio: 1.41
 persona_source: "content_studio r1858 · en 44fb1f673c · voice s2/b9a53ea9"
+updated: 2026-12-19T11:22:35+09:00
 ogImage: /og/journal/2026-12-16-crypto-mapflow-journal-en--crypto--02_sad.jpg
 altUrl: /journal/2026-12-16-crypto-mapflow-journal/
 altLang: ko
@@ -55,7 +56,7 @@ _Long = this post's paper-trading ledger (the Long trades tab below). Short = a 
 - **414 closed long trades**, win rate **34.8%**, expectancy **-0.25%** per trade — all after costs.
 - Profit factor **0.75** · avg win **+2.23%** vs avg loss **-1.58%** (R:R **1.41**).
 - Best **+40.86%** / worst **-14.88%** — every closed trade counted, losses included.
-- **355** long trades closed in this window are not in the figures above while their policy version is being confirmed (see the note at the end).
+- **355** long trades closed in this window belong to a different operating setting (policy version) and are not in the figures above (see the note at the end).
 
 ### Metrics
 
@@ -110,4 +111,6 @@ _P&L distribution (all 414 closed long trades, after costs): min -14.88% · P25 
 > Validation paper trading — the policy is for validation and unregistered; no position size or limit.
 > Returns are after costs (round-trip fees and taxes, 0.08 percentage points per trade) — the same basis in this post, its CSV and the recap. Not combined with the previous ledger, whose returns are before costs (ledger switch 2026-12-11 17:55:53 KST). Not investment advice.
 
-> 355 long trades closed in this window (earliest close 12-16 11:15 KST) are left out of this post's figures, tables and CSV: the operating settings at their close are not yet confirmed as a policy version. They will be added by a correction once confirmed.
+> 355 long trades closed in this window (closes 12-16 11:15~20:45 KST) were recorded under the new crypto operating setting that took effect from the 2026-12-16 11:25 KST run (paper shorts added; a new policy version). Each post carries one policy version only, so they are not in this post's figures, tables or CSV and will not be added to it. Journals for the new setting start with the post covering from 2026-12-16 21:00 KST, so these 355 trades are not currently in any journal.
+
+> **2026-12-19 correction**: Corrected the note at the end. The 355 long trades left out of the figures were not awaiting confirmation: they are confirmed as trades under the new operating setting from the 12-16 11:25 KST run (a new policy version). Each post carries one policy version, so they will not be added to this post. Figures, tables, CSV and recap are unchanged, and so is the URL.
