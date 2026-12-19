@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-08-05
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/us/01_joy.png
 altUrl: /journal/2026-08-05-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — CMG 는 Chipotle Mexican Grill, Inc. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -52,7 +55,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Palantir Technologies Inc.(PLTR)</td><td class="pnl">+25.81%</td><td>166.8h</td><td>07-29 00:50 → 08-04 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Zebra Technologies Corporation(ZBRA)</td><td class="pnl">+20.39%</td><td>22.8h</td><td>08-03 23:45 → 08-04 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Gartner, Inc.(IT)</td><td class="pnl">+12.82%</td><td>115.8h</td><td>07-31 03:45 → 08-04 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Palo Alto Networks, Inc.(PANW)</td><td class="pnl">+10.87%</td><td>94.2h</td><td>08-01 01:25 → 08-04 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Leidos Holdings, Inc.(LDOS)</td><td class="pnl">+10.05%</td><td>22.4h</td><td>08-04 00:10 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Fidelity National Information S(FIS)</td><td class="pnl">-12.20%</td><td>95.0h</td><td>07-31 23:35 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>W.W. Grainger, Inc.(GWW)</td><td class="pnl">-7.50%</td><td>22.8h</td><td>08-03 23:45 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>CMC테크(CMG)</td><td class="pnl">-6.63%</td><td>2.3h</td><td>08-05 00:10 → 08-05 02:30</td></tr><tr class="t-loss"><td class="res">손실</td><td>Rockwell Automation, Inc.(ROK)</td><td class="pnl">-6.48%</td><td>19.9h</td><td>08-04 02:40 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>McKesson Corporation(MCK)</td><td class="pnl">-5.49%</td><td>114.6h</td><td>07-31 04:00 → 08-04 22:35</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Palantir Technologies Inc.(PLTR)</td><td class="pnl">+25.81%</td><td>166.8h</td><td>07-29 00:50 → 08-04 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Zebra Technologies Corporation(ZBRA)</td><td class="pnl">+20.39%</td><td>22.8h</td><td>08-03 23:45 → 08-04 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Gartner, Inc.(IT)</td><td class="pnl">+12.82%</td><td>115.8h</td><td>07-31 03:45 → 08-04 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Palo Alto Networks, Inc.(PANW)</td><td class="pnl">+10.87%</td><td>94.2h</td><td>08-01 01:25 → 08-04 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Leidos Holdings, Inc.(LDOS)</td><td class="pnl">+10.05%</td><td>22.4h</td><td>08-04 00:10 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Fidelity National Information S(FIS)</td><td class="pnl">-12.20%</td><td>95.0h</td><td>07-31 23:35 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>W.W. Grainger, Inc.(GWW)</td><td class="pnl">-7.50%</td><td>22.8h</td><td>08-03 23:45 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Chipotle Mexican Grill, Inc.(CMG)</td><td class="pnl">-6.63%</td><td>2.3h</td><td>08-05 00:10 → 08-05 02:30</td></tr><tr class="t-loss"><td class="res">손실</td><td>Rockwell Automation, Inc.(ROK)</td><td class="pnl">-6.48%</td><td>19.9h</td><td>08-04 02:40 → 08-04 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>McKesson Corporation(MCK)</td><td class="pnl">-5.49%</td><td>114.6h</td><td>07-31 04:00 → 08-04 22:35</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 192건 기준): 최소 -12.20% · P25 -0.59% · 중앙값 +0.41% · P75 +3.04% · 최대 +25.81%_
 
 **전체 데이터** — 마감 256건 전량: [CSV 다운로드](/data/journal/2026-08-05-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

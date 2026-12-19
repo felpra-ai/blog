@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-08-21
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/us/02_sad.png
 altUrl: /journal/2026-08-21-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — CCL 는 Carnival Corporation Ltd. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -54,7 +57,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Nordson Corporation(NDSN)</td><td class="pnl">+6.97%</td><td>168.0h</td><td>08-14 00:20 → 08-21 00:20</td></tr><tr class="t-win"><td class="res">이익</td><td>Texas Pacific Land Corporation(TPL)</td><td class="pnl">+6.27%</td><td>21.8h</td><td>08-20 02:50 → 08-21 00:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Deere & Company(DE)</td><td class="pnl">+6.02%</td><td>44.9h</td><td>08-19 04:25 → 08-21 01:20</td></tr><tr class="t-win"><td class="res">이익</td><td>Occidental Petroleum Corporatio(OXY)</td><td class="pnl">+4.76%</td><td>67.7h</td><td>08-18 03:25 → 08-20 23:05</td></tr><tr class="t-win"><td class="res">이익</td><td>Danaher Corporation(DHR)</td><td class="pnl">+4.47%</td><td>24.8h</td><td>08-20 00:10 → 08-21 01:00</td></tr><tr class="t-loss"><td class="res">손실</td><td>Walmart Inc.(WMT)</td><td class="pnl">-9.77%</td><td>44.6h</td><td>08-19 02:10 → 08-20 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Moderna, Inc.(MRNA)</td><td class="pnl">-8.80%</td><td>18.0h</td><td>08-20 04:45 → 08-20 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Moderna, Inc.(MRNA)</td><td class="pnl">-6.66%</td><td>1.7h</td><td>08-21 00:10 → 08-21 01:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>쿠롱도시개발(CCL)</td><td class="pnl">-6.09%</td><td>46.4h</td><td>08-19 00:20 → 08-20 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Ralph Lauren Corporation(RL)</td><td class="pnl">-5.70%</td><td>143.1h</td><td>08-14 23:40 → 08-20 22:45</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Nordson Corporation(NDSN)</td><td class="pnl">+6.97%</td><td>168.0h</td><td>08-14 00:20 → 08-21 00:20</td></tr><tr class="t-win"><td class="res">이익</td><td>Texas Pacific Land Corporation(TPL)</td><td class="pnl">+6.27%</td><td>21.8h</td><td>08-20 02:50 → 08-21 00:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Deere & Company(DE)</td><td class="pnl">+6.02%</td><td>44.9h</td><td>08-19 04:25 → 08-21 01:20</td></tr><tr class="t-win"><td class="res">이익</td><td>Occidental Petroleum Corporatio(OXY)</td><td class="pnl">+4.76%</td><td>67.7h</td><td>08-18 03:25 → 08-20 23:05</td></tr><tr class="t-win"><td class="res">이익</td><td>Danaher Corporation(DHR)</td><td class="pnl">+4.47%</td><td>24.8h</td><td>08-20 00:10 → 08-21 01:00</td></tr><tr class="t-loss"><td class="res">손실</td><td>Walmart Inc.(WMT)</td><td class="pnl">-9.77%</td><td>44.6h</td><td>08-19 02:10 → 08-20 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Moderna, Inc.(MRNA)</td><td class="pnl">-8.80%</td><td>18.0h</td><td>08-20 04:45 → 08-20 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Moderna, Inc.(MRNA)</td><td class="pnl">-6.66%</td><td>1.7h</td><td>08-21 00:10 → 08-21 01:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>Carnival Corporation Ltd.(CCL)</td><td class="pnl">-6.09%</td><td>46.4h</td><td>08-19 00:20 → 08-20 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Ralph Lauren Corporation(RL)</td><td class="pnl">-5.70%</td><td>143.1h</td><td>08-14 23:40 → 08-20 22:45</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 241건 기준): 최소 -9.77% · P25 -3.25% · 중앙값 -0.60% · P75 +0.43% · 최대 +6.97%_
 
 **전체 데이터** — 마감 260건 전량: [CSV 다운로드](/data/journal/2026-08-21-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

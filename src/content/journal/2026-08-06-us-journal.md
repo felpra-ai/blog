@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-08-06
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/us/01_joy.png
 altUrl: /journal/2026-08-06-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — CCI 는 Crown Castle Inc. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -54,7 +57,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Wynn Resorts, Limited(WYNN)</td><td class="pnl">+10.13%</td><td>22.1h</td><td>08-05 00:30 → 08-05 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>International Flavors & Fragran(IFF)</td><td class="pnl">+8.55%</td><td>19.2h</td><td>08-05 04:20 → 08-05 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Eli Lilly and Company(LLY)</td><td class="pnl">+8.52%</td><td>44.7h</td><td>08-04 01:55 → 08-05 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Newmont Corporation(NEM)</td><td class="pnl">+7.61%</td><td>24.2h</td><td>08-05 00:00 → 08-06 00:10</td></tr><tr class="t-win"><td class="res">이익</td><td>엔비디아(NVDA)</td><td class="pnl">+6.71%</td><td>46.2h</td><td>08-04 01:35 → 08-05 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Insulet Corporation(PODD)</td><td class="pnl">-22.03%</td><td>20.1h</td><td>08-05 02:30 → 08-05 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>DaVita Inc.(DVA)</td><td class="pnl">-17.42%</td><td>22.9h</td><td>08-04 23:40 → 08-05 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>끄지상업개발(CCI)</td><td class="pnl">-7.41%</td><td>44.9h</td><td>08-04 02:50 → 08-05 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Edison International(EIX)</td><td class="pnl">-7.24%</td><td>44.7h</td><td>08-04 01:55 → 08-05 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>아메리칸 타워(AMT)</td><td class="pnl">-6.34%</td><td>20.6h</td><td>08-05 03:10 → 08-05 23:45</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Wynn Resorts, Limited(WYNN)</td><td class="pnl">+10.13%</td><td>22.1h</td><td>08-05 00:30 → 08-05 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>International Flavors & Fragran(IFF)</td><td class="pnl">+8.55%</td><td>19.2h</td><td>08-05 04:20 → 08-05 23:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Eli Lilly and Company(LLY)</td><td class="pnl">+8.52%</td><td>44.7h</td><td>08-04 01:55 → 08-05 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Newmont Corporation(NEM)</td><td class="pnl">+7.61%</td><td>24.2h</td><td>08-05 00:00 → 08-06 00:10</td></tr><tr class="t-win"><td class="res">이익</td><td>엔비디아(NVDA)</td><td class="pnl">+6.71%</td><td>46.2h</td><td>08-04 01:35 → 08-05 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Insulet Corporation(PODD)</td><td class="pnl">-22.03%</td><td>20.1h</td><td>08-05 02:30 → 08-05 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>DaVita Inc.(DVA)</td><td class="pnl">-17.42%</td><td>22.9h</td><td>08-04 23:40 → 08-05 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Crown Castle Inc.(CCI)</td><td class="pnl">-7.41%</td><td>44.9h</td><td>08-04 02:50 → 08-05 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Edison International(EIX)</td><td class="pnl">-7.24%</td><td>44.7h</td><td>08-04 01:55 → 08-05 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>아메리칸 타워(AMT)</td><td class="pnl">-6.34%</td><td>20.6h</td><td>08-05 03:10 → 08-05 23:45</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 229건 기준): 최소 -22.03% · P25 -0.94% · 중앙값 +0.04% · P75 +2.52% · 최대 +10.13%_
 
 **전체 데이터** — 마감 284건 전량: [CSV 다운로드](/data/journal/2026-08-06-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

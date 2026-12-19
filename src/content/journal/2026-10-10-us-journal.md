@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-10-10
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/us/09_excited.png
 altUrl: /journal/2026-10-10-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — CCI 는 Crown Castle Inc. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -54,7 +57,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Humana Inc.(HUM)</td><td class="pnl">+14.50%</td><td>23.4h</td><td>10-08 23:15 → 10-09 22:40</td></tr><tr class="t-win"><td class="res">이익</td><td>끄지상업개발(CCI)</td><td class="pnl">+13.00%</td><td>47.9h</td><td>10-07 22:45 → 10-09 22:40</td></tr><tr class="t-win"><td class="res">이익</td><td>SBA Communications Corporation(SBAC)</td><td class="pnl">+8.65%</td><td>69.6h</td><td>10-07 01:05 → 10-09 22:40</td></tr><tr class="t-win"><td class="res">이익</td><td>아메리칸 타워(AMT)</td><td class="pnl">+6.24%</td><td>42.8h</td><td>10-08 04:00 → 10-09 22:50</td></tr><tr class="t-win"><td class="res">이익</td><td>Lumentum Holdings Inc.(LITE)</td><td class="pnl">+6.09%</td><td>20.4h</td><td>10-09 02:20 → 10-09 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>T-Mobile US, Inc.(TMUS)</td><td class="pnl">-8.07%</td><td>44.8h</td><td>10-08 01:50 → 10-09 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Verizon Communications Inc.(VZ)</td><td class="pnl">-5.49%</td><td>71.7h</td><td>10-06 23:00 → 10-09 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Super Micro Computer, Inc.(SMCI)</td><td class="pnl">-4.41%</td><td>19.1h</td><td>10-09 03:50 → 10-09 22:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>Skyworks Solutions, Inc.(SWKS)</td><td class="pnl">-3.88%</td><td>23.9h</td><td>10-08 22:45 → 10-09 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>HP Inc.(HPQ)</td><td class="pnl">-3.74%</td><td>71.9h</td><td>10-06 22:50 → 10-09 22:45</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Humana Inc.(HUM)</td><td class="pnl">+14.50%</td><td>23.4h</td><td>10-08 23:15 → 10-09 22:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Crown Castle Inc.(CCI)</td><td class="pnl">+13.00%</td><td>47.9h</td><td>10-07 22:45 → 10-09 22:40</td></tr><tr class="t-win"><td class="res">이익</td><td>SBA Communications Corporation(SBAC)</td><td class="pnl">+8.65%</td><td>69.6h</td><td>10-07 01:05 → 10-09 22:40</td></tr><tr class="t-win"><td class="res">이익</td><td>아메리칸 타워(AMT)</td><td class="pnl">+6.24%</td><td>42.8h</td><td>10-08 04:00 → 10-09 22:50</td></tr><tr class="t-win"><td class="res">이익</td><td>Lumentum Holdings Inc.(LITE)</td><td class="pnl">+6.09%</td><td>20.4h</td><td>10-09 02:20 → 10-09 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>T-Mobile US, Inc.(TMUS)</td><td class="pnl">-8.07%</td><td>44.8h</td><td>10-08 01:50 → 10-09 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Verizon Communications Inc.(VZ)</td><td class="pnl">-5.49%</td><td>71.7h</td><td>10-06 23:00 → 10-09 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Super Micro Computer, Inc.(SMCI)</td><td class="pnl">-4.41%</td><td>19.1h</td><td>10-09 03:50 → 10-09 22:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>Skyworks Solutions, Inc.(SWKS)</td><td class="pnl">-3.88%</td><td>23.9h</td><td>10-08 22:45 → 10-09 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>HP Inc.(HPQ)</td><td class="pnl">-3.74%</td><td>71.9h</td><td>10-06 22:50 → 10-09 22:45</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 215건 기준): 최소 -8.07% · P25 -0.41% · 중앙값 +0.90% · P75 +2.81% · 최대 +14.50%_
 
 **전체 데이터** — 마감 235건 전량: [CSV 다운로드](/data/journal/2026-10-10-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-12-02
 metrics:
@@ -23,6 +24,8 @@ ogImage: /og/journal/2026-12-02-us-journal--us--01_joy.jpg
 altUrl: /journal/2026-12-02-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — APH 는 Amphenol Corporation. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -52,7 +55,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>엔비디아(NVDA)</td><td class="pnl">+10.28%</td><td>143.9h</td><td>11-25 23:45 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>코인베이스 글로벌(COIN)</td><td class="pnl">+9.28%</td><td>23.0h</td><td>12-01 00:40 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Robinhood Markets, Inc.(HOOD)</td><td class="pnl">+9.25%</td><td>95.3h</td><td>11-28 00:20 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>안팟홀딩스(APH)</td><td class="pnl">+8.64%</td><td>95.0h</td><td>11-28 00:40 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Norwegian Cruise Line Holdings(NCLH)</td><td class="pnl">+8.28%</td><td>95.9h</td><td>11-27 23:55 → 12-01 23:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>Las Vegas Sands Corp.(LVS)</td><td class="pnl">-5.00%</td><td>23.8h</td><td>11-30 23:50 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Universal Health Services, Inc.(UHS)</td><td class="pnl">-4.83%</td><td>22.9h</td><td>12-01 00:45 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Okta, Inc.(OKTA)</td><td class="pnl">-4.59%</td><td>22.9h</td><td>12-01 00:45 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>HCA Healthcare, Inc.(HCA)</td><td class="pnl">-4.38%</td><td>95.5h</td><td>11-28 00:10 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>코파트(CPRT)</td><td class="pnl">-4.18%</td><td>143.7h</td><td>11-26 00:00 → 12-01 23:40</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>엔비디아(NVDA)</td><td class="pnl">+10.28%</td><td>143.9h</td><td>11-25 23:45 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>코인베이스 글로벌(COIN)</td><td class="pnl">+9.28%</td><td>23.0h</td><td>12-01 00:40 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Robinhood Markets, Inc.(HOOD)</td><td class="pnl">+9.25%</td><td>95.3h</td><td>11-28 00:20 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Amphenol Corporation(APH)</td><td class="pnl">+8.64%</td><td>95.0h</td><td>11-28 00:40 → 12-01 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Norwegian Cruise Line Holdings(NCLH)</td><td class="pnl">+8.28%</td><td>95.9h</td><td>11-27 23:55 → 12-01 23:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>Las Vegas Sands Corp.(LVS)</td><td class="pnl">-5.00%</td><td>23.8h</td><td>11-30 23:50 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Universal Health Services, Inc.(UHS)</td><td class="pnl">-4.83%</td><td>22.9h</td><td>12-01 00:45 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Okta, Inc.(OKTA)</td><td class="pnl">-4.59%</td><td>22.9h</td><td>12-01 00:45 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>HCA Healthcare, Inc.(HCA)</td><td class="pnl">-4.38%</td><td>95.5h</td><td>11-28 00:10 → 12-01 23:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>코파트(CPRT)</td><td class="pnl">-4.18%</td><td>143.7h</td><td>11-26 00:00 → 12-01 23:40</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 229건 기준): 최소 -5.00% · P25 -2.92% · 중앙값 -0.43% · P75 +1.96% · 최대 +10.28%_
 
 **전체 데이터** — 마감 254건 전량: [CSV 다운로드](/data/journal/2026-12-02-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

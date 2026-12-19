@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-10-09
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/us/08_defensive.png
 altUrl: /journal/2026-10-09-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — CMG 는 Chipotle Mexican Grill, Inc. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -54,7 +57,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>액센추어(ACN)</td><td class="pnl">+6.26%</td><td>48.2h</td><td>10-06 22:55 → 10-08 23:10</td></tr><tr class="t-win"><td class="res">이익</td><td>Philip Morris International Inc(PM)</td><td class="pnl">+5.10%</td><td>166.0h</td><td>10-02 00:50 → 10-08 22:50</td></tr><tr class="t-win"><td class="res">이익</td><td>액센추어(ACN)</td><td class="pnl">+4.62%</td><td>5.1h</td><td>10-08 23:40 → 10-09 04:45</td></tr><tr class="t-win"><td class="res">이익</td><td>CMC테크(CMG)</td><td class="pnl">+4.40%</td><td>71.6h</td><td>10-05 23:40 → 10-08 23:15</td></tr><tr class="t-win"><td class="res">이익</td><td>Palantir Technologies Inc.(PLTR)</td><td class="pnl">+4.09%</td><td>141.9h</td><td>10-03 00:50 → 10-08 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Garmin Ltd.(GRMN)</td><td class="pnl">-5.63%</td><td>45.6h</td><td>10-07 01:10 → 10-08 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Starbucks Corporation(SBUX)</td><td class="pnl">-5.17%</td><td>0.3h</td><td>10-08 22:50 → 10-08 23:10</td></tr><tr class="t-loss"><td class="res">손실</td><td>Revvity, Inc.(RVTY)</td><td class="pnl">-4.86%</td><td>47.2h</td><td>10-06 23:25 → 10-08 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Oracle Corporation(ORCL)</td><td class="pnl">-4.45%</td><td>3.0h</td><td>10-08 22:55 → 10-09 01:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>Bloom Energy Corporation(BE)</td><td class="pnl">-4.22%</td><td>2.2h</td><td>10-08 23:40 → 10-09 01:55</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>액센추어(ACN)</td><td class="pnl">+6.26%</td><td>48.2h</td><td>10-06 22:55 → 10-08 23:10</td></tr><tr class="t-win"><td class="res">이익</td><td>Philip Morris International Inc(PM)</td><td class="pnl">+5.10%</td><td>166.0h</td><td>10-02 00:50 → 10-08 22:50</td></tr><tr class="t-win"><td class="res">이익</td><td>액센추어(ACN)</td><td class="pnl">+4.62%</td><td>5.1h</td><td>10-08 23:40 → 10-09 04:45</td></tr><tr class="t-win"><td class="res">이익</td><td>Chipotle Mexican Grill, Inc.(CMG)</td><td class="pnl">+4.40%</td><td>71.6h</td><td>10-05 23:40 → 10-08 23:15</td></tr><tr class="t-win"><td class="res">이익</td><td>Palantir Technologies Inc.(PLTR)</td><td class="pnl">+4.09%</td><td>141.9h</td><td>10-03 00:50 → 10-08 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Garmin Ltd.(GRMN)</td><td class="pnl">-5.63%</td><td>45.6h</td><td>10-07 01:10 → 10-08 22:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Starbucks Corporation(SBUX)</td><td class="pnl">-5.17%</td><td>0.3h</td><td>10-08 22:50 → 10-08 23:10</td></tr><tr class="t-loss"><td class="res">손실</td><td>Revvity, Inc.(RVTY)</td><td class="pnl">-4.86%</td><td>47.2h</td><td>10-06 23:25 → 10-08 22:40</td></tr><tr class="t-loss"><td class="res">손실</td><td>Oracle Corporation(ORCL)</td><td class="pnl">-4.45%</td><td>3.0h</td><td>10-08 22:55 → 10-09 01:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>Bloom Energy Corporation(BE)</td><td class="pnl">-4.22%</td><td>2.2h</td><td>10-08 23:40 → 10-09 01:55</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 268건 기준): 최소 -5.63% · P25 -3.16% · 중앙값 +0.03% · P75 +2.71% · 최대 +6.26%_
 
 **전체 데이터** — 마감 286건 전량: [CSV 다운로드](/data/journal/2026-10-09-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

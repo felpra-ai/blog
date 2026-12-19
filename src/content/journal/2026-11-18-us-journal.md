@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-11-18
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/v2/us/02_sad.png
 altUrl: /journal/2026-11-18-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — CMG 는 Chipotle Mexican Grill, Inc. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -52,7 +55,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Comfort Systems USA, Inc.(FIX)</td><td class="pnl">+3.86%</td><td>19.8h</td><td>11-17 04:05 → 11-17 23:50</td></tr><tr class="t-win"><td class="res">이익</td><td>Flex Ltd.(FLEX)</td><td class="pnl">+3.82%</td><td>23.9h</td><td>11-16 23:55 → 11-17 23:50</td></tr><tr class="t-win"><td class="res">이익</td><td>Nike, Inc.(NKE)</td><td class="pnl">+3.74%</td><td>96.1h</td><td>11-13 23:45 → 11-17 23:50</td></tr><tr class="t-win"><td class="res">이익</td><td>코히런트(COHR)</td><td class="pnl">+3.52%</td><td>0.2h</td><td>11-18 00:55 → 11-18 01:10</td></tr><tr class="t-win"><td class="res">이익</td><td>CMC테크(CMG)</td><td class="pnl">+2.86%</td><td>96.2h</td><td>11-13 23:50 → 11-18 00:00</td></tr><tr class="t-loss"><td class="res">손실</td><td>세일즈포스(CRM)</td><td class="pnl">-4.89%</td><td>95.0h</td><td>11-14 00:45 → 11-17 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>어도비(ADBE)</td><td class="pnl">-4.59%</td><td>22.6h</td><td>11-17 01:10 → 11-17 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>GoDaddy Inc.(GDDY)</td><td class="pnl">-4.50%</td><td>138.0h</td><td>11-12 05:45 → 11-17 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Robinhood Markets, Inc.(HOOD)</td><td class="pnl">-4.30%</td><td>1.0h</td><td>11-17 23:55 → 11-18 00:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>International Business Machines(IBM)</td><td class="pnl">-4.26%</td><td>139.8h</td><td>11-12 03:55 → 11-17 23:45</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Comfort Systems USA, Inc.(FIX)</td><td class="pnl">+3.86%</td><td>19.8h</td><td>11-17 04:05 → 11-17 23:50</td></tr><tr class="t-win"><td class="res">이익</td><td>Flex Ltd.(FLEX)</td><td class="pnl">+3.82%</td><td>23.9h</td><td>11-16 23:55 → 11-17 23:50</td></tr><tr class="t-win"><td class="res">이익</td><td>Nike, Inc.(NKE)</td><td class="pnl">+3.74%</td><td>96.1h</td><td>11-13 23:45 → 11-17 23:50</td></tr><tr class="t-win"><td class="res">이익</td><td>코히런트(COHR)</td><td class="pnl">+3.52%</td><td>0.2h</td><td>11-18 00:55 → 11-18 01:10</td></tr><tr class="t-win"><td class="res">이익</td><td>Chipotle Mexican Grill, Inc.(CMG)</td><td class="pnl">+2.86%</td><td>96.2h</td><td>11-13 23:50 → 11-18 00:00</td></tr><tr class="t-loss"><td class="res">손실</td><td>세일즈포스(CRM)</td><td class="pnl">-4.89%</td><td>95.0h</td><td>11-14 00:45 → 11-17 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>어도비(ADBE)</td><td class="pnl">-4.59%</td><td>22.6h</td><td>11-17 01:10 → 11-17 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>GoDaddy Inc.(GDDY)</td><td class="pnl">-4.50%</td><td>138.0h</td><td>11-12 05:45 → 11-17 23:45</td></tr><tr class="t-loss"><td class="res">손실</td><td>Robinhood Markets, Inc.(HOOD)</td><td class="pnl">-4.30%</td><td>1.0h</td><td>11-17 23:55 → 11-18 00:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>International Business Machines(IBM)</td><td class="pnl">-4.26%</td><td>139.8h</td><td>11-12 03:55 → 11-17 23:45</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 291건 기준): 최소 -4.89% · P25 -3.19% · 중앙값 -1.30% · P75 -0.41% · 최대 +3.86%_
 
 **전체 데이터** — 마감 330건 전량: [CSV 다운로드](/data/journal/2026-11-18-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

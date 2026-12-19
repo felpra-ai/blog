@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-07-30
 metrics:
@@ -23,6 +24,8 @@ ogImage: /characters/us/02_sad.png
 altUrl: /journal/2026-07-30-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 1곳을 바로잡았습니다 — APH 는 Amphenol Corporation. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 핵심 요약
 
@@ -54,7 +57,7 @@ altLang: en
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>GE HealthCare Technologies Inc.(GEHC)</td><td class="pnl">+13.91%</td><td>45.8h</td><td>07-28 00:50 → 07-29 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>안팟홀딩스(APH)</td><td class="pnl">+9.11%</td><td>20.8h</td><td>07-29 01:45 → 07-29 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Fortinet, Inc.(FTNT)</td><td class="pnl">+5.96%</td><td>3.2h</td><td>07-30 01:40 → 07-30 04:55</td></tr><tr class="t-win"><td class="res">이익</td><td>Corning Incorporated(GLW)</td><td class="pnl">+5.19%</td><td>23.7h</td><td>07-29 00:50 → 07-30 00:30</td></tr><tr class="t-win"><td class="res">이익</td><td>APA Corporation(APA)</td><td class="pnl">+4.94%</td><td>23.2h</td><td>07-29 01:45 → 07-30 00:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>Lennox International, Inc.(LII)</td><td class="pnl">-12.93%</td><td>19.8h</td><td>07-29 02:45 → 07-29 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Vertiv Holdings, LLC(VRT)</td><td class="pnl">-9.72%</td><td>20.9h</td><td>07-29 01:40 → 07-29 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>KLA Corporation(KLAC)</td><td class="pnl">-8.38%</td><td>23.4h</td><td>07-29 00:50 → 07-30 00:15</td></tr><tr class="t-loss"><td class="res">손실</td><td>Smurfit WestRock plc(SW)</td><td class="pnl">-7.50%</td><td>18.4h</td><td>07-29 04:10 → 07-29 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>NXP Semiconductors N.V.(NXPI)</td><td class="pnl">-7.06%</td><td>45.6h</td><td>07-28 02:35 → 07-30 00:10</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>GE HealthCare Technologies Inc.(GEHC)</td><td class="pnl">+13.91%</td><td>45.8h</td><td>07-28 00:50 → 07-29 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Amphenol Corporation(APH)</td><td class="pnl">+9.11%</td><td>20.8h</td><td>07-29 01:45 → 07-29 22:35</td></tr><tr class="t-win"><td class="res">이익</td><td>Fortinet, Inc.(FTNT)</td><td class="pnl">+5.96%</td><td>3.2h</td><td>07-30 01:40 → 07-30 04:55</td></tr><tr class="t-win"><td class="res">이익</td><td>Corning Incorporated(GLW)</td><td class="pnl">+5.19%</td><td>23.7h</td><td>07-29 00:50 → 07-30 00:30</td></tr><tr class="t-win"><td class="res">이익</td><td>APA Corporation(APA)</td><td class="pnl">+4.94%</td><td>23.2h</td><td>07-29 01:45 → 07-30 00:55</td></tr><tr class="t-loss"><td class="res">손실</td><td>Lennox International, Inc.(LII)</td><td class="pnl">-12.93%</td><td>19.8h</td><td>07-29 02:45 → 07-29 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>Vertiv Holdings, LLC(VRT)</td><td class="pnl">-9.72%</td><td>20.9h</td><td>07-29 01:40 → 07-29 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>KLA Corporation(KLAC)</td><td class="pnl">-8.38%</td><td>23.4h</td><td>07-29 00:50 → 07-30 00:15</td></tr><tr class="t-loss"><td class="res">손실</td><td>Smurfit WestRock plc(SW)</td><td class="pnl">-7.50%</td><td>18.4h</td><td>07-29 04:10 → 07-29 22:35</td></tr><tr class="t-loss"><td class="res">손실</td><td>NXP Semiconductors N.V.(NXPI)</td><td class="pnl">-7.06%</td><td>45.6h</td><td>07-28 02:35 → 07-30 00:10</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 224건 기준): 최소 -12.93% · P25 -3.25% · 중앙값 -0.45% · P75 +1.11% · 최대 +13.91%_
 
 **전체 데이터** — 마감 299건 전량: [CSV 다운로드](/data/journal/2026-07-30-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.

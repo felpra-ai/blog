@@ -6,6 +6,7 @@ category: journal
 markets: [us]
 tags: [journal, review]
 lang: ko
+updated: STAMP_AT_PUBLISH
 draft: false
 data_as_of: 2026-12-11
 metrics:
@@ -27,6 +28,8 @@ ogImage: /og/journal/2026-12-11-us-journal--us--02_sad.jpg
 altUrl: /journal/2026-12-11-us-journal-en/
 altLang: en
 ---
+
+> ⚠️ **정정 (STAMP_DATE)**: 미국 종목 이름 2곳을 바로잡았습니다 — CMG 는 Chipotle Mexican Grill, Inc. 같은 종목 코드를 쓰는 다른 회사의 한글 이름이 잘못 붙어 있어 영문 이름으로 바꿨습니다. 수치·거래·다른 내용은 바뀌지 않았습니다. 주소는 그대로입니다.
 
 ## 롱·숏 마감 비교
 
@@ -76,7 +79,7 @@ _롱 = 이 글의 모의매매 장부(아래 '롱 거래' 탭). 숏 = 현물로�
 
 다섯 번 중 네 번 가까이 진 날이었고, 지는 쪽의 무게가 이기는 쪽보다 무거웠다. 승률은 15.9%에 머물렀다. 이긴 거래가 가져온 몫은 대체로 작았고, 진 거래가 덜어 간 몫은 그 두 배쯤 되는 폭이었다. 하루치 장부를 한 발 떨어져 놓고 보아도, 건당으로 꽤 잃은 날이라는 평가는 달라지지 않는다. <img class="emoji-char" src="/characters/v2/us/face/02_sad.png" alt="멘쿤" />
 
-그렇다고 이긴 쪽이 비어 있었던 것은 아니다. Palantir Technologies Inc.(PLTR)는 +8.03%로 마감했다. Skydance Corporation(SKYD)도 그와 거의 붙어 있는 폭으로 끝났고, CMC테크(CMG)까지 몇 종목이 평소 이익보다 훨씬 크게 올랐다. 다만 그런 거래는 몇 건에 그쳤다. 나머지 수백 건이 쌓은 손실을 덮기에는 그 몇 건이 너무 적었다.
+그렇다고 이긴 쪽이 비어 있었던 것은 아니다. Palantir Technologies Inc.(PLTR)는 +8.03%로 마감했다. Skydance Corporation(SKYD)도 그와 거의 붙어 있는 폭으로 끝났고, Chipotle Mexican Grill, Inc.(CMG)까지 몇 종목이 평소 이익보다 훨씬 크게 올랐다. 다만 그런 거래는 몇 건에 그쳤다. 나머지 수백 건이 쌓은 손실을 덮기에는 그 몇 건이 너무 적었다.
 
 ## 다음을 위해
 
@@ -84,7 +87,7 @@ _롱 = 이 글의 모의매매 장부(아래 '롱 거래' 탭). 숏 = 현물로�
 
 ### 대표 거래 (이익 상위 5 · 손실 상위 5)
 
-<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Palantir Technologies Inc.(PLTR)</td><td class="pnl">+8.03%</td><td>68.8h</td><td>12-08 03:15 → 12-11 00:00</td></tr><tr class="t-win"><td class="res">이익</td><td>Skydance Corporation(SKYD)</td><td class="pnl">+7.96%</td><td>138.7h</td><td>12-05 06:00 → 12-11 00:40</td></tr><tr class="t-win"><td class="res">이익</td><td>CMC테크(CMG)</td><td class="pnl">+4.05%</td><td>42.8h</td><td>12-09 04:55 → 12-10 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>EchoStar Corporation(ECHO)</td><td class="pnl">+3.26%</td><td>144.8h</td><td>12-04 23:55 → 12-11 00:40</td></tr><tr class="t-win"><td class="res">이익</td><td>NRG Energy, Inc.(NRG)</td><td class="pnl">+3.09%</td><td>72.2h</td><td>12-08 00:00 → 12-11 00:10</td></tr><tr class="t-loss"><td class="res">손실</td><td>Steel Dynamics, Inc.(STLD)</td><td class="pnl">-4.03%</td><td>144.7h</td><td>12-04 23:50 → 12-11 00:30</td></tr><tr class="t-loss"><td class="res">손실</td><td>FedEx Freight Holding Company,(FDXF)</td><td class="pnl">-3.74%</td><td>47.7h</td><td>12-09 00:45 → 12-11 00:25</td></tr><tr class="t-loss"><td class="res">손실</td><td>United Rentals, Inc.(URI)</td><td class="pnl">-3.72%</td><td>19.8h</td><td>12-10 04:40 → 12-11 00:30</td></tr><tr class="t-loss"><td class="res">손실</td><td>PACCAR Inc.(PCAR)</td><td class="pnl">-3.72%</td><td>47.2h</td><td>12-09 02:40 → 12-11 01:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>Medtronic plc.(MDT)</td><td class="pnl">-3.65%</td><td>71.9h</td><td>12-07 23:50 → 12-10 23:45</td></tr></tbody></table>
+<table class="trades"><thead><tr><th>결과</th><th>종목</th><th>손익</th><th>보유</th><th>진입 → 청산 (KST)</th></tr></thead><tbody><tr class="t-win"><td class="res">이익</td><td>Palantir Technologies Inc.(PLTR)</td><td class="pnl">+8.03%</td><td>68.8h</td><td>12-08 03:15 → 12-11 00:00</td></tr><tr class="t-win"><td class="res">이익</td><td>Skydance Corporation(SKYD)</td><td class="pnl">+7.96%</td><td>138.7h</td><td>12-05 06:00 → 12-11 00:40</td></tr><tr class="t-win"><td class="res">이익</td><td>Chipotle Mexican Grill, Inc.(CMG)</td><td class="pnl">+4.05%</td><td>42.8h</td><td>12-09 04:55 → 12-10 23:40</td></tr><tr class="t-win"><td class="res">이익</td><td>EchoStar Corporation(ECHO)</td><td class="pnl">+3.26%</td><td>144.8h</td><td>12-04 23:55 → 12-11 00:40</td></tr><tr class="t-win"><td class="res">이익</td><td>NRG Energy, Inc.(NRG)</td><td class="pnl">+3.09%</td><td>72.2h</td><td>12-08 00:00 → 12-11 00:10</td></tr><tr class="t-loss"><td class="res">손실</td><td>Steel Dynamics, Inc.(STLD)</td><td class="pnl">-4.03%</td><td>144.7h</td><td>12-04 23:50 → 12-11 00:30</td></tr><tr class="t-loss"><td class="res">손실</td><td>FedEx Freight Holding Company,(FDXF)</td><td class="pnl">-3.74%</td><td>47.7h</td><td>12-09 00:45 → 12-11 00:25</td></tr><tr class="t-loss"><td class="res">손실</td><td>United Rentals, Inc.(URI)</td><td class="pnl">-3.72%</td><td>19.8h</td><td>12-10 04:40 → 12-11 00:30</td></tr><tr class="t-loss"><td class="res">손실</td><td>PACCAR Inc.(PCAR)</td><td class="pnl">-3.72%</td><td>47.2h</td><td>12-09 02:40 → 12-11 01:50</td></tr><tr class="t-loss"><td class="res">손실</td><td>Medtronic plc.(MDT)</td><td class="pnl">-3.65%</td><td>71.9h</td><td>12-07 23:50 → 12-10 23:45</td></tr></tbody></table>
 _손익 분포 (의미있는 거래 300건 기준): 최소 -4.03% · P25 -3.19% · 중앙값 -3.10% · P75 -0.60% · 최대 +8.03%_
 
 **전체 데이터** — 마감 402건 전량: [CSV 다운로드](/data/journal/2026-12-11-us.csv) · 또는 [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp)로 직접 조회.
