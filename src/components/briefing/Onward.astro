@@ -1,0 +1,20 @@
+---
+// 이어서 보기 — 브리핑을 읽은 사람을 방송·Threads·인스타툰으로 잇는다. 글과 메인이 함께 쓴다.
+import Sec from './Sec.astro';
+import { ONWARD, latestToon } from '../../lib/channels';
+import type { Lang } from '../../lib/briefing';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const toon = latestToon(lang);
+---
+<Sec id="onward" lang={lang} title={lang === 'en' ? 'Where to go from here' : '이어서 보기'}>
+  <ul class="bf-on">
+    {ONWARD.map((c) => (
+      <li data-channel={c.id}>
+        <h3>{c.name[lang]}</h3>
+        <p>{c.what[lang]}{c.id === 'toon' && toon && ` 최근 화는 ‘${toon.title}’입니다.`}</p>
+        <a href={c.id === 'toon' && toon ? toon.url : c.href} rel="noopener">{c.go[lang]}</a>
+      </li>
+    ))}
+  </ul>
+</Sec>

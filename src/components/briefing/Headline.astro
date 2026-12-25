@@ -1,0 +1,9 @@
+---
+// 제목 — 국문은 마디('…지만', 쉼표)에서 줄이 바뀌게 묶는다. 마디가 한 줄보다 길면 보통 글처럼 흐른다.
+import Txt from './Txt.astro';
+import type { Brief, Lang } from '../../lib/briefing';
+export interface Props { b: Brief; t: Record<Lang, string>; lang: Lang }
+const { b, t, lang } = Astro.props;
+const parts = lang === 'ko' ? t.ko.split(/(?<=지만|,)\s+/) : [t.en];
+---
+{parts.map((s, i) => <>{i > 0 && ' '}<span class="bf-cl"><Txt b={b} t={{ ko: s, en: s }} lang={lang} /></span></>)}

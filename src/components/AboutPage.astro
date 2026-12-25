@@ -52,7 +52,7 @@ const jsonLd = {
     '@type': 'Organization',
     name: 'FELPRA',
     url: 'https://felpra.ai',
-    sameAs: [MCP_REPO, 'https://www.youtube.com/@FELPRA2026'],
+    sameAs: [MCP_REPO, 'https://www.youtube.com/@FELPRA2026', 'https://www.threads.com/@felpra.ai', 'https://www.instagram.com/felpra.ai/'],
   },
 };
 ---
@@ -77,7 +77,8 @@ const jsonLd = {
           FELPRA Daily Briefing is a market briefing published twice a day, at 08:00 and 16:30 Korea time, in Korean and
           English. It covers US, Asian and crypto markets together with the macro backdrop, and explains the public market
           numbers behind each reading. Our <a href="https://www.threads.com/@felpra.ai" rel="noopener">Threads posts</a> cover what is moving now; the briefing adds
-          how far to trust the signals and whether earlier hypotheses held up.
+          how far to trust the signals and whether earlier hypotheses held up. For the live stream and the comics as well,
+          see <a href="https://felpra.ai/start/?lang=en">Where would you like to start?</a>
         </p>
         <p>
           Each issue separates what was observed from what we make of it. When we register a hypothesis, we fix its check time and the
@@ -91,6 +92,7 @@ const jsonLd = {
           FELPRA 데일리 브리핑은 매일 오전 8시와 오후 4시 30분(한국 시각)에 국문과 영문으로 나오는 시장 브리핑입니다.
           미국, 아시아, 코인 시장과 매크로를 함께 다루며, 읽기의 근거가 된 공개 시장 숫자를 풀어 적습니다.
           <a href="https://www.threads.com/@felpra.ai" rel="noopener">Threads</a>는 지금 움직이는 것을 짧게 전하고, 브리핑은 신호를 얼마나 믿을지와 앞선 가설이 맞았는지까지 다룹니다.
+          방송과 인스타툰까지 한눈에 보려면 <a href="https://felpra.ai/start/">어디서부터 볼까요?</a>에서 고르면 됩니다.
         </p>
         <p>
           한 호 안에서 관측한 값과 우리의 해석을 나눠 적습니다. 가설을 세울 때는 언제 확인할지, 어떤 값이 나오면 틀린 것인지를
@@ -155,8 +157,8 @@ const jsonLd = {
 </BaseLayout>
 <style>
   .about { padding: 56px 24px 80px; }
-  .about h1 { font-size: clamp(26px,4vw,38px); font-weight:700; margin: 12px 0 20px; color:var(--text); }
-  .about h2 { font-size: 18px; font-weight: 600; margin: 36px 0 12px; color: var(--text); }
+  .about h1 { font-size: clamp(26px,4vw,38px); font-family: var(--font-serif); font-weight: 600; letter-spacing: -.01em; margin: 12px 0 20px; color:var(--text); }
+  .about h2 { font-size: 18px; font-family: var(--font-serif); font-weight: 600; letter-spacing: -.01em; margin: 36px 0 12px; color: var(--text); }
   .about p, .about li { margin-bottom: 12px; line-height: 1.75; }
   .about ul { padding-left: 1.2em; }
   .about .lede { font-size: 15px; }

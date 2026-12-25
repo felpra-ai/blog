@@ -1,13 +1,14 @@
 ---
-// 메인 (KO / EN 공용, 명세 2.4) — 최근 호, 점검 현황, 지난 브리핑, 라이브와 MCP 연결만 싣는다.
+// 메인 (KO / EN 공용, 명세 2.4) — 최근 호, 점검 현황, 지난 브리핑, 이어서 볼 다른 채널, MCP 연결만 싣는다.
 // 지난 성과(승률·손익비)는 여기 싣지 않는다. 옛 글은 아카이브(/archive/)에 있고 옛 홈의 2쪽부터(/2/ …)는 주소를 그대로 둔다.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './briefing/Hero.astro';
-import Tag from './briefing/Tag.astro';
+import Sec from './briefing/Sec.astro';
 import Claims from './briefing/Claims.astro';
 import Results from './briefing/Results.astro';
 import IssueList, { type Row } from './briefing/IssueList.astro';
 import Ask from './briefing/Ask.astro';
+import Onward from './briefing/Onward.astro';
 import { RULE_NOTE, allResults, brief, index, type Lang } from '../lib/briefing';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,9 +21,9 @@ const results = allResults().filter((r) => !r.superseded).slice(0, 5);
 const past: Row[] = [...idx.issues.slice(1), ...idx.skipped].sort((a, b) => (a.issue < b.issue ? 1 : -1)).slice(0, 10);
 const T = en
   ? { title: 'FELPRA Daily Briefing', d: 'A market briefing at 08:00 and 16:30 Korea time covering US, Asian and crypto markets. Hypotheses are fixed in advance and checked in public.', h0: 'The first briefing is on its way', p0: 'FELPRA Daily Briefing comes out at 08:00 and 16:30 Korea time. Until the first issue is published, the archive holds the earlier market reads.',
-      checks: 'How our hypotheses are doing', pend: 'Waiting for their check time', none: 'Nothing is waiting to be checked.', rec: 'Latest results', noRec: 'No result yet.', all: 'All checks', past: 'Past briefings', noPast: 'No earlier issue yet.', list: 'All briefings', live: 'Watch live, or ask your own AI', liveP: 'The same MCP tools behind each briefing are open to your AI, and the live stream shows the market through the day.', arc: 'Archive: earlier market reads and spotlights' }
+      checks: 'How our hypotheses are doing', pend: 'Waiting for their check time', none: 'Nothing is waiting to be checked.', rec: 'Latest results', noRec: 'No result yet.', all: 'All checks', past: 'Past briefings', noPast: 'No earlier issue yet.', list: 'All briefings', ask: 'Ask your own AI', askP: 'The same MCP tools behind each briefing are open to your AI.', arc: 'Archive: earlier market reads and spotlights' }
   : { title: 'FELPRA 데일리 브리핑', d: '매일 오전 8시와 오후 4시 30분(한국 시각), 미국·아시아·코인 시장을 함께 읽는 브리핑입니다. 가설은 조건을 미리 정해 두고 공개적으로 점검합니다.', h0: '첫 브리핑을 준비하고 있습니다', p0: 'FELPRA 데일리 브리핑은 매일 오전 8시와 오후 4시 30분(한국 시각)에 나옵니다. 첫 호가 나오기 전까지는 아카이브에서 지난 시황을 볼 수 있습니다.',
-      checks: '가설은 지금 어떤 상태인가', pend: '확인을 기다리는 것', none: '확인을 기다리는 가설이 없습니다.', rec: '최근 결과', noRec: '아직 결과가 없습니다.', all: '점검 기록 전체', past: '지난 브리핑', noPast: '아직 지난 호가 없습니다.', list: '브리핑 목록 전체', live: '라이브로 보고, 내 AI로 물어보기', liveP: '브리핑을 만든 MCP 도구를 여러분의 AI에 연결할 수 있습니다. 장중 움직임은 라이브에서 볼 수 있습니다.', arc: '아카이브: 지난 시황, 스포트라이트' };
+      checks: '가설은 지금 어떤 상태인가', pend: '확인을 기다리는 것', none: '확인을 기다리는 가설이 없습니다.', rec: '최근 결과', noRec: '아직 결과가 없습니다.', all: '점검 기록 전체', past: '지난 브리핑', noPast: '아직 지난 호가 없습니다.', list: '브리핑 목록 전체', ask: '내 AI로 물어보기', askP: '브리핑을 만든 MCP 도구를 여러분의 AI에 연결할 수 있습니다.', arc: '아카이브: 지난 시황, 스포트라이트' };
 ---
 <BaseLayout title={top ? `${T.title} | ${top.title[lang]}` : T.title} description={T.d} lang={lang} altPath={en ? '/' : '/en/'} hreflang>
   <div class="bf-pg">
@@ -30,25 +31,22 @@ const T = en
       <div class="bf-top"><div class="bf-w"><div class="bf-hero"><div><h1>{T.h0}</h1><p>{T.p0}</p><p class="bf-go"><a class="solid" href={`${pfx}/archive/`}>{en ? 'Open the archive' : '아카이브 보기'}</a></p></div></div></div></div>
     )}
     <div class="bf-w">
-      <section id="checks">
-        <Tag kind="rule" lang={lang} />
-        <h2>{T.checks}</h2>
+      <Sec id="checks" kind="rule" lang={lang} title={T.checks}>
         <h3>{T.rec}</h3>
         {results.length ? <Results rows={results} lang={lang} checks /> : <p>{T.noRec}</p>}
         <h3>{T.pend}</h3>
         {pending.length ? <Claims rows={pending} lang={lang} /> : <p>{T.none}</p>}
         <p class="bf-src">{RULE_NOTE[lang]} <a href={`${pfx}/checks/`}>{T.all}</a></p>
-      </section>
-      <section id="past">
-        <h2>{T.past}</h2>
+      </Sec>
+      <Sec id="past" lang={lang} title={T.past}>
         {past.length ? <IssueList rows={past} lang={lang} /> : <p>{T.noPast}</p>}
         <p class="bf-src"><a href={`${pfx}/briefing/`}>{T.list}</a></p>
-      </section>
-      <section id="live">
-        <h2>{T.live}</h2>
-        <p>{T.liveP}</p>
+      </Sec>
+      <Onward lang={lang} />
+      <Sec id="connect" lang={lang} title={T.ask}>
+        <p>{T.askP}</p>
         <Ask lang={lang} />
-      </section>
+      </Sec>
     </div>
   </div>
 </BaseLayout>

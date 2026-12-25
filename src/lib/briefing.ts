@@ -29,7 +29,7 @@ const DIR = path.join(process.cwd(), 'src', 'data', 'briefing');
 const EMPTY: Index = { updated_at: '', issues: [], skipped: [], claims: [], threads: [] };
 const memo = new Map<string, any>();
 
-function read(name: string): any {
+export function read(name: string): any {
   if (import.meta.env.PROD && memo.has(name)) return memo.get(name);
   const file = path.join(DIR, name);
   const obj = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;

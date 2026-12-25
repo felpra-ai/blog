@@ -38,6 +38,7 @@ ${latest.join('\n')}
 - [Methodology](${SITE}/en/methodology/): how values are filled in, the five labels, how hypotheses are settled, how signal reliability is graded. Korean: ${SITE}/methodology/
 - [Archive](${SITE}/en/archive/): earlier formats, ended on ${endedOn()}. Korean: ${SITE}/archive/
 - [About](${SITE}/en/about/): schedule, checking, how to cite. Korean: ${SITE}/about/
+- [Where to start](https://felpra.ai/start/?lang=en): the four FELPRA channels (live stream on YouTube, short posts on Threads, these briefings, comics on Instagram) and what each is for. Korean: https://felpra.ai/start/
 
 ## Reading a briefing
 

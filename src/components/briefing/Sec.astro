@@ -1,0 +1,11 @@
+---
+// 글의 한 구역 — 왼쪽 좁은 칸에 구분 표시와 제목, 오른쪽에 본문. 좁은 화면에서는 위아래로 쌓인다.
+import Tag from './Tag.astro';
+import type { Lang } from '../../lib/briefing';
+export interface Props { id: string; lang: Lang; kind?: string; title?: string; class?: string }
+const { id, lang, kind, title, class: cls } = Astro.props;
+---
+<section id={id} class:list={['bf-s', cls]}>
+  <div class="bf-sh">{kind && <Tag kind={kind} lang={lang} />}<h2><slot name="title">{title}</slot></h2></div>
+  <div class="bf-sb"><slot /></div>
+</section>

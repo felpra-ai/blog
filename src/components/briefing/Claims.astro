@@ -9,7 +9,7 @@ const en = lang === 'en';
 const H = en ? ['Hypothesis', 'When recorded', 'Checked with', 'Supported if', 'Refuted if', 'Unconfirmed if', 'Status'] : ['가설', '기록할 때', '확인 시점', '지지', '반증', '미확인', '상태'];
 const now = (c: Claim) => { const x = claimNow(c.id); return { s: x?.status ?? c.status, to: x?.results.filter((r) => !r.superseded).at(-1)?.issue, why: x?.withdrawn, url: x?.threads_url ?? c.threads_url }; };
 ---
-<table class="bf-stack bf-claims">
+<table class="bf-claims">
   <thead><tr>{H.map((h) => <th scope="col">{h}</th>)}</tr></thead>
   <tbody>
     {rows.map((c) => { const n = now(c); return (

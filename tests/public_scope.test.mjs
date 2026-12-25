@@ -133,6 +133,7 @@ describe('되살아난 자료와 라우트로 빌드', () => {
       w(`public/data/${c}/x.csv`, MARK);
     }
     w('src/content/market/2026-12-24-scope-linker.md', LINKER);
+    w('src/data/briefing/channels.json', JSON.stringify({ toons: [{ label: '1화', title: 'SCOPE-TOON', at: '2026-12-25T00:04:10Z', url: 'https://www.instagram.com/p/SCOPE/' }] }));
     const cfg = path.join(dir, 'src/content/config.ts');
     fs.writeFileSync(cfg, fs.readFileSync(cfg, 'utf8').replace('export const collections = {', "export const collections = {\n  journal: market,\n  'track-record': market,\n  toon: market,"));
     const r = spawnSync('npm', ['run', 'build'], { cwd: dir, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 600_000 });
@@ -156,6 +157,11 @@ describe('되살아난 자료와 라우트로 빌드', () => {
   });
   test('그 글에만 있던 태그 쪽도 없다', () => {
     for (const c of ['journal', 'track-record', 'toon']) assert.equal(fs.existsSync(path.join(dist, 'tags', `scope-only-${c}`)), false);
+  });
+  test('인스타툰 최근 화는 국문 화면의 이어서 보기에만 나온다', () => {
+    const html = (u) => fs.readFileSync(path.join(dist, u, 'index.html'), 'utf8');
+    for (const u of ['', 'briefing/2026-12-25-pm']) assert.ok(html(u).includes('SCOPE-TOON') && html(u).includes('https://www.instagram.com/p/SCOPE/'), u);
+    for (const u of ['en', 'briefing/2026-12-25-pm-en']) assert.ok(!html(u).includes('SCOPE'), u);
   });
   test('다른 글은 그대로 나온다', () => {
     const page = fs.readFileSync(path.join(dist, 'market/2026-12-24-scope-linker/index.html'), 'utf8');

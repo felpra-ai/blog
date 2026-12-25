@@ -2,7 +2,7 @@
 // 점검 기록 — 등록한 판단·가설 전부. 대기, 지지, 부분 지지, 반증, 미확인, 철회를 같은 크기로 싣고 비율은 내지 않는다.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Pager from '../Pager.astro';
-import Tag from './Tag.astro';
+import Sec from './Sec.astro';
 import Claims from './Claims.astro';
 import Results from './Results.astro';
 import { altPathOf } from '../siteLang';
@@ -26,31 +26,26 @@ const T = en
       <p>{en ? 'Conditions are fixed at publication and the result is decided by code, not by a language model. We do not publish a combined success rate.' : '조건은 발행할 때 고정하고, 결과는 언어 모델이 아니라 코드가 정합니다. 합산한 비율은 내지 않습니다.'} <a href={`${en ? '/en' : ''}/methodology/#briefing-checks`}>{en ? 'How checks work' : '점검 규칙'}</a></p>
     </section>
     {first && (
-      <section id="pending">
-        <h2>{en ? 'Pending' : '대기'}</h2>
+      <Sec id="pending" lang={lang} title={en ? 'Pending' : '대기'}>
         {pending.length ? <Claims rows={[...pending].reverse()} lang={lang} /> : <p>{en ? 'Nothing is waiting to be checked.' : '확인을 기다리는 가설이 없습니다.'}</p>}
-      </section>
+      </Sec>
     )}
-    <section id="results">
-      <Tag kind="rule" lang={lang} />
-      <h2>{en ? 'Results' : '결과'}</h2>
+    <Sec id="results" kind="rule" lang={lang} title={en ? 'Results' : '결과'}>
       {page.data.length ? <Results rows={page.data} lang={lang} checks /> : <p>{en ? 'No result yet.' : '아직 결과가 없습니다.'}</p>}
       <Pager page={page} lang={lang} />
       <p class="bf-src">{RULE_NOTE[lang]} {ONE_CASE[lang]}</p>
-    </section>
+    </Sec>
     {first && skipped.length > 0 && (
-      <section id="skipped">
-        <h2>{en ? 'Issues that were not published' : '발행하지 않은 호'}</h2>
+      <Sec id="skipped" lang={lang} title={en ? 'Issues that were not published' : '발행하지 않은 호'}>
         <p>{en ? 'Hypotheses waiting at the time were carried over to the next issue.' : '그때 확인을 기다리던 가설은 다음 호가 이어받았습니다.'}</p>
         <IssueList rows={skipped} lang={lang} />
-      </section>
+      </Sec>
     )}
     {first && gone.length > 0 && (
-      <section id="withdrawn">
-        <h2>{en ? 'Withdrawn' : '철회'}</h2>
+      <Sec id="withdrawn" lang={lang} title={en ? 'Withdrawn' : '철회'}>
         <p>{en ? 'Withdrawn only when the registration itself was wrong, and never after a result.' : '등록 자체가 잘못됐을 때만 철회하며, 결과가 나온 뒤에는 철회하지 않습니다.'}</p>
         <Claims rows={gone} lang={lang} />
-      </section>
+      </Sec>
     )}
   </div></div>
 </BaseLayout>

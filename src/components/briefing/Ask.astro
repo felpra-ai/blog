@@ -1,5 +1,5 @@
 ---
-// 이어서 물어보기 — 질문 복사, MCP 연결, 라이브.
+// 이어서 물어보기 — 질문 복사, MCP 연결. 라이브로 가는 길은 '이어서 보기'(Onward)에 있다.
 import type { Lang } from '../../lib/briefing';
 export interface Props { question?: string; lang: Lang }
 const { question, lang } = Astro.props;
@@ -10,7 +10,6 @@ const en = lang === 'en';
 <div class="bf-go">
   {question && <button type="button" id="bfCopy" data-done={en ? 'Copied' : '복사했습니다'} data-pick={en ? 'Selected. Copy it from the menu' : '선택했습니다. 메뉴에서 복사해 주세요'}>{en ? 'Copy the question' : '질문 복사'}</button>}
   <a href={`https://felpra.ai/?lang=${lang}#connect`}>{en ? 'Connect the MCP server to my AI' : '내 AI에 MCP 연결'}</a>
-  <a href="https://www.youtube.com/@FELPRA2026/live">{en ? 'Watch the market live' : '지금 시장은 라이브에서 보기'}</a>
 </div>
 {question && (
   <script is:inline>
