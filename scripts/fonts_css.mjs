@@ -1,6 +1,6 @@
 // 글씨체 선언(src/styles/fonts.css)을 만든다. 빌드 때는 돌지 않고, 굵기나 글씨체를 바꿀 때만 손으로 돌린다: node scripts/fonts_css.mjs
 //
-// fonts.bunny.net 의 모음 CSS 에는 조각마다의 글자 범위(unicode-range)가 없어, 브라우저가 한글 조각을 전부 받는다(한 화면 3.7MB).
+// fonts.bunny.net 의 모음 CSS 에는 조각마다의 글자 범위(unicode-range)가 없어, 브라우저가 맞는 조각을 찾을 때까지 하나씩 받아 본다(브리핑 한 편에 3.7MB).
 // 같은 파일을 그대로 쓰되 범위를 적어 주면 화면에 나온 글자가 든 조각만 받는다. 범위는 글씨체를 조각낸 fontsource 의 표에서 읽는다.
 import fs from 'node:fs';
 

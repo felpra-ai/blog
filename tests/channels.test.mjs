@@ -50,6 +50,10 @@ describe('최근 화 자료 없이 빌드', () => {
     assert.ok(hrefs(main('about')).includes('https://felpra.ai/start/') && hrefs(main('en/about')).includes('https://felpra.ai/start/?lang=en'));
     assert.ok(!fs.existsSync(path.join(dir, 'dist/start')) && !fs.existsSync(path.join(dir, 'dist/en/start')));
   });
+  test('안내 화면이 읽는 자료에는 최신 호의 제목과 주소만 있다', () => {
+    const got = JSON.parse(fs.readFileSync(path.join(dir, 'dist/latest.json'), 'utf8')), x = issues[0], at = `https://blog.felpra.ai/briefing/${x.issue.toLowerCase()}`;
+    assert.deepEqual(got, { briefing: { no: x.display_id, title: x.title, url: { ko: `${at}/`, en: `${at}-en/` } }, toon: null });
+  });
   test('브리핑 화면에는 그림이 없다', () => {                         // 리서치 자료라 캐릭터 그림을 싣지 않는다
     for (const u of ['', 'en', 'briefing', 'en/briefing', 'checks', 'en/checks', ...posts]) assert.doesNotMatch(main(u), /<img|<picture|background-image|\/images\/|\/avatars\//, u || '/');
   });
