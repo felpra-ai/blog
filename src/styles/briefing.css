@@ -259,6 +259,7 @@
 
 @media print{
   .oqz-header,.blog-subnav,.blog-foot,.oqz-footer,.bf-go,#onward{display:none}
-  .bf-top{background:none;color:inherit}.bf-hero p,.bf-hero p b,.bf-mast,.bf-mast b,.bf-ids,.bf-ids a,.bf-top .bf-gr,.bf-hero .bf-tg,.bf-hero .bf-pn{color:inherit}
+  .bf-top{background:none;color:inherit}.bf-hero p,.bf-hero p b,.bf-mast,.bf-mast b,.bf-ids,.bf-ids a,.bf-top .bf-gr,.bf-hero .bf-tg,.bf-hero .bf-pn,.bf-one,.bf-trust > span:first-child{color:inherit}
+  .bf-top .bf-gr u{background:#c4c4c4}.bf-top .bf-gr.high u,.bf-top .bf-gr.normal u:nth-child(-n+2),.bf-top .bf-gr.caution u:first-child{background:#222}.bf-gr,.bf-bars,.bf-mac{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .bf-sh{position:static}.bf-bars li,.bf-claims tr,.bf-mr{break-inside:avoid}
 }
