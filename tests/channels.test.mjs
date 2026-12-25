@@ -1,4 +1,4 @@
-// 네 채널 잇기와 자료의 모양 — '이어서 보기', 최근 화 자료(channels.json)가 없을 때, 캐릭터 그림이 없는지를 본다.
+// 네 채널 잇기와 자료의 모양 — '이어서 보기', 최근 화 자료(channels.json)가 없을 때, 캐릭터 그림이 없는지, 축약판이 나가는 날에도 빌드가 되는지를 본다.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -11,12 +11,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIVE = 'https://www.youtube.com/@FELPRA2026/live', THREADS = 'https://www.threads.com/@felpra.ai', INSTA = 'https://www.instagram.com/felpra.ai/';
 const hrefs = (s) => [...s.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 
-describe('최근 화 자료 없이 빌드', () => {
+const DATA = 'src/data/briefing';
+const read = (dir, f) => JSON.parse(fs.readFileSync(path.join(dir, DATA, f), 'utf8'));
+// 축약판 — 글쓰기가 검증을 세 번 통과하지 못한 날 나가는 호. 새 가설과 분석 문단이 없어 발행기가 아래 칸을 비워 보낸다.
+const compact = (b, issue) => ({
+  ...b, issue, display_id: issue.slice(5).replace('-', ''), edition: 'compact', revision: 1, corrections: [], hyp: null, claims: [], results: [],
+  paragraphs: b.paragraphs.filter((p) => p.section === 'lead'),
+  view: { ...b.view, next: { ...b.view.next, question: null }, markets: { ...b.view.markets, rows: b.view.markets.rows.map((m) => ({ ...m, paragraphs: [] })) }, reports: b.view.reports.map((r) => ({ ...r, paragraph: null, title: { ko: 'Headline', en: 'Headline' } })) },
+});
+
+describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => {
   let dir;
   const html = (u) => fs.readFileSync(path.join(dir, 'dist', u, 'index.html'), 'utf8');
   const main = (u) => html(u).match(/<main>([\s\S]*?)<\/main>/)[1];
   const onward = (u) => main(u).match(/<section id="onward"[^>]*>[\s\S]*?<\/section>/)[0];
-  const issues = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/briefing/index.json'), 'utf8')).issues;
+  const real = read(ROOT, 'index.json'), SHORT = '2099-01-01-AM', short = `briefing/${SHORT.toLowerCase()}`;
+  const issues = [{ ...real.issues[0], issue: SHORT, display_id: '0101-AM', edition: 'compact' }, ...real.issues];
   const posts = issues.flatMap(({ issue }) => ['', '-en'].map((sfx) => `briefing/${issue.toLowerCase()}${sfx}`));
 
   before(() => {
@@ -26,7 +36,9 @@ describe('최근 화 자료 없이 빌드', () => {
       fs.cpSync(path.join(ROOT, ent), path.join(dir, ent), { recursive: true });
     }
     fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'));
-    fs.rmSync(path.join(dir, 'src/data/briefing/channels.json'), { force: true });
+    fs.rmSync(path.join(dir, DATA, 'channels.json'), { force: true });
+    fs.writeFileSync(path.join(dir, DATA, `${SHORT.toLowerCase()}.json`), JSON.stringify(compact(read(ROOT, `${real.issues[0].issue.toLowerCase()}.json`), SHORT)));
+    fs.writeFileSync(path.join(dir, DATA, 'index.json'), JSON.stringify({ ...real, issues }));
     for (const c of ['market', 'spotlight']) {                          // 보관 글은 몇 편만 남겨 빌드를 줄인다
       const d = path.join(dir, 'src/content', c), all = fs.readdirSync(d).filter((n) => n.endsWith('.md')).sort();
       all.slice(0, -6).forEach((n) => fs.rmSync(path.join(d, n)));
@@ -42,6 +54,15 @@ describe('최근 화 자료 없이 빌드', () => {
   });
   test('최근 화 자료가 없으면 그 문장만 빠진다', () => {
     for (const u of ['', posts[0]]) assert.ok(onward(u).includes('인스타툰') && !onward(u).includes('최근 화'), u || '/');
+  });
+  test('축약판에는 비어 있는 질문과 가설 번호를 그리지 않는다', () => {
+    for (const u of [short, `${short}-en`]) {
+      const s = main(u);
+      assert.ok(!s.includes('class="bf-carry"') && !/HYP-\d/.test(s.match(/<section id="ask-next"[\s\S]*?<\/section>/)[0]), u);
+      assert.ok(s.includes('id="bfCopy"') && s.includes(u.endsWith('-en') ? 'Short edition' : '축약판입니다'), u);
+      assert.doesNotMatch(s, /undefined|null|\[object/, u);
+    }
+    for (const u of posts.slice(2)) assert.ok(main(u).includes('class="bf-carry"'), u);
   });
   test('영문 화면의 이어서 보기에 한글이 없다', () => {
     for (const u of ['en', ...posts.filter((p) => p.endsWith('-en'))]) assert.doesNotMatch(onward(u), /[가-힣]/, u);

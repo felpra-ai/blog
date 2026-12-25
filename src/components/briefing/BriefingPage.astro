@@ -69,7 +69,7 @@ const jsonLd = [
     <Hero b={b} lang={lang} />
     <div class="bf-w">
       <Sec id="results" kind="rule" lang={lang} title={b.results.length > 0 ? (en ? 'How earlier hypotheses turned out' : '지난 가설은 어떻게 됐나') : (en ? 'No hypothesis came due this time' : '이번에 때가 된 가설은 없습니다')}>
-        {b.results.length > 0 ? <Results rows={b.results} lang={lang} /> : <p>{en ? 'Hypotheses still waiting are listed under “What to check next”, with the time each one will be checked.' : '아직 기다리는 가설과 각각의 확인 시점은 아래 ‘다음에 확인할 것’에 있습니다.'}</p>}
+        {b.results.length > 0 ? <Results rows={b.results} lang={lang} /> : b.claims.length + b.waiting.length > 0 && <p>{en ? 'Hypotheses still waiting are listed under “What to check next”, with the time each one will be checked.' : '아직 기다리는 가설과 각각의 확인 시점은 아래 ‘다음에 확인할 것’에 있습니다.'}</p>}
         {b.results.length > 0 && threads.length === 0 && <p>{en ? 'None of these was posted on Threads.' : 'Threads에 올린 가설 가운데 이번에 때가 된 것은 없습니다.'}</p>}
         <p class="bf-src">{b.results.length > 0 && `${RULE_NOTE[lang]} ${ONE_CASE[lang]} `}<a href={`${pfx}/checks/`}>{en ? 'All results' : '점검 기록 전체'}</a></p>
       </Sec>
@@ -161,7 +161,7 @@ const jsonLd = [
       </Sec>
 
       <Sec id="next" kind="hypothesis" lang={lang} class="bf-band" title={en ? 'What to check next' : '다음에 확인할 것'}>
-        <p>{v.next.sessions[lang]}.</p>
+        {v.next.sessions && <p>{v.next.sessions[lang]}.</p>}
         {sec('hypothesis').map((p) => <Para b={b} p={p} lang={lang} />)}
         {b.claims.length > 0 ? (
           <>
@@ -196,11 +196,18 @@ const jsonLd = [
         <p class="bf-src">{en ? 'Only dates confirmed in the issuing agency’s own schedule are listed.' : '발표 기관 원문에서 확인한 일정만 싣습니다.'}{v.events.unchecked && ` ${v.events.unchecked[lang]}.`}</p>
       </Sec>
 
-      <Sec id="ask-next" kind="interpretation" lang={lang} title={en ? 'The question we carry to Threads' : 'Threads로 이어지는 질문'}>
-        <p class="bf-carry">{v.next.question[lang]}</p>
-        {main && <p class="bf-src"><Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={main.issue === b.issue} /></p>}
-        <Ask question={v.question[lang]} lang={lang} />
-      </Sec>
+      {/* 축약판처럼 새 가설이 없는 호에는 이어 갈 질문도 없다 */}
+      {v.next.question ? (
+        <Sec id="ask-next" kind="interpretation" lang={lang} title={en ? 'The question we carry to Threads' : 'Threads로 이어지는 질문'}>
+          <p class="bf-carry">{v.next.question[lang]}</p>
+          {main && <p class="bf-src"><Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={main.issue === b.issue} /></p>}
+          <Ask question={v.question[lang]} lang={lang} />
+        </Sec>
+      ) : (
+        <Sec id="ask-next" lang={lang} title={en ? 'Ask your own AI' : '내 AI로 이어서 물어보기'}>
+          <Ask question={v.question[lang]} lang={lang} bare />
+        </Sec>
+      )}
 
       <Onward lang={lang} />
 
