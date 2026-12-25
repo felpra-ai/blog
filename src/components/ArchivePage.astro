@@ -1,0 +1,112 @@
+---
+// 아카이브 — /archive/ · /en/archive/. 종류·시장·월로 찾는다. 표와 최근 목록은 정적이라 스크립트 없이도 모든 달에 닿는다.
+// 고르기는 /posts.json(빌드 때 생성)을 받아 feedCore.renderDays 로 그린다(옛 홈의 전체 기간 필터와 같은 방식).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from './PostList.astro';
+import Pager from './Pager.astro';
+import { CAT, MKT, type Lang } from './feedCore';
+import { archiveMonths, entries } from './feedData';
+import { ARCHIVED, endedOn } from '../lib/archive';
+export interface Props { lang: Lang; page: any }
+const { lang, page } = Astro.props;
+const en = lang === 'en';
+const pfx = en ? '/en' : '';
+const first = page.currentPage === 1;                     // 2쪽부터는 옛 홈의 /2/ · /3/ … 주소다
+const months = await archiveMonths(lang);
+const koPath = first ? '/archive/' : `/${page.currentPage}/`;
+const total = Object.fromEntries(ARCHIVED.map((c) => [c, months.reduce((n, m) => n + (m.n[c] ?? 0), 0)]));
+const pager = { ...page, url: { ...page.url, prev: page.currentPage === 2 ? `${pfx}/archive/` : page.url.prev } };
+// 두 언어의 글 수가 달라 뒤쪽 번호는 한쪽에만 있을 수 있다.
+const twin = page.currentPage <= Math.max(1, Math.ceil((await entries(en ? 'ko' : 'en')).length / page.size));
+const alt = twin ? (en ? koPath : '/en' + koPath) : (en ? '/archive/' : '/en/archive/');
+const T = en
+  ? { t: 'Archive', d: `Market reads and spotlights published until ${endedOn()}. Every post keeps its address. New analysis appears in the FELPRA Daily Briefing.`, find: 'Find a post', type: 'Type', mkt: 'Market', month: 'Month', any: 'All', more: 'Show more', none: 'No posts match.', by: 'By month', recent: first ? 'Most recent posts' : 'Older posts', cap: 'Number of posts by month', all: 'All posts', other: 'Other records', loading: 'Loading…', count: 'posts', fail: 'Could not load the index' }
+  : { t: '아카이브', d: `${endedOn()}까지 나온 시황과 스포트라이트를 모았습니다. 글의 주소는 그대로입니다. 새 분석은 FELPRA 데일리 브리핑에 나옵니다.`, find: '글 찾기', type: '종류', mkt: '시장', month: '월', any: '전체', more: '더 보기', none: '조건에 맞는 글이 없습니다.', by: '월별로 보기', recent: first ? '가장 나중에 나온 글' : '지난 글', cap: '월별 글 수', all: '글 전체', other: '함께 남긴 기록', loading: '불러오는 중…', count: '건', fail: '목록을 불러오지 못했습니다' };
+const others = en
+  ? [['/en/market/compare/', 'Three markets side by side', 'the last values, kept as they were'], ['/en/anchors/', 'Ledger anchors', 'still published weekly'], ['/en/corrections/', 'Corrections', 'what was fixed and why']]
+  : [['/market/compare/', '세 시장 비교', '마지막 값 그대로'], ['/anchors/', '원장 앵커', '지금도 매주 발행'], ['/corrections/', '정정 기록', '고친 내용과 사유']];
+---
+<BaseLayout title={`${T.t}${first ? '' : ` (${page.currentPage})`} — FELPRA`} description={T.d} lang={lang} altPath={alt} hreflang={twin}>
+  <div class="bf-pg"><div class="bf-w">
+    <section class="bf-hd"><h1>{T.t}</h1><p>{T.d}</p></section>
+    {first && (
+      <section id="find">
+        <h2>{T.find}</h2>
+        <form class="bf-pick" id="arcPick" data-lang={lang} data-src={`${pfx}/posts.json`} data-loading={T.loading} data-fail={T.fail} data-count={T.count}>
+          <label>{T.type}<select name="type"><option value="">{T.any}</option>{ARCHIVED.map((c) => <option value={c}>{CAT[lang][c]}</option>)}</select></label>
+          <label>{T.mkt}<select name="mkt"><option value="">{T.any}</option>{(['crypto', 'kr', 'us'] as const).map((m) => <option value={m}>{MKT[lang][m]}</option>)}</select></label>
+          <label>{T.month}<select name="month"><option value="">{T.any}</option>{months.map((m) => <option value={m.month}>{m.month}</option>)}</select></label>
+        </form>
+        <p class="bf-src" id="arcHint" aria-live="polite"></p>
+        <div id="arcOut" hidden></div>
+        <button type="button" class="bf-more" id="arcMore" hidden>{T.more}</button>
+        <h3>{T.by}</h3>
+        <div class="bf-months">
+          <table>
+            <caption class="bf-sr">{T.cap}</caption>
+            <thead><tr><th scope="col">{T.month}</th>{ARCHIVED.map((c) => <th scope="col"><a href={`${pfx}/${c}/`}>{CAT[lang][c]}</a></th>)}</tr></thead>
+            <tbody>
+              {months.map((m) => <tr><th scope="row"><a href={`${pfx}/archive/${m.month}/`}>{m.month}</a></th>{ARCHIVED.map((c) => <td>{m.n[c] ?? 0}</td>)}</tr>)}
+              <tr><th scope="row">{T.all}</th>{ARCHIVED.map((c) => <td>{total[c]}</td>)}</tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+    <section id="recent">
+      <h2>{T.recent}</h2>
+      <PostList posts={page.data} lang={lang} />
+      <Pager page={pager} lang={lang} />
+    </section>
+    {first && (
+      <section>
+        <h2>{T.other}</h2>
+        <ul class="bf-list">{others.map(([href, name, note]) => <li><a href={href}>{name}</a> <small>{note}</small></li>)}</ul>
+      </section>
+    )}
+  </div></div>
+</BaseLayout>
+
+<script>
+  import { groupDays, renderDays, type Entry, type Lang } from './feedCore';
+  const STEP = 30;                                        // 한 번에 그리는 날짜 수
+  // 찾기 칸은 첫 쪽에만 있다. 스크립트를 조건식 안에 두면 Astro 가 묶지 않고 원문을 내보내 실행되지 않는다.
+  const form = document.getElementById('arcPick') as HTMLFormElement | null;
+  if (form) start(form);
+
+  function start(form: HTMLFormElement) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const out = $('arcOut'), more = $('arcMore'), hint = $('arcHint');
+    const lang = form.dataset.lang as Lang;
+    const KEYS = ['type', 'mkt', 'month'] as const;
+    const pick = (k: string) => (form.elements.namedItem(k) as HTMLSelectElement);
+    let all: Entry[] | null = null;
+    let shown = STEP;
+
+    async function apply() {
+      const v = Object.fromEntries(KEYS.map((k) => [k, pick(k).value]));
+      const u = new URL(location.href);
+      for (const k of KEYS) v[k] ? u.searchParams.set(k, v[k]) : u.searchParams.delete(k);
+      history.replaceState(null, '', u);
+      if (!KEYS.some((k) => v[k])) { out.hidden = more.hidden = true; hint.textContent = ''; return; }
+      if (!all) {
+        hint.textContent = form.dataset.loading!;
+        const r = await fetch(form.dataset.src!);
+        if (!r.ok) { hint.textContent = `${form.dataset.fail} (${r.status})`; return; }
+        all = ((await r.json()) as Entry[]).filter((e) => ['market', 'spotlight'].includes(e.c));
+      }
+      const hits = all.filter((e) => (!v.type || e.c === v.type) && (!v.mkt || e.m.includes(v.mkt)) && (!v.month || (e.a ?? e.d).startsWith(v.month)));
+      const days = groupDays(hits);
+      out.innerHTML = renderDays(days.slice(0, shown), lang, v.type === 'market');
+      out.hidden = false;
+      more.hidden = days.length <= shown;
+      hint.textContent = lang === 'en' ? `${hits.length} ${form.dataset.count}` : `${hits.length}${form.dataset.count}`;
+    }
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('change', () => { shown = STEP; apply(); });
+    more.addEventListener('click', () => { shown += STEP; apply(); });
+    const q = new URLSearchParams(location.search);
+    for (const k of KEYS) { const s = pick(k), x = q.get(k); if (x && [...s.options].some((o) => o.value === x)) s.value = x; }
+    if (KEYS.some((k) => pick(k).value)) apply();
+  }
+</script>

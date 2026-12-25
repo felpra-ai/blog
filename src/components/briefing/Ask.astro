@@ -1,0 +1,27 @@
+---
+// 이어서 물어보기 — 질문 복사, MCP 연결, 라이브.
+import type { Lang } from '../../lib/briefing';
+export interface Props { question?: string; lang: Lang }
+const { question, lang } = Astro.props;
+const en = lang === 'en';
+---
+{question && <h3 id="ask">{en ? 'Ask your own AI' : '내 AI로 이어서 물어보기'}</h3>}
+{question && <pre class="bf-q" id="bfQ" tabindex="0">{question}</pre>}
+<div class="bf-go">
+  {question && <button type="button" id="bfCopy" data-done={en ? 'Copied' : '복사했습니다'} data-pick={en ? 'Selected. Copy it from the menu' : '선택했습니다. 메뉴에서 복사해 주세요'}>{en ? 'Copy the question' : '질문 복사'}</button>}
+  <a href={`https://felpra.ai/?lang=${lang}#connect`}>{en ? 'Connect the MCP server to my AI' : '내 AI에 MCP 연결'}</a>
+  <a href="https://www.youtube.com/@FELPRA2026/live">{en ? 'Watch the market live' : '지금 시장은 라이브에서 보기'}</a>
+</div>
+{question && (
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('bfCopy'), box = document.getElementById('bfQ'), label = btn.textContent;
+      btn.setAttribute('aria-live', 'polite');
+      btn.addEventListener('click', function () {
+        function pick() { var r = document.createRange(); r.selectNodeContents(box); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = btn.dataset.pick; }
+        if (!navigator.clipboard) return pick();
+        navigator.clipboard.writeText(box.textContent).then(function () { btn.textContent = btn.dataset.done; setTimeout(function () { btn.textContent = label; }, 2500); }, pick);
+      });
+    })();
+  </script>
+)}

@@ -1,0 +1,57 @@
+---
+title: "2026-07-02 Korea Market Read — Kosho"
+date: 2026-07-02T17:00:21+09:00
+description: "Korea market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [kr]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-07-02
+ogImage: /characters/kr/12_relieved.png
+altUrl: /market/2026-07-02-kr-close
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | improving |
+| Korea | neutral | improving |
+| US | neutral | improving |
+| Volatility | bearish | stable |
+| Bonds | sideways_bullish | stable |
+| Credit | neutral | stable |
+| FX | neutral | stable |
+| Liquidity | extreme_bearish | stable |
+| Commodities | neutral | stable |
+| Inflation | sideways_bearish | stable |
+
+**Sectors/baskets** — strong: Utilities, semiconductors · weak: materials, chemicals, IT-media
+
+## Desk panel
+- **Macro:** Volatility remains predominantly bearish, while bonds show a sideways bias leaning toward bullishness. :macro:
+- **Credit:** Credit conditions are registering as neutral, with bearish indicators showing a notable weight. :credit:
+- **FX:** Foreign exchange movements are characterized by neutrality, with equal weight assigned to bullish and bearish readings. :fx:
+- **Liquidity:** Liquidity conditions are reading as extremely bearish, indicating a significant lack of supportive flow. :liquidity:
+- **Commodities:** Commodity sentiment is neutral, balancing bullish and bearish readings equally. :commodities:
+- **Inflation:** Inflation readings suggest a sideways bias leaning bearishly. :inflation:
+- **Crypto:** Cryptocurrency sentiment is neutral, with bullish indicators showing a slight edge and an improving trend. :crypto:
+- **Korea:** Korean equities are showing a neutral stance, with an improving trend noted. :korea:
+- **US:** US equities are registering as neutral, with an improving trend observed. :us:
+- **Sector:** Korean utilities and semiconductors show strength, while materials, chemical, and IT media sectors are weaker. :sector:
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** The market structure reflects a divergence: underlying macro indicators point to significant bearish pressure, particularly in liquidity and inflation, contrasting with improving trends observed across major asset classes like crypto and US equities. The sector data highlights clear internal strength within Korean tech while other areas lag. On balance, the tape suggests caution amidst underlying structural divergence. <img class="emoji-char" src="/characters/orchestrator/12_relieved.png" alt="Beom" />
+
+---
+
+_As of 2026-07-02 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

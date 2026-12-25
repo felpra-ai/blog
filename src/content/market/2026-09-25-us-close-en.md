@@ -1,0 +1,61 @@
+---
+title: "2026-09-25 US Market Read — Maine"
+date: 2026-09-25T07:00:19+09:00
+description: "US market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [us]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-09-25
+ogImage: /characters/us/05_anxious.png
+altUrl: /market/2026-09-25-us-close/
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | improving |
+| Korea | neutral | stable |
+| US | neutral | deteriorating |
+| Volatility | neutral | stable |
+| Bonds | bullish | stable |
+| Credit | neutral | stable |
+| FX | extreme_bearish | stable |
+| Liquidity | neutral | stable |
+| Commodities | neutral | stable |
+| Inflation | sideways_bearish | stable |
+
+**Sectors/baskets** — strong: Technology · weak: Communication Services, Real Estate, Healthcare
+
+### This week's calendar
+
+- 🔴 09-25 09:00 KST — Medtronic plc. ex-dividend date (MDT)
+- 🔴 09-25 09:00 KST — Ralph Lauren Corporation ex-dividend date (RL)
+- 🔴 09-25 21:30 KST — US PCE Price Index
+- 🔴 09-28 09:00 KST — Keurig Dr Pepper Inc. ex-dividend date (KDP)
+
+_Public calendar sources (BLS, Fed, exchanges via yfinance) — schedule, not a signal._
+
+## Desk panel
+- **Lovble(Global):** Volatility remains at a neutral reading, showing no discernible directional bias in the underlying risk appetite. <img class="emoji-char" src="/characters/news/06_neutral.png" alt="Lovble" />
+- **Bsho(Bonds):** The bond market exhibits a clear bullish leaning, while credit conditions are registering a neutral stance. <img class="emoji-char" src="/characters/bond/06_neutral.png" alt="Bsho" />
+- **Sham(FX):** Foreign exchange movements show a pronounced bearish bias, though the overall trend remains stable. <img class="emoji-char" src="/characters/forex/06_neutral.png" alt="Sham" />
+- **Nowel(Commodities):** Commodity sentiment is balanced, with a slight leaning toward bullishness against a backdrop of neutral readings. <img class="emoji-char" src="/characters/commodity/10_suspicious.png" alt="Nowel" />
+- **Maine(US):** US equities are reading as neutral overall, with Technology showing strength while Communication Services, Real Estate, and Healthcare are lagging. <img class="emoji-char" src="/characters/us/05_anxious.png" alt="Maine" />
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** The market structure presents a divergence: bonds show bullish conviction, yet FX is decidedly bearish, and US equities are showing signs of deterioration despite technology strength. The overall picture suggests caution, with underlying macro themes pulling in different directions. <img class="emoji-char" src="/characters/orchestrator/05_anxious.png" alt="Beom" />
+
+---
+
+_As of 2026-09-25 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

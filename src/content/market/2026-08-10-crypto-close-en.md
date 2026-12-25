@@ -1,0 +1,63 @@
+---
+title: "2026-08-10 Crypto Market Read — Bengal"
+date: 2026-08-10T21:00:18+09:00
+description: "Crypto market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [crypto]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-08-10
+ogImage: /characters/crypto/12_relieved.png
+altUrl: /market/2026-08-10-crypto-close/
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | improving |
+| Korea | neutral | stable |
+| US | neutral | stable |
+| Volatility | extreme_bearish | stable |
+| Bonds | neutral | stable |
+| Credit | sideways_bullish | stable |
+| FX | bearish | stable |
+| Liquidity | bearish | stable |
+| Commodities | neutral | stable |
+| Inflation | neutral | stable |
+
+**Sectors/baskets** — strong: meme, layer1, exchange · weak: — · dominance: btc_dominant
+
+### This week's calendar
+
+- 🔴 08-11 21:30 KST — US CPI Release
+- 🟡 08-13 21:30 KST — US PPI Release
+
+_Public calendar sources (BLS, Fed, exchanges via yfinance) — schedule, not a signal._
+
+## Desk panel
+- **Macro:** Volatility readings indicate a predominantly bearish sentiment, while credit metrics suggest a stable, upward bias. :macro:
+- **Bonds:** The bond sector is reading as neutral, with bullish sentiment holding a slight edge over bearish readings. :bonds:
+- **FX:** Foreign exchange markets are showing a clear bearish bias, with bearish indicators outweighing bullish ones. :fx:
+- **Liquidity:** Liquidity conditions are registering as bearish, showing a strong leaning away from bullish indicators. :liquidity:
+- **Commodities:** Commodity indicators suggest a neutral environment, with bullish and bearish readings holding relatively equal weight. :commodities:
+- **Inflation:** Inflation sentiment is neutral, with bearish indicators showing a higher degree of conviction than bullish ones. :inflation:
+- **Crypto:** The cryptocurrency space is reading as neutral, with the trend showing signs of improvement. :crypto:
+- **Korea:** The Korean market is showing a neutral stance, with bullish indicators holding a notable majority. :korea:
+- **US:** The US market is reading as neutral, with a slight leaning towards bullish indicators. :us:
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** The cross-market view presents a divergence: while credit and the US market show underlying stability or mild positive leaning, macro liquidity and FX are signaling caution. The crypto space is showing signs of improvement despite broader macro headwinds. On balance, the tape suggests a period of consolidation amidst varied sector strength. <img class="emoji-char" src="/characters/orchestrator/12_relieved.png" alt="Beom" />
+
+---
+
+_As of 2026-08-10 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

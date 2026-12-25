@@ -1,0 +1,77 @@
+---
+import '../styles/tokens.css';
+import '../styles/oqz-chrome.css';
+import '../styles/briefing.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  /** canonical path or absolute URL; defaults to current page */
+  ogImage?: string;
+  lang?: 'ko' | 'en';
+  /** 다른 언어 쌍 경로. 생략하면 Header 가 경로 규칙으로 계산, null 이면 쌍 없음(PostLayout 이 확인 후 넘김). */
+  altPath?: string | null;
+  /** true 면 자기와 altPath 로 hreflang 세 줄(ko·en·x-default=en)을 단다. 직접 다는 옛 페이지는 생략. */
+  hreflang?: boolean;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'FELPRA — a daily market briefing whose judgments are checked in public.',
+  ogImage,
+  lang = 'ko',
+  altPath,
+  hreflang = false,
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alt = hreflang && altPath ? new URL(altPath, Astro.site).href : null;
+const [koUrl, enUrl] = lang === 'en' ? [alt, canonical] : [canonical, alt];
+const ogImg = ogImage ? new URL(ogImage, Astro.site).href : new URL('/og/default.png', Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 검색엔진 소유권 확인 -->
+  <meta name="google-site-verification" content="oQldIHegNVQFRW5lzkPZMEPjp3gL66mgK7Q6yCS20Gc" />
+  <meta name="naver-site-verification" content="ac086cee35e2c278140c39f0e5b9109112bfdb14" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {alt && <link rel="alternate" hreflang="ko" href={koUrl} />}
+  {alt && <link rel="alternate" hreflang="en" href={enUrl} />}
+  {alt && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+  <link rel="alternate" type="application/rss+xml" title="FELPRA" href={new URL(lang === 'en' ? '/en/rss.xml' : '/rss.xml', Astro.site).href} />
+  <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="https://felpra.ai/images/opt/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link href="https://fonts.bunny.net/css?family=ibm-plex-sans-kr:400,500,600|noto-serif-kr:600,700&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph — for link previews + AI snippet extraction -->
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="FELPRA" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImg} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <slot name="head" />
+</head>
+<body>
+  <Header altPath={altPath} />
+  <main>
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</body>
+</html>

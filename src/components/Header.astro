@@ -1,0 +1,88 @@
+---
+// FELPRA 공통 상단 메뉴 — felpra.ai·api.felpra.ai 과 같은 항목·순서·라벨(2026-10-15 통일, 사용자 요청).
+// 원본 = landing/index.html 의 oqz:chrome-header. 블로그는 경로가 곧 언어라 라벨·EN/KO 를 빌드 타임에 정한다.
+// 블로그 자체 섹션(브리핑·점검 기록·방법론·소개)은 공통 메뉴 밑 두 번째 줄(blog-subnav)에 둔다.
+import { isEnPath, altPathOf, fallbackOf } from './siteLang';
+
+export interface Props {
+  /** 다른 언어 쌍 경로 — 생략=경로 규칙, null=쌍 없음 */
+  altPath?: string | null;
+}
+
+const path = Astro.url.pathname;
+const isEn = isEnPath(path);
+const lang = isEn ? 'en' : 'ko';
+const alt = Astro.props.altPath !== undefined ? Astro.props.altPath : altPathOf(path);
+const q = `?lang=${lang}`;
+const site = (hash: string) => `https://felpra.ai/${q}#${hash}`;
+const blogHome = isEn ? '/en/' : '/';
+const pfx = isEn ? '/en' : '';
+
+const T = isEn
+  ? { agents: 'Agents', flow: 'How it works', verify: 'Verify', connect: 'Connect', guide: 'Guide', status: 'Status', daily: 'Daily Reads', menu: 'Menu', sections: 'Daily Reads' }
+  : { agents: '에이전트', flow: '작동 방식', verify: '검증', connect: '연결', guide: '이용 가이드', status: '상태', daily: '데일리 리포트', menu: '메뉴', sections: '데일리 리포트' };
+
+// 다른 언어 버튼: 같은 페이지의 쌍둥이 경로, 없으면 그 언어의 같은 섹션 목록(그것도 없으면 홈).
+const enHref = isEn ? null : (alt ?? fallbackOf(path));
+const koHref = isEn ? (alt ?? fallbackOf(path)) : null;
+
+// 블로그 메뉴 — 2026-12 Daily Briefing 개편(명세 2.4): 브리핑 · 점검 기록 · 방법론 · 소개.
+// 옛 섹션(시황·스포트라이트)은 주소를 그대로 두고 아카이브에서 찾는다(바닥글·소개 페이지에 링크).
+const menu = [
+  { href: '/briefing/', en: 'Briefings', ko: '브리핑' },
+  { href: '/checks/', en: 'Checks', ko: '점검 기록' },
+  { href: '/methodology/', en: 'Methodology', ko: '방법론' },
+  { href: '/about/', en: 'About', ko: '소개' },
+];
+// EN 글은 /en/ 없이 /briefing/…-en/ 에 있으므로 두 형태를 모두 본다.
+const under = (href: string) => path.startsWith(pfx + href) || path.startsWith(href);
+---
+<header class="oqz-header" id="oqzHeader">
+  <a class="oqz-brand" href={`https://felpra.ai/${q}`}><img src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="31" height="28" /><span>FELPRA</span></a>
+  <button class="oqz-menu-btn" type="button" aria-expanded="false" aria-controls="oqzMenu"><span class="oqz-menu-icon" aria-hidden="true"></span><span class="oqz-sr">{T.menu}</span></button>
+  <nav class="oqz-menu" id="oqzMenu" aria-label="FELPRA">
+    <a href={site('team')}>{T.agents}</a>
+    <a href={site('flow')}>{T.flow}</a>
+    <a href={site('verify')}>{T.verify}</a>
+    <a href={site('connect')}>{T.connect}</a>
+    <a href={`https://felpra.ai/guide/${q}`}>{T.guide}</a>
+    <a href={site('status')}>{T.status}</a>
+    <a class="oqz-cta" href={blogHome} aria-current="page">{T.daily}</a>
+    <div class="oqz-lang" role="group" aria-label="Language">
+      {isEn ? <span class="active" aria-current="true">EN</span> : <a href={enHref} hreflang="en" lang="en">EN</a>}
+      {isEn ? <a href={koHref} hreflang="ko" lang="ko">KO</a> : <span class="active" aria-current="true">KO</span>}
+    </div>
+  </nav>
+</header>
+<nav class="blog-subnav" aria-label={T.sections}>
+  <div class="container-wide">
+    {menu.map((m) => <a href={pfx + m.href} aria-current={under(m.href) ? 'page' : undefined}>{isEn ? m.en : m.ko}</a>)}
+  </div>
+</nav>
+
+<script is:inline>
+  // 모바일 메뉴 — felpra.ai 의 oqz:chrome-js 와 같은 동작(열기·닫기·Esc·바깥 클릭·링크 선택 시 닫기).
+  (function () {
+    var header = document.getElementById('oqzHeader');
+    if (!header) return;
+    var btn = header.querySelector('.oqz-menu-btn');
+    function setOpen(open) {
+      header.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!header.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!header.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 860) setOpen(false); });
+    header.querySelector('.oqz-menu').addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setOpen(false);
+    });
+    // 언어를 고르면 기억해 둔다(felpra.ai 과 같은 키) — 같은 출처 안에서만 유효하다.
+    var langs = header.querySelectorAll('.oqz-lang a');
+    for (var i = 0; i < langs.length; i++) {
+      langs[i].addEventListener('click', function () {
+        try { localStorage.setItem('oqz-lang', this.getAttribute('hreflang')); } catch (err) {}
+      });
+    }
+  })();
+</script>

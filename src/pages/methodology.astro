@@ -1,0 +1,88 @@
+---
+// 방법론 — 브리핑의 규칙과 보관 글 읽는 법.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BriefingMethod from '../components/BriefingMethod.astro';
+---
+<BaseLayout title="방법론 — FELPRA" description="FELPRA 데일리 브리핑이 수치를 넣고 판단을 점검하는 규칙, 다섯 가지 구분, 그리고 보관 글을 읽는 법.">
+  <link rel="alternate" hreflang="ko" href="https://blog.felpra.ai/methodology/" slot="head" />
+  <link rel="alternate" hreflang="en" href="https://blog.felpra.ai/en/methodology/" slot="head" />
+  <link rel="alternate" hreflang="x-default" href="https://blog.felpra.ai/en/methodology/" slot="head" />
+  <article class="container post">
+    <p class="eyebrow">methodology <a class="lt" href="/en/methodology/">EN</a></p>
+    <h1>방법론</h1>
+    <p class="muted lede">브리핑의 수치를 넣는 방법과 가설을 정산하는 규칙, 그리고 보관 글을 읽는 법입니다. 시그널 산출 로직(지표 조합, 파라미터)은 비공개이며 여기서 다루지 않습니다.</p>
+
+    <BriefingMethod lang="ko" />
+
+    <h2 id="menus">보관 글 읽는 법</h2>
+
+    <h3 id="spotlight">거래량 급증(스포트라이트)</h3>
+    <ul>
+      <li>평소보다 거래대금이 크게 늘어난 종목을, 늘어난 정도가 큰 순서로 실었습니다.</li>
+      <li><strong>거래량 급증은 관심의 신호이지 방향이 아닙니다.</strong> 오르는 종목에도 내리는 종목에도 붙습니다. 그래서
+        표의 기간 등락은 상승과 하락이 섞여 나오고, 이 목록은 매수 후보 목록이 아닙니다.</li>
+      <li><strong>섹터 칸</strong>: 원천에 섹터 값이 있을 때만 실었습니다. 국장은 원천에 섹터 값이 없어 칸이 없습니다.</li>
+      <li><strong>재등장 종목의 "이후 %"</strong>: 지난 등장 때 종가 대비 이번 종가입니다. FELPRA MCP 값이 아니라 블로그가
+        보관한 종가로 계산했습니다.</li>
+      <li>거래대금을 재는 기준은 2026-12-12 국장, 12-13 미장 회차에 바꿨습니다. 그 전 미장 회차는 가장 최근 날의 잠정값을 써서
+        배수가 실제보다 작게 나왔습니다. 지난 회차의 값은 고치지 않았습니다.</li>
+    </ul>
+
+    <h3 id="what-changed">시황 맨 위 "어제와 달라진 점"</h3>
+    <ul>
+      <li>FELPRA MCP에서 받은 상태 변화를 그대로 옮겼습니다. 새 상태가 한동안 이어져야 확정되므로 장중 움직임보다 늦게 잡힙니다.</li>
+      <li>직전 시황에 실은 확정분 다음부터, 그 글을 쓸 때의 최신 확정분까지 실었습니다. 새 확정분이 없으면 없다고 적었습니다.</li>
+      <li>2026-12-06 국내장 시황부터 실었습니다.</li>
+    </ul>
+
+    <h3 id="daily-call">시황 "오늘의 판단"과 다음 날 채점</h3>
+    <ul>
+      <li>판단은 언어 모델이 쓰지 않았습니다. 그 시장의 구조 상태가 다음 스냅샷에서도 같다는 판단 하나를 고정 규칙으로 실었습니다.</li>
+      <li><strong>채점</strong>: 다음 시황 첫 줄에서 같은 값을 다시 조회했습니다. 같으면 적중, 다르면 무효입니다. 새 스냅샷이 없거나
+        조회에 실패하면 "판정 불가"로, 이유와 함께 적었습니다.</li>
+      <li>2026-12-07 미장 시황부터 실었습니다.</li>
+    </ul>
+
+    <h3 id="turnover">"거래대금 흐름"의 온도와 섹터 비중</h3>
+    <ul>
+      <li><strong>온도</strong>: 마지막 완결 거래일의 거래대금을 직전 20거래일 평균으로 나눈 값입니다. 날마다 같은 종목 묶음으로 쟀고,
+        코인은 스테이블코인처럼 가격이 고정된 자산을 뺐습니다.</li>
+      <li><strong>섹터 비중</strong>: 그날 거래대금을 100%로 놓고 섹터별 몫을 직전 20거래일 몫과 비교해 %p로 적었습니다.</li>
+      <li><strong>돈의 순유입이 아닙니다.</strong> 거래대금은 사고판 양쪽이 같이 잡히는 양이라, 비중이 늘었다는 건 그 섹터에서
+        거래가 더 활발했다는 뜻입니다.</li>
+      <li>국장과 미장은 정규장 거래대금만 셌고(시간외·블록 제외), 코인은 원화 마켓 기준입니다. 세 시장을 더하거나 통화를 환산하지 않습니다.</li>
+      <li>주간 스포트라이트는 같은 방식으로 최근 5거래일 하루 평균을 직전 20거래일 하루 평균과 비교했습니다.</li>
+    </ul>
+
+    <h2 id="verify">검증 경로</h2>
+    <ul>
+      <li><strong>원장 해시체인</strong>: 예측 원장은 하루 단위 SHA-256 체인으로 봉인하고 앵커를 <a href="/anchors/">원장 앵커</a>에
+        공개합니다. 나중에 고치면 체인이 맞지 않아 드러납니다.</li>
+      <li><strong>정정</strong>: 오류는 사유와 함께 <a href="/corrections/">정정 기록</a>에 공개합니다.</li>
+    </ul>
+
+    <p class="en muted">
+      <strong>English version:</strong> <a href="/en/methodology/">blog.felpra.ai/en/methodology</a>
+    </p>
+
+    <hr />
+    <p class="muted small">
+      <strong>면책:</strong> FELPRA 자료는 리서치 정보이며 투자 자문이나 매수·매도 권유가 아닙니다.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .post { padding: 56px 24px 80px; max-width: 760px; }
+  h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; color: var(--text); margin: 8px 0 12px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 38px 0 12px; color: var(--text); }
+  .lede { font-size: 14px; line-height: 1.8; }
+  p, li { font-size: 14px; line-height: 1.85; color: var(--text); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px 22px; } li { margin: 7px 0; }
+  code { font-family: var(--font-mono); font-size: .9em; background: var(--panel-bg); padding: 2px 6px; border-radius: 4px; }
+  a { color: var(--amber); }
+  .small { font-size: 12px; } .en { font-size: 13px; }
+  .lt { margin-left: 10px; font-size: 11px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); letter-spacing: .5px; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0 16px; }
+</style>

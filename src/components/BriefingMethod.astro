@@ -1,0 +1,110 @@
+---
+// 방법론의 '데일리 브리핑' 부분 — 국문·영문 방법론 페이지가 함께 쓴다. 무엇을 어떻게 점검하는지 적는다.
+import Tag from './briefing/Tag.astro';
+import { KIND_NOTE, type Lang } from '../lib/briefing';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+{en ? (
+  <>
+    <h2 id="briefing">FELPRA Daily Briefing</h2>
+    <p>The briefing comes out twice a day, at 08:00 and 16:30 Korea time, weekends and holidays included. The morning issue centres on the US close, the afternoon issue on the Asian close. If the data cannot be retrieved in time, that issue is not published and the reason is listed. We do not publish it later as if it had been on time.</p>
+    <p>The Korean and English pages are built from the same file. A language model writes the sentences, but it never types a number: code puts in every value and checks that words such as “rose” or “fell” match the sign. If the sentences fail these checks three times, a short edition with observations only is published instead.</p>
+    <h3 id="briefing-threads">Threads and the briefing</h3>
+    <p>Our Threads posts are short and cover what is moving now. The briefing goes further into the public market numbers and settles what we said earlier. A hypothesis that appears in both carries the same ID, such as HYP-20261224-KR-FLOW: the date, the market and the topic.</p>
+    <h3 id="briefing-kinds">Five labels</h3>
+    <dl class="bk">{Object.keys(KIND_NOTE).map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>
+    <h3 id="briefing-checks">How hypotheses are settled</h3>
+    <p>Each hypothesis fixes its wording, its check time and the conditions for every result when it is registered. None of these can be changed afterwards. A hypothesis posted on Threads is settled only if it was registered before the session it refers to had closed.</p>
+    <ul>
+      <li><strong>Supported</strong>: the conditions set for support were met. <strong>Refuted</strong>: the conditions set for refutation were met.</li>
+      <li><strong>Partly supported</strong>: a hypothesis with several conditions, of which only some were met.</li>
+      <li><strong>Unconfirmed</strong>: the premise disappeared, or no usable data arrived within the maximum wait.</li>
+      <li><strong>Pending</strong>: the check time has not come, or usable data has not arrived yet.</li>
+      <li><strong>Withdrawn</strong>: the registration itself was wrong. The reason is published, and nothing can be withdrawn once it has a result.</li>
+    </ul>
+    <p>What starts a check is data, not the clock. A hypothesis is settled by the first issue that has data from after its check time, and it is settled once.</p>
+    <ul>
+      <li>Hypotheses about macro areas and the global regime use the first macro data that comes in at least a day after the values they started from.</li>
+      <li>Hypotheses about a market or a group use the confirmed close of the regular session named in advance. Threads hypotheses use public percentage moves only.</li>
+      <li>Values that are out of date, missing, or taken while the market status is unclear are not used.</li>
+      <li>A state that already matches the hypothesis is not registered, since being right would mean nothing. One that is still pending is carried over rather than registered again.</li>
+    </ul>
+    <p>Code decides the results, not a language model. If a result turns out to be wrong, a new record replaces it and the old one stays visible. Results follow the briefing’s own rules and may differ from the grading in the prediction ledger. We do not publish a combined success rate, and one result does not prove or discard a hypothesis. All results are on the <a href="/en/checks/">Checks</a> page.</p>
+    <h3 id="briefing-trust">Signal reliability</h3>
+    <p>Each market gets one of three grades, with a short reason.</p>
+    <ul>
+      <li><strong>High</strong>: in past checks, the direction read from current states held up better than a simple benchmark.</li>
+      <li><strong>Normal</strong>: it did about as well as the benchmark.</li>
+      <li><strong>Caution</strong>: it did worse than the benchmark. Read the state as a description of now, not a direction to come.</li>
+    </ul>
+    <p>The grade drops one step when the day itself is unsteady: the session is still open, closing values are not all confirmed, trading was shortened, or a holiday follows. If the past checks are not sufficient to tell, no grade is given.</p>
+    <h3 id="briefing-limits">What is left out</h3>
+    <ul>
+      <li>Values from inside the engine, such as scores, weights, calculation intervals and coefficients, are not published, even after the fact. Where they matter, we put them into words such as “below the middle” or “mostly up”.</li>
+      <li>Changes in individual exchange rates are not shown while we confirm which day the source data belongs to. The dollar is described with the dollar index only.</li>
+      <li>Stock index returns are not available to us. Baskets of index ETFs are used and labelled as such.</li>
+      <li>Releases whose date, time or reference period cannot be confirmed in the original schedule are left out. Agencies we could not check are named in the issue.</li>
+    </ul>
+    <hr />
+    <p class="muted">The sections below explain how to read archived market reads and spotlights. See the <a href="/en/archive/">archive</a>.</p>
+  </>
+) : (
+  <>
+    <h2 id="briefing">FELPRA 데일리 브리핑</h2>
+    <p>브리핑은 주말과 휴장일을 포함해 매일 두 번, 오전 8시와 오후 4시 30분(한국 시각)에 나옵니다. 오전 호는 미국 시장 마감, 오후 호는 아시아 시장 마감이 중심입니다. 제때 데이터를 조회하지 못하면 그 호는 발행하지 않고 사유를 남깁니다. 나중에 제때 나온 것처럼 소급해서 올리지 않습니다.</p>
+    <p>국문과 영문은 같은 파일에서 나옵니다. 문장은 언어 모델이 쓰지만 숫자는 모델이 쓰지 못합니다. 모든 수치는 코드가 넣고, 올랐다거나 내렸다는 말이 부호와 맞는지도 코드가 확인합니다. 문장이 세 번 안에 이 검사를 통과하지 못하면 관측값만 담은 축약판을 냅니다.</p>
+    <h3 id="briefing-threads">Threads와 브리핑</h3>
+    <p>Threads에는 지금 움직이는 것을 짧게 올립니다. 브리핑은 공개 시장 숫자를 더 깊이 풀고, 앞서 한 말이 맞았는지 정산합니다. 양쪽에 함께 나오는 가설은 HYP-20261224-KR-FLOW처럼 같은 ID를 씁니다. 날짜, 시장, 주제 순서입니다.</p>
+    <h3 id="briefing-kinds">다섯 가지 구분</h3>
+    <dl class="bk">{Object.keys(KIND_NOTE).map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>
+    <h3 id="briefing-checks">가설을 정산하는 규칙</h3>
+    <p>가설은 등록할 때 문장, 확인 시점, 결과마다의 조건을 굳히고 그 뒤에는 바꾸지 않습니다. Threads에 올린 가설은 그 가설이 가리키는 정규장이 끝나기 전에 등록한 것만 정산합니다.</p>
+    <ul>
+      <li><strong>지지</strong>: 지지로 정해 둔 조건이 충족됨. <strong>반증</strong>: 반증으로 정해 둔 조건이 충족됨.</li>
+      <li><strong>부분 지지</strong>: 조건이 여럿인 가설에서 일부만 충족됨.</li>
+      <li><strong>미확인</strong>: 전제가 사라졌거나, 최대 대기 시간 안에 쓸 수 있는 데이터가 나오지 않음.</li>
+      <li><strong>대기</strong>: 확인 시점이 되지 않았거나, 쓸 수 있는 데이터가 아직 없음.</li>
+      <li><strong>철회</strong>: 등록 자체가 잘못됨. 사유를 공개하며, 결과가 나온 뒤에는 철회할 수 없습니다.</li>
+    </ul>
+    <p>점검은 시계가 아니라 데이터를 기준으로 합니다. 확인 시점 이후의 데이터를 가진 첫 호가 결과를 싣고, 판정은 한 번만 합니다.</p>
+    <ul>
+      <li>매크로 영역과 종합 레짐에 대한 가설은 기록할 때의 값에서 하루 이상 지난 뒤 처음 나온 매크로 값으로 봅니다.</li>
+      <li>시장이나 그룹에 대한 가설은 미리 정한 정규장의 확정된 마감 값으로 봅니다. Threads 가설은 공개된 등락률만으로 판정합니다.</li>
+      <li>오래된 값, 조회하지 못한 값, 장 상태가 확인되지 않은 때의 값은 쓰지 않습니다.</li>
+      <li>이미 예상과 같은 상태인 대상은 맞아도 의미가 없으므로 등록하지 않습니다. 같은 가설이 대기 중이면 새로 등록하지 않고 이어서 보여 줍니다.</li>
+    </ul>
+    <p>결과는 언어 모델이 아니라 코드가 정합니다. 판정이 잘못됐으면 새 기록으로 대체하고 이전 판정도 남깁니다. 브리핑의 점검 규칙에 따른 결과이므로 예측 원장의 판정과 다를 수 있습니다. 합산한 비율은 내지 않으며, 한 번의 결과로 가설이 증명되거나 폐기되지는 않습니다. 결과는 모두 <a href="/checks/">점검 기록</a>에 있습니다.</p>
+    <h3 id="briefing-trust">신호 신뢰도</h3>
+    <p>시장마다 세 등급 가운데 하나를 짧은 이유와 함께 적습니다.</p>
+    <ul>
+      <li><strong>높음</strong>: 지금 상태로 본 방향이 과거 점검에서 단순한 기준보다 잘 맞았습니다.</li>
+      <li><strong>보통</strong>: 단순한 기준과 비슷했습니다.</li>
+      <li><strong>주의</strong>: 단순한 기준보다 덜 맞았습니다. 앞날의 방향이 아니라 지금 상태로만 읽어 주세요.</li>
+    </ul>
+    <p>그날 사정이 고르지 않으면 한 단계 낮춥니다. 장중이거나, 마감 값이 아직 다 확정되지 않았거나, 단축장이거나, 휴장을 앞둔 날이 그렇습니다. 과거 점검이 모자라 판단할 수 없으면 등급을 매기지 않습니다.</p>
+    <h3 id="briefing-limits">싣지 않는 것</h3>
+    <ul>
+      <li>점수, 가중치, 계산 주기, 계수 같은 엔진 내부 값은 시간이 지난 뒤에도 싣지 않습니다. 필요한 곳에는 ‘중간 아래’, ‘상승 우세’처럼 말로 옮겨 적습니다.</li>
+      <li>개별 환율의 등락률은 원천 데이터의 날짜 기준을 확인하는 동안 싣지 않습니다. 달러는 달러인덱스로만 봅니다.</li>
+      <li>주가지수의 등락률은 받는 곳이 없어 싣지 않습니다. 지수 ETF 묶음을 쓰고 그렇게 적습니다.</li>
+      <li>날짜, 시각, 대상 기간을 원문에서 확인하지 못한 일정은 뺍니다. 확인하지 못한 기관은 글에 이름을 적습니다.</li>
+    </ul>
+    <hr />
+    <p class="muted">아래는 보관 글인 시황과 스포트라이트를 읽는 법입니다. 글은 <a href="/archive/">아카이브</a>에 있습니다.</p>
+  </>
+)}
+<style>
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
+  h3 { font-size: 17px; font-weight: 600; margin: 26px 0 10px; }
+  p, li { font-size: 14px; line-height: 1.85; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px 22px; } li { margin: 7px 0; }
+  a { color: var(--amber); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0 16px; }
+  .bk { margin: 0 0 16px; }
+  .bk > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .bk dd { margin: 0; }
+  @media (max-width: 560px) { .bk > div { grid-template-columns: 1fr; } }
+</style>

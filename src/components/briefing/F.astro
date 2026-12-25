@@ -1,0 +1,7 @@
+---
+// 값 하나. 글자는 발행기가 정한 것이고, 어느 값인지 data-f 로 남긴다.
+import { val, type Brief, type Lang } from '../../lib/briefing';
+export interface Props { b: Brief; id: string; lang: Lang }
+const { b, id, lang } = Astro.props;
+---
+<span data-f={id}>{val(b, id, lang)}</span>

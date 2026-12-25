@@ -1,0 +1,7 @@
+---
+// 판단 상태. 색에만 기대지 않게 글자와 테두리 모양을 함께 쓴다. to = 결과가 실린 호.
+import { STATUS, displayId, hrefOf, type Lang, type Status } from '../../lib/briefing';
+export interface Props { s: Status; lang: Lang; to?: string }
+const { s, lang, to } = Astro.props;
+---
+<span class:list={['bf-st', s]} data-status={s}>{STATUS[s][lang]}</span>{to && <a class="bf-to" href={hrefOf(to, lang) + '#results'}>{displayId(to)}{lang === 'en' ? ' result' : ' 결과'}</a>}

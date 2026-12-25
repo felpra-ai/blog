@@ -1,0 +1,72 @@
+/* ============================================================
+   FELPRA Blog — Design tokens
+   2026-12 Daily Briefing 개편: 바탕·글자·선은 브리핑 견본(흰 바탕 + 짙은 청록)을 따르고 보관 글까지 한 벌로 쓴다.
+   공통 상단·하단 메뉴(oqz-chrome.css)의 항목·순서·라벨은 felpra.ai 와 같게 유지하고 색만 여기 값을 받는다.
+   --amber 는 '강조색'이다(옛 이름). 새 코드는 --accent 를 쓴다.
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+  --bg:          #ffffff;
+  --panel-bg:    #e8f0f1;
+  --card-bg:     #f3f7f7;
+  --hover:       rgba(23,69,79,0.05);
+  --border:      #d5dcde;
+  --text:        #14191b;
+  --text-muted:  #536065;
+  --accent:      #17454f;
+  --deep:        #17454f;
+  --up:          #c8281e;
+  --dn:          #1f5fae;
+  --mid:         #c3ccce;
+  --green:       #2d7a3a;
+  --red:         #b03225;
+  --blue:        #1f5fae;
+  --scrollbar-thumb: rgba(0,0,0,0.18);
+  --nav-bg:      rgba(255,255,255,0.94);
+  --amber:       var(--accent);
+  --gold:        var(--accent);
+  --pale:        var(--panel-bg);
+  --font-sans: 'IBM Plex Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --font-serif: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-md: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:         #101a1e;
+    --panel-bg:   #18272d;
+    --card-bg:    #15222a;
+    --hover:      rgba(255,255,255,0.05);
+    --border:     #2d3b41;
+    --text:       #e9eeee;
+    --text-muted: #a3b1b5;
+    --accent:     #8fc6d1;
+    --up:         #ff7b6e;
+    --dn:         #7fb2f5;
+    --mid:        #4a595f;
+    --green:      #63c077;
+    --red:        #ff7b6e;
+    --blue:       #7fb2f5;
+    --scrollbar-thumb: rgba(255,255,255,0.18);
+    --nav-bg:     rgba(16,26,30,0.94);
+  }
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;font-size:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:var(--bg)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px}
+
+.container{max-width:760px;width:100%;margin:0 auto;padding:0 24px}
+.container-wide{max-width:1120px;width:100%;margin:0 auto;padding:0 24px}
+
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--amber)}
+.muted{color:var(--text-muted)}
+.tag{display:inline-block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-weight:500}
+.tag:hover{color:var(--amber);border-color:var(--amber)}

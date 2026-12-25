@@ -1,0 +1,12 @@
+---
+// 신호 신뢰도 등급 배지. 모든 시장이 같은 등급이면 하나로 줄인다.
+import { type Brief, type Lang, type Trust } from '../../lib/briefing';
+export interface Props { b: Brief; lang: Lang }
+const { b, lang } = Astro.props;
+const en = lang === 'en';
+const rows = b.view.trust as Trust[];
+const same = rows.every((r) => r.level === rows[0].level);
+---
+<a class="bf-trust" href="#edge">{en ? 'Signal reliability' : '신호 신뢰도'} {same
+  ? <span class:list={['bf-gr', rows[0].level]} data-level={rows[0].level}>{rows[0].grade[lang]}</span>
+  : rows.map((r) => <>{r.label[lang]} <span class:list={['bf-gr', r.level]} data-level={r.level}>{r.grade[lang]}</span> </>)}</a>

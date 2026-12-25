@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+// Weekly anchor list — prepend one row per new anchor.
+const anchors = [
+  { day: '2026-12-22', published: '2026-12-25', hash: '03eff2110e850c3fd86197873d11d0252d59a2c6d4c18143b58c82d99a754bae' },
+  { day: '2026-12-18', published: '2026-12-21', hash: 'be49aff540efeacce5cfa3eabebe436443d4ebb87aef1cc280f973d8aa82f06e' },
+  { day: '2026-12-14', published: '2026-12-17', hash: '77a821ed0800fd7cc14f0817c18784e84926f68bd065dc574c05801f4cbc6c4a' },
+  { day: '2026-12-10', published: '2026-12-13', hash: 'cc7c128977117e8cd2958d5c2663b85229f2f3865d60f52b35e93e005b8f2d85' },
+  { day: '2026-12-06', published: '2026-12-10', hash: '042c38bcaa648a6f097e5ae81052b1742f1202561435f0c5dee34438ad7ff411' },
+  { day: '2026-12-02', published: '2026-12-05', hash: 'ad855de25ec68fd1368df026bd8db50f6f95237f9939ef7080509dd2302c4b53' },
+  { day: '2026-11-28', published: '2026-12-01', hash: 'd23455f3dfad3ffdf8aba33e617001cd52770a772f0ec2b36843dbb039a25d33' },
+  { day: '2026-11-22', published: '2026-11-25', hash: 'e7a4195f982031bff24b9cce1fc0bb5fa7158e51273b445ad43ac6cbef4e02cf' },
+  { day: '2026-11-18', published: '2026-11-21', hash: '41e2306fadab74aea730f45673e6ea3a2435d4a8a1bd7af204e1afe25112d7b4' },
+  { day: '2026-11-14', published: '2026-11-17', hash: '65c70cf22aef9ff45579b7a3fbb54a5c0dfdea50a7d9b8831b31e336e91e0b8e' },
+  { day: '2026-11-10', published: '2026-11-13', hash: 'c33aa84324a6e1624233701526e4af3bbc15d378fe318672c73d1d4882a3847e' },
+  { day: '2026-11-06', published: '2026-11-09', hash: '2d00b7263f108ce47e1df63f621e1da8cfd0d2171ca6e51ac6dc2e52b69a8b48' },
+  { day: '2026-11-02', published: '2026-11-05', hash: 'c3cdd10b8ba9cd36d826e7ce10f25d90e1934f5c74a9d05b577817610e472371' },
+  { day: '2026-10-29', published: '2026-11-01', hash: '67dfdb246a888639337cee1bc15a9db60359304f7b1419d80e065b60cb75b6c7' },
+  { day: '2026-10-23', published: '2026-10-26', hash: 'c79ad8d6dbf86d305ac91a6f5291e5ef7a1ad739863d163f7907006a63386b1b' },
+  { day: '2026-10-19', published: '2026-10-22', hash: 'f2664976f0439bc366d46f328bf104f55d5b952d8453dd8bec9daa79503027c3' },
+  { day: '2026-10-15', published: '2026-10-18', hash: '0416a5a96776c301a4303be3c257693e201a21592fb03941c93b5963b3cc6ccb' },
+  { day: '2026-10-10', published: '2026-10-13', hash: '31b38552b2c102fb9ab27bc0d99f2cac8256657713e20dcf1ee6277ac6637877' },
+  { day: '2026-10-04', published: '2026-10-07', hash: '2235905ae84ecf137a5c07d25ffad05aea741a3448f0be3a8515cc387e88e7f2' },
+  { day: '2026-08-16', published: '2026-08-18', hash: '03e6e5bb8fcaacf3f8865ce6c38db33e6ec75b524afefbac19274db8220f604d' },
+];
+const TITLE = 'Ledger Anchors';
+const DESC = 'Weekly public anchors of the prediction ledger hash chain — fixed points that let third parties verify ledger immutability.';
+const enHref = new URL(Astro.url.pathname, Astro.site).href;
+const koHref = new URL(Astro.url.pathname.replace(/^\/en/, ''), Astro.site).href;
+---
+<BaseLayout title={`${TITLE} — FELPRA`} description={DESC} lang="en">
+  <link rel="alternate" hreflang="ko" href={koHref} slot="head" />
+  <link rel="alternate" hreflang="en" href={enHref} slot="head" />
+  <link rel="alternate" hreflang="x-default" href={enHref} slot="head" />
+  <section class="head container-wide">
+    <p class="eyebrow">anchors</p>
+    <h1>{TITLE}</h1>
+    <p class="muted lede">{DESC} Each anchor is timestamped on the Bitcoin blockchain via OpenTimestamps (.ots).</p>
+  </section>
+  <section class="feed container-wide">
+    <ul class="anchor-list">
+      {anchors.map((a) => (
+        <li>
+          <a href={`/anchors/${a.day}-en/`}>Ledger Anchor {a.day}</a>
+          <span class="muted"> — published {a.published} · <code>{a.hash.slice(0, 8)}…</code></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+<style>
+  .head { padding: 52px 24px 16px; }
+  .head h1 { font-size: clamp(28px,4vw,40px); font-weight:700; margin:10px 0; color:var(--text); }
+  .lede { max-width:560px; font-size:14px; }
+  .feed { padding: 8px 24px 40px; }
+  .anchor-list { list-style:none; margin:0; padding:0; }
+  .anchor-list li { padding:14px 0; border-bottom:1px solid var(--border); font-size:15px; }
+  .anchor-list a { color: var(--amber); }
+  .anchor-list code { font-family: var(--font-mono); font-size:.9em; }
+</style>

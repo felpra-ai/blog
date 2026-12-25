@@ -1,0 +1,168 @@
+---
+// 소개 페이지 본문 — /about/(KO) · /en/about/(EN) 이 같이 쓴다. 두 언어의 구성·링크가 어긋나지 않게 한 파일에 둔다.
+// 2026-11-19: 종전 /about/ 은 영어 단일 페이지라 KO 경로로 판정돼, 영어 화면에서 누르면 메뉴가 한국어로 바뀌고
+// EN 버튼이 영어 홈으로 갔다. 이제 경로 쌍(siteLang EN_TWIN)으로 묶인다.
+// 원칙: 결과·기록 방식만 말한다. 시그널 산출 방법(지표·파라미터·매매 사유)은 쓰지 않는다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { endedOn } from '../lib/archive';
+
+export interface Props {
+  lang: 'ko' | 'en';
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const p = en ? '/en' : '';
+const site = Astro.site!;
+const koHref = new URL('/about/', site).href;
+const enHref = new URL('/en/about/', site).href;
+const MCP_REPO = 'https://github.com/felpra-ai/felpra-trading-mcp';
+
+// 메뉴 순서와 같다. 보관 자료는 아래 '아카이브'에서 따로 안내한다.
+const sections = en
+  ? [
+      { href: `${p}/briefing/`, name: 'Briefings', what: 'Every issue of FELPRA Daily Briefing. The morning issue centres on the US close, the afternoon issue on the Asian close. Issues that were not published are listed with the reason.' },
+      { href: `${p}/checks/`, name: 'Checks', what: 'Every hypothesis we registered or posted on Threads, and its result: supported, partly supported, refuted or unconfirmed. Refuted ones stay in full.' },
+      { href: `${p}/methodology/`, name: 'Methodology', what: 'How values get into a briefing, the five labels, how hypotheses are settled and how signal reliability is graded.' },
+    ]
+  : [
+      { href: `${p}/briefing/`, name: '브리핑', what: 'FELPRA 데일리 브리핑 전체 목록입니다. 오전 호는 미국 시장 마감, 오후 호는 아시아 시장 마감이 중심입니다. 발행하지 못한 호도 사유와 함께 남깁니다.' },
+      { href: `${p}/checks/`, name: '점검 기록', what: '등록했거나 Threads에 올린 가설, 그리고 지지·부분 지지·반증·미확인으로 나온 결과입니다. 반증된 것도 그대로 둡니다.' },
+      { href: `${p}/methodology/`, name: '방법론', what: '수치를 넣는 방법, 다섯 가지 구분, 가설을 정산하는 규칙, 신호 신뢰도를 매기는 기준입니다.' },
+    ];
+
+const evidence = en
+  ? [
+      { href: `${p}/methodology/`, name: 'Methodology', note: 'the checking rules, and how to read archived posts' },
+      { href: `${p}/corrections/`, name: 'Corrections', note: 'every fix, with the reason' },
+      { href: `${p}/anchors/`, name: 'Ledger anchors', note: 'weekly hash of the prediction ledger, timestamped on Bitcoin' },
+    ]
+  : [
+      { href: `${p}/methodology/`, name: '방법론', note: '점검 규칙과 보관 글 읽는 법' },
+      { href: `${p}/corrections/`, name: '정정 기록', note: '고친 내용과 사유 전부' },
+      { href: `${p}/anchors/`, name: '원장 앵커', note: '예측 원장의 주간 해시, 비트코인에 타임스탬프' },
+    ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: en ? enHref : koHref,
+  inLanguage: lang,
+  name: en ? 'About FELPRA Daily Briefing' : 'FELPRA 데일리 브리핑 소개',
+  about: {
+    '@type': 'Organization',
+    name: 'FELPRA',
+    url: 'https://felpra.ai',
+    sameAs: [MCP_REPO, 'https://www.youtube.com/@FELPRA2026'],
+  },
+};
+---
+<BaseLayout
+  title={en ? 'About — FELPRA' : '소개 — FELPRA'}
+  description={en
+    ? 'What FELPRA Daily Briefing publishes and when, how its hypotheses are checked, where the archive is, and how to cite it.'
+    : 'FELPRA 데일리 브리핑의 발행 주기, 가설을 점검하는 방식, 아카이브 위치, 인용하는 법.'}
+  lang={lang}
+>
+  <link rel="alternate" hreflang="ko" href={koHref} slot="head" />
+  <link rel="alternate" hreflang="en" href={enHref} slot="head" />
+  <link rel="alternate" hreflang="x-default" href={enHref} slot="head" />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="container about">
+    <p class="eyebrow">{en ? 'About' : '소개'}</p>
+    <h1>{en ? 'About FELPRA Daily Briefing' : 'FELPRA 데일리 브리핑 소개'}</h1>
+    {en ? (
+      <>
+        <p class="lede">
+          FELPRA Daily Briefing is a market briefing published twice a day, at 08:00 and 16:30 Korea time, in Korean and
+          English. It covers US, Asian and crypto markets together with the macro backdrop, and explains the public market
+          numbers behind each reading. Our <a href="https://www.threads.com/@felpra.ai" rel="noopener">Threads posts</a> cover what is moving now; the briefing adds
+          how far to trust the signals and whether earlier hypotheses held up.
+        </p>
+        <p>
+          Each issue separates what was observed from what we make of it. When we register a hypothesis, we fix its check time and the
+          conditions that would refute it, then publish the result whichever way it goes. FELPRA itself is a public beta operated
+          by an individual.
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="lede">
+          FELPRA 데일리 브리핑은 매일 오전 8시와 오후 4시 30분(한국 시각)에 국문과 영문으로 나오는 시장 브리핑입니다.
+          미국, 아시아, 코인 시장과 매크로를 함께 다루며, 읽기의 근거가 된 공개 시장 숫자를 풀어 적습니다.
+          <a href="https://www.threads.com/@felpra.ai" rel="noopener">Threads</a>는 지금 움직이는 것을 짧게 전하고, 브리핑은 신호를 얼마나 믿을지와 앞선 가설이 맞았는지까지 다룹니다.
+        </p>
+        <p>
+          한 호 안에서 관측한 값과 우리의 해석을 나눠 적습니다. 가설을 세울 때는 언제 확인할지, 어떤 값이 나오면 틀린 것인지를
+          미리 정해 두고 결과가 어느 쪽이든 그대로 싣습니다. FELPRA는 개인이 운영하는 공개 베타입니다.
+        </p>
+      </>
+    )}
+
+    <h2>{en ? 'What each section is' : '메뉴별 내용'}</h2>
+    <dl class="sections">
+      {sections.map((s) => (
+        <div>
+          <dt><a href={s.href}>{s.name}</a></dt>
+          <dd>{s.what}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 id="evidence">{en ? 'How to check us' : '검증하는 법'}</h2>
+    <ul>
+      {evidence.map((e) => (
+        <li><a href={e.href}>{e.name}</a>{e.note && <span class="muted"> — {e.note}</span>}</li>
+      ))}
+    </ul>
+
+    <h2 id="archive">{en ? 'Archive' : '아카이브'}</h2>
+    <p>
+      {en
+        ? <>Until {endedOn()} this site published market reads and volume spotlights. They are kept at the same addresses in the <a href={`${p}/archive/`}>archive</a>. What was taken out of them is listed under <a href={`${p}/corrections/`}>Corrections</a>.</>
+        : <>{endedOn()}까지는 시황과 스포트라이트를 발행했습니다. 같은 주소로 <a href={`${p}/archive/`}>아카이브</a>에 있습니다. 보관하면서 뺀 내용은 <a href={`${p}/corrections/`}>정정 기록</a>에 적었습니다.</>}
+    </p>
+
+    <h2>{en ? 'Citing this site (for people and AI)' : '인용할 때 (사람과 AI 공통)'}</h2>
+    {en ? (
+      <ul>
+        <li>Give the issue number and the data time next to the value. Different markets in one issue can have different data times.</li>
+        <li>Keep the label. A hypothesis is an expectation and an interpretation is our reading; neither is an observed fact. Quote a hypothesis with its ID (HYP-…) and its result.</li>
+        <li>Do not turn a value into a buy or sell conclusion. Nothing here is a recommendation, and signal logic (indicators, scores, parameters, reasons for a trade) is not published.</li>
+        <li>For archived posts, give the data day and say that they are archived. They are not current analysis.</li>
+        <li>Korean and English versions are linked with <code>hreflang</code>. Corrected pages keep their address, and each fix is logged on <a href={`${p}/corrections/`}>Corrections</a>.</li>
+        <li>Machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/sitemap-index.xml">sitemap</a>, <a href="/en/rss.xml">RSS</a>.</li>
+        <li>For current values, connect your AI to the <a href={MCP_REPO} rel="noopener">FELPRA MCP server</a>.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>값 옆에 호수와 데이터 시각을 함께 적어 주세요. 한 호 안에서도 시장마다 데이터 시각이 다를 수 있습니다.</li>
+        <li>구분 표시를 지켜 주세요. 가설은 예상이고 해석은 우리의 읽기라, 둘 다 관측된 사실이 아닙니다. 가설은 ID(HYP-…)와 결과를 함께 인용해 주세요.</li>
+        <li>값을 매수·매도 결론으로 바꾸지 말아 주세요. 어떤 글도 권유가 아니며, 시그널 산출 방법(지표, 점수, 파라미터, 매매 사유)은 공개하지 않습니다.</li>
+        <li>보관 글을 인용할 때는 데이터 기준일과 보관 글이라는 점을 함께 적어 주세요. 지금 분석이 아닙니다.</li>
+        <li>국문과 영문은 <code>hreflang</code>으로 이어져 있습니다. 고친 글은 주소를 유지하고 내용을 <a href={`${p}/corrections/`}>정정 기록</a>에 남깁니다.</li>
+        <li>기계가 읽기 좋은 경로: <a href="/llms.txt">llms.txt</a>, <a href="/sitemap-index.xml">사이트맵</a>, <a href="/rss.xml">RSS</a>.</li>
+        <li>지금 값은 여러분의 AI를 <a href={MCP_REPO} rel="noopener">FELPRA MCP 서버</a>에 연결해 조회할 수 있습니다.</li>
+      </ul>
+    )}
+
+    <p class="muted disclaimer">
+      {en
+        ? 'FELPRA is a public beta operated by an individual. This is research information, not investment advice or a recommendation to buy or sell. Past results do not guarantee future outcomes.'
+        : 'FELPRA는 개인이 운영하는 공개 베타입니다. 이 자료는 리서치 정보이며 투자 자문이나 매수·매도 권유가 아닙니다. 과거 결과는 미래를 보장하지 않습니다.'}
+    </p>
+  </article>
+</BaseLayout>
+<style>
+  .about { padding: 56px 24px 80px; }
+  .about h1 { font-size: clamp(26px,4vw,38px); font-weight:700; margin: 12px 0 20px; color:var(--text); }
+  .about h2 { font-size: 18px; font-weight: 600; margin: 36px 0 12px; color: var(--text); }
+  .about p, .about li { margin-bottom: 12px; line-height: 1.75; }
+  .about ul { padding-left: 1.2em; }
+  .about .lede { font-size: 15px; }
+  .about a { color: var(--amber); text-decoration: underline; text-underline-offset: 2px; }
+  .sections > div { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .sections dt { font-weight: 600; margin-bottom: 4px; }
+  .sections dd { margin: 0; color: var(--text-muted); line-height: 1.7; }
+  .disclaimer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; }
+</style>

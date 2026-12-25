@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+npm-debug.log*
+.env
+.env.production
+
+# 공개하지 않는 자료 — 다시 생기더라도 커밋하지 않는다(공개 범위는 src/lib/publicScope.mjs).
+/data/
+/src/data/alltime.json
+/src/content/track-record/
+/src/content/journal/
+/public/og/track-record/
+/public/og/journal/
+/public/data/

@@ -1,0 +1,58 @@
+---
+title: "2026-08-13 Crypto Market Read — Bengal"
+date: 2026-08-13T21:00:20+09:00
+description: "Crypto market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [crypto]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-08-13
+ogImage: /characters/crypto/06_neutral.png
+altUrl: /market/2026-08-13-crypto-close/
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | stable |
+| Korea | bullish | improving |
+| US | neutral | stable |
+| Volatility | extreme_bearish | stable |
+| Bonds | neutral | stable |
+| Credit | neutral | stable |
+| FX | bullish | stable |
+| Liquidity | neutral | stable |
+| Commodities | sideways_bullish | stable |
+| Inflation | bearish | stable |
+
+**Sectors/baskets** — strong: exchange · weak: payments · dominance: btc_dominant
+
+### This week's calendar
+
+- 🟡 08-13 21:30 KST — US PPI Release
+
+_Public calendar sources (BLS, Fed, exchanges via yfinance) — schedule, not a signal._
+
+## Desk panel
+- **Lovble(Global):** Volatility readings suggest a predominantly bearish sentiment, though the trend remains stable. <img class="emoji-char" src="/characters/news/10_suspicious.png" alt="Lovble" />
+- **Bsho(Bonds):** Bonds show a neutral stance, with bullish readings slightly outweighing bearish ones, maintaining a stable trend. <img class="emoji-char" src="/characters/bond/06_neutral.png" alt="Bsho" />
+- **Sham(FX):** Foreign exchange exhibits a bullish leaning, though the bearish component holds a larger weight, keeping the trend stable. <img class="emoji-char" src="/characters/forex/06_neutral.png" alt="Sham" />
+- **Nowel(Commodities):** Commodities are positioned in a sideways-bullish regime, indicating a leaning toward upside momentum while remaining range-bound. <img class="emoji-char" src="/characters/commodity/10_suspicious.png" alt="Nowel" />
+- **Bengal(Crypto):** Crypto is registering a neutral state, with the overall market structure showing stability across its components. <img class="emoji-char" src="/characters/crypto/06_neutral.png" alt="Bengal" />
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** The macro picture presents mixed signals, with commodities showing clear bullish bias while inflation leans bearish. The cross-market view suggests that while regional indices like Korea show improving strength, the broader US and crypto landscapes are maintaining a neutral posture. On balance, the market appears to be digesting mixed signals, favoring caution within established ranges. <img class="emoji-char" src="/characters/orchestrator/06_neutral.png" alt="Beom" />
+
+---
+
+_As of 2026-08-13 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

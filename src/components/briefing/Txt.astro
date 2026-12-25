@@ -1,0 +1,12 @@
+---
+// 국문·영문 문구 한 줄. 숫자는 slots 의 글자를 그대로 넣고 어느 fact 인지 data-f 로 남긴다.
+import { pieces, type Brief, type Lang, type Text } from '../../lib/briefing';
+export interface Props { b: Brief; t: Text; lang: Lang; lead?: boolean }
+const { b, t, lang, lead = false } = Astro.props;
+// lead = 핵심 문단: 첫 문장을 굵게. 자리표시 안에는 마침표+공백이 없으므로 원문에서 자른다.
+const cut = lead ? t[lang].search(/(?<=[.!?])\s/) : -1;
+const [first, rest] = (cut > 0 ? [t[lang].slice(0, cut), t[lang].slice(cut)] : [t[lang], '']).map((x) => pieces(b, x, lang));
+---
+{lead
+  ? <><b>{first.map((p) => (p.f ? <span data-f={p.f}>{p.s}</span> : p.s))}</b>{rest.map((p) => (p.f ? <span data-f={p.f}>{p.s}</span> : p.s))}</>
+  : first.map((p) => (p.f ? <span data-f={p.f}>{p.s}</span> : p.s))}

@@ -1,0 +1,10 @@
+---
+import ChecksPage from '../../../components/briefing/ChecksPage.astro';
+import { allResults } from '../../../lib/briefing';
+
+export function getStaticPaths({ paginate }: { paginate: any }) {
+  return paginate(allResults(), { pageSize: 50 });
+}
+const { page } = Astro.props;
+---
+<ChecksPage lang="en" page={page} />

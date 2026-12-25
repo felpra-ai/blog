@@ -1,0 +1,25 @@
+---
+// ② 가설 정산표 — 결과가 실린 호, 메인, /checks/ 가 함께 쓴다. 판정과 복기 문장은 발행기가 정해 둔 글자다.
+import Status from './Status.astro';
+import Hyp from './Hyp.astro';
+import { displayId, hrefOf, type IndexResult, type Lang, type Result } from '../../lib/briefing';
+export interface Props { rows: (Result | IndexResult)[]; lang: Lang; checks?: boolean }
+const { rows, lang, checks = false } = Astro.props;
+const en = lang === 'en';
+const H = en ? ['Hypothesis', 'Result', 'Looking back', 'Then', 'Now'] : ['가설', '판정', '복기', '기록할 때', '확인한 값'];
+const issueOf = (r: any): string | undefined => r.issue;
+---
+<table class="bf-stack bf-results">
+  <thead><tr>{H.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr data-claim={r.claim_id} data-outcome={r.outcome} data-origin={r.origin}>
+        <td data-l={H[0]}><b>{r.statement[lang]}</b><small>{r.origin === 'threads' ? (en ? 'Posted on Threads' : 'Threads에 올린 가설') : (en ? 'Recorded in the briefing' : '브리핑에 적은 가설')}, {r.origin_at[lang]}</small><Hyp hyp={r.hyp} issue={r.origin_issue} url={r.threads_url} lang={lang} />{(r as IndexResult).superseded && <small>{en ? 'Replaced by a later correction' : '나중에 정정된 판정으로 대체됨'}</small>}</td>
+        <td data-l={H[1]}><Status s={r.outcome} lang={lang} />{checks && issueOf(r) && <a class="bf-to" href={`${hrefOf(issueOf(r)!, lang)}#results`}>{displayId(issueOf(r)!)}</a>}</td>
+        <td data-l={H[2]} class="bf-recap">{r.recap[lang]}{r.note && <small>{r.note[lang]}</small>}</td>
+        <td data-l={H[3]}>{r.rows.filter((x) => x.before).map((x) => <span class="bf-v">{x.label[lang]} <b>{x.before![lang]}</b>{x.before_at && <small>{x.before_at[lang]}</small>}</span>)}</td>
+        <td data-l={H[4]}>{r.rows.filter((x) => x.after).map((x) => <span class="bf-v">{x.label[lang]} <b>{x.after![lang]}</b>{x.after_at && <small>{x.after_at[lang]}</small>}</span>)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

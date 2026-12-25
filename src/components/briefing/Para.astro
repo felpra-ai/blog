@@ -1,0 +1,8 @@
+---
+// 분석 문단 + 코드가 붙인 단서(근거 부족, 장중 값 등).
+import Txt from './Txt.astro';
+import type { Brief, Lang, Paragraph } from '../../lib/briefing';
+export interface Props { b: Brief; p: Paragraph; lang: Lang; lead?: boolean }
+const { b, p, lang, lead } = Astro.props;
+---
+<p data-p={p.id} data-kind={p.kind}><Txt b={b} t={p} lang={lang} lead={lead} />{p.notes.map((n) => <small class="bf-pn">{n[lang]}</small>)}</p>

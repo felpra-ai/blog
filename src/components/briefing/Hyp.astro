@@ -1,0 +1,7 @@
+---
+// 공통 가설 ID — 같은 가설을 Threads 글과 브리핑이 같은 이름으로 부른다. 등록한 호의 자리로 이어진다.
+import { anchorOf, hrefOf, type Lang } from '../../lib/briefing';
+export interface Props { hyp: string; issue?: string | null; url?: string | null; lang: Lang; here?: boolean }
+const { hyp, issue, url, lang, here = false } = Astro.props;      // here = 이 페이지 안에 그 자리가 있다
+---
+<span class="bf-hyp">{issue ? <a href={(here ? '' : hrefOf(issue, lang)) + '#' + anchorOf(hyp)}>{hyp}</a> : <span>{hyp}</span>}{url && <> <a class="bf-th" href={url} rel="noopener">{lang === 'en' ? 'Threads post' : 'Threads 글'}</a></>}</span>

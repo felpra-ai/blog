@@ -1,0 +1,92 @@
+---
+// Methodology (EN; KO twin at /methodology/) — briefing rules and how to read archived posts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BriefingMethod from '../../components/BriefingMethod.astro';
+---
+<BaseLayout title="Methodology — FELPRA" description="How FELPRA Daily Briefing fills in values and settles its hypotheses, the five labels, and how to read archived posts." lang="en">
+  <link rel="alternate" hreflang="en" href="https://blog.felpra.ai/en/methodology/" slot="head" />
+  <link rel="alternate" hreflang="ko" href="https://blog.felpra.ai/methodology/" slot="head" />
+  <link rel="alternate" hreflang="x-default" href="https://blog.felpra.ai/en/methodology/" slot="head" />
+  <article class="container post">
+    <p class="eyebrow">methodology <a class="lt" href="/methodology/">한국어</a></p>
+    <h1>Methodology</h1>
+    <p class="muted lede">How values get into a briefing, how hypotheses are settled, and how to read archived posts. Signal logic (indicator combinations, parameters) is private and not covered here.</p>
+
+    <BriefingMethod lang="en" />
+
+    <h2 id="menus">Reading archived posts</h2>
+
+    <h3 id="spotlight">Volume surge (Spotlight)</h3>
+    <ul>
+      <li>Symbols whose turnover rose far above their usual level, ranked by how much it rose.</li>
+      <li><strong>A volume surge signals attention, not direction.</strong> It shows up on rising and falling names alike, so
+        the table's moves are mixed and the list is not a list of buy candidates.</li>
+      <li><strong>Sector column</strong>: shown only when the source has sector values. Korean names have none in the source,
+        so the column is missing there.</li>
+      <li><strong>"since %" on returning names</strong>: this close against the close at the last appearance. The blog
+        computed it from closing prices it kept; it is not a FELPRA MCP value.</li>
+      <li>The way turnover is measured changed with the Korea edition of 2026-12-12 and the US edition of 12-13. Earlier US
+        editions used a provisional value for the newest day, so their multiples came out too small. Those editions were
+        not changed.</li>
+    </ul>
+
+    <h3 id="what-changed">"What changed since yesterday" at the top of each market read</h3>
+    <ul>
+      <li>State changes copied from FELPRA MCP. A new state counts as confirmed only after it has held for a while, so it lags
+        intraday moves by design.</li>
+      <li>Each read carries the confirmations after the ones in the previous read, up to the latest at writing time. With
+        nothing new, it says so.</li>
+      <li>Included from the 2026-12-06 Korea market read.</li>
+    </ul>
+
+    <h3 id="daily-call">"Today's call" in each market read, graded the next day</h3>
+    <ul>
+      <li>The call was not written by a language model. A fixed rule stated one call: the market's structure state stays the
+        same on the next snapshot.</li>
+      <li><strong>Grading</strong>: the first line of the next read looked the same value up again. Same means held, different
+        means invalidated. With no new snapshot or a failed lookup it reads "undecidable", with the reason.</li>
+      <li>Included from the 2026-12-07 US market read.</li>
+    </ul>
+
+    <h3 id="turnover">"Turnover flow": temperature and sector shares</h3>
+    <ul>
+      <li><strong>Temperature</strong>: turnover on the last completed trading day divided by the average of the previous 20
+        trading days, measured on the same set of symbols every day. For crypto, pegged assets such as stablecoins are left
+        out.</li>
+      <li><strong>Sector shares</strong>: that day's turnover taken as 100%, each sector's share compared with its share over
+        the previous 20 trading days, in percentage points.</li>
+      <li><strong>Not net money flow.</strong> Turnover counts both sides of every trade, so a bigger share means trading got
+        busier there.</li>
+      <li>Korea and US count the regular session only (after-hours and block trades excluded); crypto uses KRW markets.
+        Markets are never added together or converted between currencies.</li>
+      <li>The weekly Spotlight compares the daily average over the last 5 trading days with the previous 20 in the same way.</li>
+    </ul>
+
+    <h2 id="verify">Verification paths</h2>
+    <ul>
+      <li><strong>Ledger hash chain</strong>: the prediction ledger is sealed by a daily SHA-256 chain, with anchors published
+        on the <a href="/en/anchors/">ledger anchors</a> page. A later edit would break the chain.</li>
+      <li><strong>Corrections</strong>: errors are disclosed with reasons under <a href="/en/corrections/">corrections</a>.</li>
+    </ul>
+
+    <hr />
+    <p class="muted small">
+      <strong>Disclaimer:</strong> FELPRA publishes research information, not investment advice or a recommendation to buy or sell.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .post { padding: 56px 24px 80px; max-width: 760px; }
+  h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; color: var(--text); margin: 8px 0 12px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 38px 0 12px; color: var(--text); }
+  .lede { font-size: 14px; line-height: 1.8; }
+  p, li { font-size: 14px; line-height: 1.85; color: var(--text); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px 22px; } li { margin: 7px 0; }
+  code { font-family: var(--font-mono); font-size: .9em; background: var(--panel-bg); padding: 2px 6px; border-radius: 4px; }
+  a { color: var(--amber); }
+  .small { font-size: 12px; }
+  .lt { margin-left: 10px; font-size: 11px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); letter-spacing: .5px; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0 16px; }
+</style>

@@ -1,0 +1,29 @@
+---
+// 정정 기록의 브리핑 부분 — 호 자료의 corrections 를 그대로 보여 준다(국문·영문 같은 기록).
+import { briefs, displayId, hrefOf, type Lang } from '../lib/briefing';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const rows = briefs().filter((b) => b.corrections.length > 0);
+---
+<h2 id="briefing">{en ? 'Daily Briefing corrections' : '데일리 브리핑 정정'}</h2>
+<p>{en ? 'The address stays the same and both language pages change together. Registered hypotheses and their conditions are never edited.' : '주소는 그대로 두고 국문과 영문을 함께 고칩니다. 등록한 가설과 조건은 고치지 않습니다.'}</p>
+{rows.length === 0 && <p class="muted">{en ? 'No briefing has been corrected so far.' : '지금까지 정정한 브리핑은 없습니다.'}</p>}
+{rows.map((b) => (
+  <section id={b.issue.toLowerCase()}>
+    <h3><a href={hrefOf(b.issue, lang)}>{displayId(b.issue)}</a> {b.title[lang]}</h3>
+    {[...b.corrections].reverse().map((c) => (
+      <>
+        <p><strong>{c.at_text[lang]}</strong> {c.summary[lang]} {c.reason[lang]}</p>
+        {c.changes.length > 0 && <ul>{c.changes.map((x) => <li>{x.label[lang]}: <del>{x.before[lang]}</del> → <ins>{x.after[lang]}</ins></li>)}</ul>}
+      </>
+    ))}
+  </section>
+))}
+<style>
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 22px 0 8px; }
+  p, li { font-size: 14px; line-height: 1.85; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px 22px; }
+</style>

@@ -1,0 +1,20 @@
+---
+// 브리핑 목록 — /briefing/ · /en/briefing/
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pager from '../Pager.astro';
+import IssueList from './IssueList.astro';
+import { altPathOf } from '../siteLang';
+import type { Lang } from '../../lib/briefing';
+export interface Props { lang: Lang; page: any }
+const { lang, page } = Astro.props;
+const en = lang === 'en';
+const T = en
+  ? { t: 'Briefings', d: 'FELPRA Daily Briefing comes out twice a day on weekdays and weekends alike: at 08:00 and 16:30 Korea time. Every issue is listed, including those that were not published and why.', none: 'No briefing has been published yet.' }
+  : { t: '브리핑', d: 'FELPRA 데일리 브리핑은 매일 오전 8시와 오후 4시 30분(한국 시각)에 나옵니다. 발행하지 못한 호도 사유와 함께 모두 남깁니다.', none: '아직 발행한 브리핑이 없습니다.' };
+---
+<BaseLayout title={`${T.t}${page.currentPage > 1 ? ` (${page.currentPage})` : ''} — FELPRA Daily Briefing`} description={T.d} lang={lang} altPath={altPathOf(Astro.url.pathname)} hreflang>
+  <div class="bf-pg"><div class="bf-w">
+    <section class="bf-hd"><h1>{T.t}</h1><p>{T.d}</p></section>
+    <section>{page.data.length ? <IssueList rows={page.data} lang={lang} /> : <p>{T.none}</p>}<Pager page={page} lang={lang} /></section>
+  </div></div>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+// 아카이브 한 달 — /archive/2026-11/. 종류별로 나눈 정적 목록.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from './PostList.astro';
+import { CAT, type Entry, type Lang } from './feedCore';
+import { ARCHIVED } from '../lib/archive';
+import { altPathOf } from './siteLang';
+export interface Props { lang: Lang; month: string; posts: Entry[]; prev?: string; next?: string }
+const { lang, month, posts, prev, next } = Astro.props;
+const en = lang === 'en';
+const pfx = en ? '/en' : '';
+const [y, m] = month.split('-').map(Number);
+const name = en ? new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : `${y}년 ${m}월`;
+const T = en
+  ? { t: `Archive, ${name}`, d: `${posts.length} archived posts with a data day in ${name}. Addresses are unchanged.`, all: 'Archive', none: 'None in this month.' }
+  : { t: `아카이브 ${name}`, d: `데이터 기준일이 ${name}인 보관 글 ${posts.length}건입니다. 주소는 그대로입니다.`, all: '아카이브', none: '이 달에는 없습니다.' };
+---
+<BaseLayout title={`${T.t} — FELPRA`} description={T.d} lang={lang} altPath={altPathOf(Astro.url.pathname)} hreflang>
+  <div class="bf-pg"><div class="bf-w">
+    <section class="bf-hd"><h1>{T.t}</h1><p>{T.d}</p></section>
+    {ARCHIVED.map((c) => { const xs = posts.filter((e) => e.c === c); return (
+      <section id={c}><h2>{CAT[lang][c]}</h2>{xs.length ? <PostList posts={xs} lang={lang} inline={c !== 'spotlight'} /> : <p>{T.none}</p>}</section>
+    ); })}
+    <nav class="bf-pn2" aria-label={en ? 'Other months' : '다른 달'}>
+      {prev ? <a href={`${pfx}/archive/${prev}/`} rel="prev">← {prev}</a> : <span></span>}
+      <a href={`${pfx}/archive/`}>{T.all}</a>
+      {next ? <a href={`${pfx}/archive/${next}/`} rel="next">{next} →</a> : <span></span>}
+    </nav>
+  </div></div>
+</BaseLayout>

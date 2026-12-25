@@ -1,0 +1,27 @@
+---
+// 가설 표 — 확인 시점과 세 조건, 지금 상태. 문장과 조건은 발행 뒤 바뀌지 않고 상태 칸만 목록 파일에서 온다.
+import Status from './Status.astro';
+import Hyp from './Hyp.astro';
+import { anchorOf, claimNow, type Claim, type Lang } from '../../lib/briefing';
+export interface Props { rows: Claim[]; lang: Lang; own?: boolean }
+const { rows, lang, own = false } = Astro.props;   // own = 이 호가 등록한 것(이 호 안에 앵커가 있다)
+const en = lang === 'en';
+const H = en ? ['Hypothesis', 'When recorded', 'Checked with', 'Supported if', 'Refuted if', 'Unconfirmed if', 'Status'] : ['가설', '기록할 때', '확인 시점', '지지', '반증', '미확인', '상태'];
+const now = (c: Claim) => { const x = claimNow(c.id); return { s: x?.status ?? c.status, to: x?.results.filter((r) => !r.superseded).at(-1)?.issue, why: x?.withdrawn, url: x?.threads_url ?? c.threads_url }; };
+---
+<table class="bf-stack bf-claims">
+  <thead><tr>{H.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>
+    {rows.map((c) => { const n = now(c); return (
+      <tr id={own ? anchorOf(c.hyp) : undefined} data-claim={c.id}>
+        <td data-l={H[0]}><b>{c.statement[lang]}</b><Hyp hyp={c.hyp} issue={c.issue} url={n.url} lang={lang} here={own} /></td>
+        <td data-l={H[1]}>{c.words.baseline[lang]}</td>
+        <td data-l={H[2]}>{c.words.due[lang]}</td>
+        <td data-l={H[3]}>{c.words.upheld[lang]}</td>
+        <td data-l={H[4]}>{c.words.refuted[lang]}</td>
+        <td data-l={H[5]}>{c.words.undetermined[lang]}</td>
+        <td data-l={H[6]}><Status s={n.s} lang={lang} to={n.to} />{n.why && <small>{n.why[lang]}</small>}</td>
+      </tr>
+    ); })}
+  </tbody>
+</table>

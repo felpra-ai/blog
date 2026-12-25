@@ -1,0 +1,10 @@
+---
+import ArchiveMonth from '../../../components/ArchiveMonth.astro';
+import { archiveMonths } from '../../../components/feedData';
+
+export async function getStaticPaths() {
+  const months = await archiveMonths('en');               // 최신 달이 앞
+  return months.map((m, i) => ({ params: { month: m.month }, props: { month: m.month, posts: m.posts, prev: months[i + 1]?.month, next: months[i - 1]?.month } }));
+}
+---
+<ArchiveMonth lang="en" {...Astro.props} />

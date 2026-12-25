@@ -1,0 +1,9 @@
+---
+import ArchivePage from '../../../components/ArchivePage.astro';
+import { entries } from '../../../components/feedData';
+const all = await entries('en');
+const size = 36;
+const last = Math.max(1, Math.ceil(all.length / size));
+const page = { data: all.slice(0, size), currentPage: 1, lastPage: last, size, url: { next: last > 1 ? '/en/2/' : undefined } };
+---
+<ArchivePage lang="en" page={page} />

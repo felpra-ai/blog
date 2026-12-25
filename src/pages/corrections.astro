@@ -1,0 +1,114 @@
+---
+// 정정 기록 — 정책 + 사건 보고서 + 정정된 글 자동 목록 (frontmatter `updated` 기준).
+// 신뢰 원칙: 정정은 숨기지 않는다. 원문 URL 유지 + 상단 고지 + dateModified + 이 페이지 등재.
+import { getCollection } from 'astro:content';
+import { endedOn, tidiedOn } from '../lib/archive';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BriefingCorrections from '../components/BriefingCorrections.astro';
+
+const cols = ['market', 'spotlight'] as const;
+let corrected: any[] = [];
+for (const c of cols) {
+  const e = await getCollection(c, ({ data }) => !data.draft && data.updated);
+  corrected.push(...e.map((x) => ({ ...x, _collection: c })));
+}
+corrected.sort((a, b) => (b.data.date.valueOf() - a.data.date.valueOf()));
+const koCount = corrected.filter((p) => p.data.lang !== 'en').length;
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<BaseLayout title="정정 기록 — FELPRA" description="FELPRA corrections log — every corrected post, with the reason, timeline, and safeguards. We do not silently rewrite history.">
+  <link rel="alternate" hreflang="ko" href="https://blog.felpra.ai/corrections/" slot="head" />
+  <link rel="alternate" hreflang="en" href="https://blog.felpra.ai/en/corrections/" slot="head" />
+  <link rel="alternate" hreflang="x-default" href="https://blog.felpra.ai/en/corrections/" slot="head" />
+  <article class="container post">
+    <p class="eyebrow">corrections <a class="lt" href="/en/corrections/">EN</a></p>
+    <h1>정정 기록</h1>
+    <p class="muted lede">
+      FELPRA 는 검증 가능한 타임스탬프 기록을 지향합니다. 오류를 발견하면 <strong>숨기거나 조용히
+      덮어쓰지 않고</strong>, 같은 URL 에서 정정 고지와 함께 재발행하고 수정 시각(dateModified)을
+      남기며, 이 페이지에 사유를 공개합니다.
+      <span class="en">English version: <a href="/en/corrections/">blog.felpra.ai/en/corrections</a></span>
+    </p>
+
+    <BriefingCorrections lang="ko" />
+
+    <h2 id="changes">표기 변경</h2>
+    <ul>
+      <li id="archive"><strong>{tidiedOn()}</strong> — {endedOn()}에 시황, 매매일지, 스포트라이트를 끝내고 데일리 브리핑으로 바꾸면서 보관 글을 정리했습니다. 글이 많아 글마다 정정 표시를 달지 않고 여기에 한 번 적습니다.
+        <ul>
+          <li><strong>내린 글</strong>: 매매일지와 거래 CSV, 툰 전체. 블로그에 모의매매 성과를 더 싣지 않기로 했습니다. 툰은 연재를 끝냈고, 그림 속 대사에 모의매매 성과나 아래의 엔진 내부 값이 든 회차가 많아 모두 내렸습니다.</li>
+          <li><strong>뺀 값</strong>: 시황과 스포트라이트에 있던 엔진 내부 값(강세·약세 비율, 계산 주기, 표본 수, 상관계수, 살펴본 종목 수, 종목별 레짐). 비율을 문장으로 풀어 쓴 곳은 ‘대부분’처럼 정도를 나타내는 말로 바꿨습니다. 국면, 추세, 등락률, 거래대금, 판단과 채점 결과는 바꾸지 않았습니다.</li>
+          <li><strong>뺀 일정</strong>: 시황의 '이번 주 주요 일정'에 있던 기업 실적 발표 줄. 확정되지 않은 날짜가 섞여 있었고 실제 발표일과 다른 경우를 확인했습니다(제너럴 밀스 GIS, 마이크론 MU, 다든 레스토랑 DRI). 배당락일과 거시 일정은 그대로입니다.</li>
+        </ul>
+      </li>
+      <li><strong>2026-12-03</strong> — 매매일지 거래 표와 전량 CSV 에서 <strong>체결 가격 열(매수가·매도가, <code>entry_price</code>·<code>exit_price</code>)</strong>을 내렸습니다. 지난 글·CSV 에도 똑같이 적용했습니다. 이유: 시세 데이터 제공처 약관의 제3자 제공 제한 — FELPRA MCP 가 체결 가격을 내보내지 않는 것과 같은 기준입니다. 손익률·보유 시간·진입/청산 시각과 모든 집계 수치는 한 글자도 바뀌지 않았습니다.</li>
+    </ul>
+
+    <h2>이름 변경</h2>
+    <ul>
+      <li><strong>2026-11-25</strong> — 의장 호랑이 캐릭터 이름을 <strong>범</strong>으로, 까마귀 캐릭터 이름을 <strong>까우</strong>로 바꿨습니다. 지난 글·툰의 캐릭터 이름도 함께 바꿨고, 수치와 내용은 그대로입니다.</li>
+    </ul>
+
+    <h2>사건 보고서: 2026-07 시뮬레이션 데이터 결함</h2>
+    <p class="muted">이 사건으로 정정했던 매매일지와 주간 트랙레코드는 지금은 내렸습니다. 사건 기록은 그대로 남겨 둡니다.</p>
+    <p>
+      <strong>무슨 일이 있었나.</strong> 2026-07-08 ~ 07-15 기간, 트레이딩 엔진의 시그널 저장
+      장애로 신규 모의 매수가 실제 시장가가 아닌 <strong>며칠 묵은 과거 시그널 가격</strong>으로
+      기록되는 결함이 있었습니다. 청산은 실시간 가격으로 평가되었기 때문에, 실제 시장에 존재할 수
+      없는 가격과 수익률(±10~35%)의 모의 거래가 대량 생성됐고, 같은 결함으로 동일 가격 재매수가
+      반복됐습니다. 이 기간 원장 마감 거래의 약 79%가 이런 아티팩트였습니다.
+    </p>
+    <p>
+      <strong>블로그에 미친 영향.</strong> 매매일지는 원장을 그대로 집계·발행하므로, 해당 기간
+      매매일지(3개 시장)와 주간 트랙레코드 1건에 이 가짜 거래들이 노출됐습니다. 별건으로,
+      07-07 코인 일지에 내부 테스트 심볼(TEST) 행 1건이 노출됐습니다.
+    </p>
+    <p><strong>조치 타임라인 (KST).</strong></p>
+    <ul>
+      <li><strong>07-15 21:00</strong> — 엔진 원인 수리 4종 적용·재시작 (진입가 실가 검증, 시그널 신선도 게이트 등).</li>
+      <li><strong>07-16 새벽</strong> — 결함 거래를 원장에서 <strong>격리</strong> (삭제가 아닌 별도 보관 — 감사 가능성 유지).</li>
+      <li><strong>07-16</strong> — 영향 발행물 정정 재발행 (1차). 각 글 상단 고지 + dateModified.</li>
+      <li><strong>07-16~17</strong> — <strong>2차 정정</strong>: 1차 정정 자체의 결함 발견·수정. 데이터 조회 뷰가
+        최근 7일만 보는 롤링 구조라, 그보다 오래된 창을 재조회한 일부 글이 0건/부분 집계로 잘못
+        재발행됐습니다. 전체 이력 원본에서 재조회해 실제 수치(예: 07-08 코인 243건)로 다시
+        정정했습니다. 이 실수 역시 기록으로 남깁니다.</li>
+      <li><strong>07-17</strong> — 발행 역사 <strong>전수 감사</strong>(매매일지 67 + 트랙레코드 4): 원장 대조
+        불일치 0건, 추가 결함 0건 확인.</li>
+    </ul>
+    <p>
+      <strong>재발 방지.</strong> ① 발행 직전 자동 검증 2종 — 동일 매수가 반복 매수 패턴,
+      초단기·극단 손익 비중 급증이 감지되면 발행을 보류하고 운영자에게 알립니다(상류 데이터가
+      다시 오염돼도 블로그가 마지막 방어선). ② 비실물 심볼 자동 제외. ③ 예측 원장은 일별
+      SHA-256 해시체인으로 봉인되어 있어(주간 트랙레코드에 앵커 공개) 사후 수정은 체인 불일치로
+      드러납니다.
+    </p>
+    <h2>정정된 글 목록 <span class="count">({koCount}건 · 자동 생성)</span></h2>
+    <p class="muted small">frontmatter 의 수정 시각(updated)이 있는 글이 자동으로 등재됩니다. 원문 URL 은 변하지 않습니다.</p>
+    <ul class="list">
+      {corrected.filter((p) => p.data.lang !== 'en').map((p) => (
+        <li>
+          <a href={`/${p._collection}/${p.slug}/`}>{p.data.title}</a>
+          <span class="muted"> — {fmt(p.data.date)} 발행 · {fmt(p.data.updated)} 정정</span>
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .post { padding: 56px 24px 80px; }
+  h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: var(--text); margin: 8px 0 14px; }
+  h2 { font-size: 21px; font-weight: 600; margin: 40px 0 14px; color: var(--text); }
+  .lede { font-size: 14px; line-height: 1.8; max-width: 640px; }
+  p, li { font-size: 14px; line-height: 1.8; color: var(--text); }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px 22px; }
+  li { margin: 6px 0; }
+  .en { color: var(--text-muted); font-size: 13px; }
+  .count { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .small { font-size: 12px; }
+  .list { list-style: none; margin-left: 0; }
+  .list li { border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); padding: 8px 0; }
+  .list a { color: var(--amber); }
+  .lt { margin-left: 10px; font-size: 11px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); letter-spacing: .5px; }
+</style>

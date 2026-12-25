@@ -1,0 +1,12 @@
+---
+// 1쪽 = 새 메인. 2쪽부터(/en/2/ …)는 옛 홈의 글 목록 주소라 그대로 두고 아카이브 목록으로 그린다.
+import HomePage from '../../components/HomePage.astro';
+import ArchivePage from '../../components/ArchivePage.astro';
+import { entries } from '../../components/feedData';
+
+export async function getStaticPaths({ paginate }: { paginate: any }) {
+  return paginate(await entries('en'), { pageSize: 36 });
+}
+const { page } = Astro.props;
+---
+{page.currentPage === 1 ? <HomePage lang="en" /> : <ArchivePage lang="en" page={page} />}

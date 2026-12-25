@@ -1,0 +1,16 @@
+---
+// 머리의 등락 막대 — 직전 세션의 공개 시장 숫자.
+import Bars from './Bars.astro';
+import Tag from './Tag.astro';
+import type { Brief, Lang, Text } from '../../lib/briefing';
+export interface Props { b: Brief; lang: Lang }
+const { b, lang } = Astro.props;
+const m = b.view.moves;
+---
+<div class="bf-moves">
+  <Tag kind="observation" lang={lang} />
+  <h2>{m.title[lang]}</h2>
+  {m.rows.length > 0 ? <Bars b={b} rows={m.rows} lang={lang} /> : <p>{lang === 'en' ? 'No moves could be retrieved for this session.' : '이 세션의 등락률을 조회하지 못했습니다.'}</p>}
+  {m.missing.length > 0 && <p class="bf-note">{lang === 'en' ? 'Not shown: ' : '싣지 못한 항목: '}{m.missing.map((x: Text) => x[lang]).join(', ')}</p>}
+  <p class="bf-note">{m.note[lang]}</p>
+</div>

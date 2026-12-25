@@ -1,0 +1,10 @@
+---
+// 등락 막대. 길이와 방향은 발행기가 정해 두었고 여기서는 그리기만 한다.
+import F from './F.astro';
+import type { Bar, Brief, Lang } from '../../lib/briefing';
+export interface Props { b: Brief; rows: Bar[]; lang: Lang }
+const { b, rows, lang } = Astro.props;
+---
+<ul class="bf-bars">
+  {rows.map((r) => <li><span>{r.label[lang]}</span><i aria-hidden="true"><u class={r.way === 'down' ? 'dn' : 'up'} style={`width:${r.width}%`}></u></i><F b={b} id={r.fact} lang={lang} /></li>)}
+</ul>

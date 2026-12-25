@@ -1,0 +1,52 @@
+---
+title: "2026-07-07 US Market Read — Maine"
+date: 2026-07-07T07:00:20+09:00
+description: "US market read: extreme_bullish regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [us]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-07-07
+ogImage: /characters/us/07_confident.png
+altUrl: /market/2026-07-07-us-close
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | deteriorating |
+| Korea | neutral | stable |
+| US | extreme_bullish | improving |
+| Volatility | bearish | stable |
+| Bonds | neutral | stable |
+| Credit | neutral | stable |
+| FX | sideways_bullish | stable |
+| Liquidity | bearish | stable |
+| Commodities | neutral | stable |
+| Inflation | neutral | stable |
+
+**Sectors/baskets** — strong: Healthcare, Financial Services, Utilities, Real Estate · weak: Basic Materials, Technology, Energy
+
+## Desk panel
+- **Macro:** Volatility readings suggest a predominantly bearish environment, while the bond and inflation regimes are showing a more balanced, neutral posture. :macro:
+- **Crypto:** The cryptocurrency space exhibits a deteriorating trend, though sentiment remains mixed between bullish and bearish readings. :crypto:
+- **Korea:** South Korean equities are showing a stable regime with a slight leaning toward bullish sentiment. :korea:
+- **US:** US equities are in an improving trend, characterized by a notable bullish skew in the current readings. :us:
+- **Sectors:** Sector performance indicates strength concentrated in Healthcare, Financial Services, Utilities, and Real Estate, while Basic Materials, Technology, and ENERGY are showing weakness. :sectors:
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** US market strength is evident across sectors, providing a supportive backdrop, although the broader liquidity picture remains bearish. The mixed signals across macro indicators suggest that while some areas show resilience, caution regarding systemic liquidity persists. <img class="emoji-char" src="/characters/orchestrator/07_confident.png" alt="Beom" />
+
+---
+
+_As of 2026-07-07 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

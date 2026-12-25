@@ -1,0 +1,12 @@
+---
+// 한 호 — /briefing/2026-12-23-am/ (국문) · /briefing/2026-12-23-am-en/ (영문). 같은 자료에서 두 페이지가 함께 나온다.
+import BriefingPage from '../../components/briefing/BriefingPage.astro';
+import { brief, index, slugOf, type Lang } from '../../lib/briefing';
+
+export function getStaticPaths() {
+  const list = index().issues.map((x) => x.issue);        // 최신이 앞
+  return list.flatMap((issue, i) => (['ko', 'en'] as Lang[]).map((lang) => ({ params: { slug: slugOf(issue, lang) }, props: { issue, lang, prev: list[i + 1], next: list[i - 1] } })));
+}
+const { issue, lang, prev, next } = Astro.props;
+---
+<BriefingPage b={brief(issue)} lang={lang} prev={prev} next={next} />

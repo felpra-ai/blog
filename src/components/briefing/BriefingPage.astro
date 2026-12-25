@@ -1,0 +1,233 @@
+---
+// Daily Briefing 한 호 — 국문·영문이 같은 자료(파일 하나)를 이 한 부품으로 그린다.
+// 순서: ① 요약(Hero) ② 가설 정산 ③ 시장과 그룹 ④ 앞선 그룹과 신호 신뢰도 ⑤ 다음 확인 ⑥ 접어 둔 검증 자료.
+// 본문에는 공개 시장 숫자와 판정을 싣고, 기준 시각·request_id·출처는 ⑥ 에만 둔다.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Tag from './Tag.astro';
+import Para from './Para.astro';
+import Txt from './Txt.astro';
+import F from './F.astro';
+import Bars from './Bars.astro';
+import Results from './Results.astro';
+import Claims from './Claims.astro';
+import Hyp from './Hyp.astro';
+import Ask from './Ask.astro';
+import { KIND_NOTE, ONE_CASE, RULE_NOTE, THREADS_HOME, displayId, hrefOf, kst, modifiedAt, pageTitle, stampOf, type Brief, type Lang } from '../../lib/briefing';
+export interface Props { b: Brief; lang: Lang; prev?: string; next?: string }
+const { b, lang, prev, next } = Astro.props;
+const en = lang === 'en';
+const v = b.view;
+const pfx = en ? '/en' : '';
+const site = Astro.site!;
+const by = new Map(b.paragraphs.map((p) => [p.id, p]));
+const sec = (s: string) => b.paragraphs.filter((p) => p.section === s);
+const main = [...b.claims, ...b.waiting].find((c) => c.hyp === b.hyp);
+const PLACES = ['low', 'below', 'mid', 'above', 'high'];
+const threads = b.results.filter((r) => r.origin === 'threads' || r.threads_url);
+const H = en
+  ? { changes: ['Area', 'Subject', 'Change', 'How to read it'], events: ['Time', 'Release'], trust: ['Market', 'Reliability', 'Why'], evidence: ['Used for', 'Data time', 'request_id'] }
+  : { changes: ['영역', '대상', '변화', '읽는 법'], events: ['시각', '발표'], trust: ['시장', '신뢰도', '이유'], evidence: ['쓰인 곳', '데이터 기준 시각', 'request_id'] };
+
+const url = new URL(hrefOf(b.issue, lang), site).href;
+const modified = modifiedAt(b);
+const fix = b.corrections.at(-1);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: b.title[lang], description: b.summary[lang],
+    datePublished: kst(b.published_at), dateModified: kst(modified), inLanguage: lang, url, mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'FELPRA', url: 'https://felpra.ai' }, publisher: { '@type': 'Organization', name: 'FELPRA', url: 'https://felpra.ai' },
+    ...(b.corrections.length ? { correction: b.corrections.map((c) => ({ '@type': 'CorrectionComment', text: `${c.summary[lang]} ${c.reason[lang]}`, datePublished: kst(c.at) })) } : {}),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [[en ? 'FELPRA Daily Briefing' : 'FELPRA 데일리 브리핑', en ? '/en/' : '/'], [en ? 'Briefings' : '브리핑', `${pfx}/briefing/`], [b.display_id, hrefOf(b.issue, lang)]]
+      .map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href, site).href })),
+  },
+];
+---
+<BaseLayout title={pageTitle(b, lang)} description={b.summary[lang]} lang={lang} altPath={hrefOf(b.issue, en ? 'ko' : 'en')} hreflang ogType="article" noindex={b.sample}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <meta property="article:published_time" content={kst(b.published_at)} />
+    <meta property="article:modified_time" content={kst(modified)} />
+  </Fragment>
+  <article class="bf" data-briefing={stampOf(b)}>
+    {fix && (
+      <div class="bf-fix"><div class="bf-w"><p><b>{en ? 'Corrected' : '정정'} {fix.at_text[lang]}</b> {fix.summary[lang]} <a href={`${pfx}/corrections/#${b.issue.toLowerCase()}`}>{en ? 'What changed and why' : '바뀐 내용과 사유'}</a></p></div></div>
+    )}
+    <Hero b={b} lang={lang} />
+    <div class="bf-w">
+      <section id="results" class="bf-band">
+        <Tag kind="rule" lang={lang} />
+        <h2>{b.results.length > 0 ? (en ? 'How earlier hypotheses turned out' : '지난 가설은 어떻게 됐나') : (en ? 'No hypothesis came due this time' : '이번에 때가 된 가설은 없습니다')}</h2>
+        {b.results.length > 0 ? <Results rows={b.results} lang={lang} /> : <p>{en ? 'Hypotheses still waiting are listed under “What to check next”, with the time each one will be checked.' : '아직 기다리는 가설과 각각의 확인 시점은 아래 ‘다음에 확인할 것’에 있습니다.'}</p>}
+        {b.results.length > 0 && threads.length === 0 && <p>{en ? 'None of these was posted on Threads.' : 'Threads에 올린 가설 가운데 이번에 때가 된 것은 없습니다.'}</p>}
+        <p class="bf-src">{b.results.length > 0 && `${RULE_NOTE[lang]} ${ONE_CASE[lang]} `}<a href={`${pfx}/checks/`}>{en ? 'All results' : '점검 기록 전체'}</a></p>
+      </section>
+
+      <section id="changes">
+        <Tag kind="observation" lang={lang} />
+        <h2><Txt b={b} t={v.changes.title} lang={lang} /></h2>
+        {sec('changes').map((p) => <Para b={b} p={p} lang={lang} />)}
+        {v.changes.compared && <p>{v.changes.compared[lang]}</p>}
+        {v.changes.empty && <p>{v.changes.empty[lang]}</p>}
+        {v.changes.rows.length > 0 && (
+          <table class="bf-stack">
+            <thead><tr>{H.changes.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{v.changes.rows.map((r: any) => (
+              <tr><td data-l={H.changes[0]}>{r.area[lang]}</td><td data-l={H.changes[1]}><b>{r.name[lang]}</b></td><td data-l={H.changes[2]} class="bf-nw"><Txt b={b} t={r.change} lang={lang} /></td><td data-l={H.changes[3]}><Txt b={b} t={r.note} lang={lang} /></td></tr>
+            ))}</tbody>
+          </table>
+        )}
+        {v.changes.note && <p class="bf-src"><Txt b={b} t={v.changes.note} lang={lang} /></p>}
+      </section>
+
+      <section id="markets">
+        <Tag kind="observation" lang={lang} />
+        <h2><Txt b={b} t={v.markets.title} lang={lang} /></h2>
+        <p>{en ? 'Each market has its own data time, so read each one on its own rather than ranking them.' : '시장마다 기준 시각이 다릅니다. 나란히 놓고 우열을 비교하지 말고, 각 시장의 상태로 읽어 주세요.'}</p>
+        <div class="bf-mk">
+          {v.markets.rows.map((m: any) => (
+            <div data-market={m.id}>
+              <h3>{m.label[lang]} <small>{m.state[lang]}</small></h3>
+              <p class="bf-at">{m.at[lang]}{m.provisional && (en ? ', provisional' : ', 잠정')}</p>
+              <p class="bf-big"><F b={b} id={m.fact} lang={lang} /></p>
+              {m.readings.length > 0 && <dl class="bf-rd">{m.readings.map((r: any) => <div><dt>{r.label[lang]}</dt><dd><F b={b} id={r.fact} lang={lang} /></dd></div>)}</dl>}
+              {m.moves.length > 0 && <><p class="bf-at">{m.moves_at[lang]}</p><Bars b={b} rows={m.moves} lang={lang} /></>}
+              {m.paragraphs.map((id: string) => <Para b={b} p={by.get(id)!} lang={lang} />)}
+              {m.note && <p><small class="bf-pn">{m.note[lang]}</small></p>}
+            </div>
+          ))}
+        </div>
+        {sec('market').filter((p) => !v.markets.rows.some((m: any) => m.paragraphs.includes(p.id))).map((p) => <Para b={b} p={p} lang={lang} />)}
+      </section>
+
+      <section id="macro">
+        <Tag kind="observation" lang={lang} />
+        <h2>{v.macro.title[lang]}</h2>
+        <p>{en ? 'Each mark shows where the indicator itself stands. Low volatility means volatility has fallen, not that stocks are weak.' : '지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지입니다. 변동성이 낮은 것은 변동성이 줄었다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>
+        {sec('macro').map((p) => <Para b={b} p={p} lang={lang} />)}
+        <div class="bf-mac">
+          {v.macro.rows.map((r: any) => (
+            <div class="bf-mr" data-macro={r.id}>
+              <b>{r.label[lang]}</b>
+              {r.place
+                ? <div class:list={['bf-tr', `at${PLACES.indexOf(r.place)}`]}><b><F b={b} id={r.fact} lang={lang} /></b></div>
+                : <div class="bf-none"><F b={b} id={r.fact} lang={lang} /></div>}
+              <small>{r.since_am && <b class="bf-am">{en ? 'Since morning: ' : '오전 대비 '}<F b={b} id={r.since_am} lang={lang} /></b>}{r.note && <span class="bf-nt"><Txt b={b} t={r.note} lang={lang} /></span>}{r.reads[lang]}</small>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {v.reports.length > 0 && (
+        <section id="news">
+          <Tag kind="news" lang={lang} />
+          <h2>{en ? 'News read alongside' : '함께 읽은 뉴스'}</h2>
+          <ul class="bf-list">{v.reports.map((r: any) => (
+            <li data-news={r.ref}>{r.paragraph ? <Txt b={b} t={by.get(r.paragraph)!} lang={lang} /> : <span lang="en">{r.title[lang]}</span>} <a class="bf-by" href={r.url} rel="noopener nofollow">{r.outlet[lang]}, {r.at[lang]}</a></li>
+          ))}</ul>
+          <p class="bf-src">{en ? 'Short summaries of press reports, not something FELPRA observed. Times are publication times.' : '언론사 보도를 짧게 옮긴 것으로 FELPRA가 관측한 값이 아닙니다. 시각은 게재 시각입니다.'}</p>
+        </section>
+      )}
+
+      <section id="edge">
+        <Tag kind="observation" lang={lang} />
+        <h2>{en ? 'Which groups lead, and how far to trust the signals' : '지금 앞선 그룹과 신호 신뢰도'}</h2>
+        {v.leaders.length > 0 ? (
+          <div class="bf-two">
+            {v.leaders.map((x: any) => (
+              <div data-leaders={x.market}>
+                <h3>{x.label[lang]} <small>{x.at[lang]}</small></h3>
+                <p><Txt b={b} t={x.text} lang={lang} /></p>
+                <Bars b={b} rows={x.rows} lang={lang} />
+              </div>
+            ))}
+          </div>
+        ) : <p>{en ? 'No group had a confirmed move to compare this time.' : '이번에는 견줄 만큼 확정된 그룹 등락이 없습니다.'}</p>}
+        <h3>{en ? 'Signal reliability' : '신호 신뢰도'}</h3>
+        <table class="bf-stack bf-tb">
+          <thead><tr>{H.trust.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{v.trust.map((t: any) => <tr><td data-l={H.trust[0]}>{t.label[lang]}</td><td data-l={H.trust[1]}><span class:list={['bf-gr', t.level]} data-level={t.level}>{t.grade[lang]}</span></td><td data-l={H.trust[2]}>{t.why[lang]}</td></tr>)}</tbody>
+        </table>
+        <p class="bf-src">{en ? 'Leading groups are ranked by moves in the last session. This describes what happened, not which groups to choose. The grade says how well past signals held up, and drops a step when the day itself is unsteady. ' : '앞선 그룹은 직전 세션의 등락으로 나눈 것으로, 지나간 흐름이지 고르라는 뜻이 아닙니다. 등급은 지난 신호가 얼마나 맞았는지를 말로 옮긴 것이며, 그날 사정이 고르지 않으면 한 단계 낮춥니다. '}<a href={`${pfx}/methodology/#briefing-trust`}>{en ? 'How grades are given' : '등급을 정하는 법'}</a></p>
+      </section>
+
+      <section id="next" class="bf-band">
+        <Tag kind="hypothesis" lang={lang} />
+        <h2>{en ? 'What to check next' : '다음에 확인할 것'}</h2>
+        <p>{v.next.sessions[lang]}.</p>
+        {sec('hypothesis').map((p) => <Para b={b} p={p} lang={lang} />)}
+        {b.claims.length > 0 ? (
+          <>
+            <p>{en ? 'The conditions below are fixed now. The first issue after each check time carries the result, whichever way it goes.' : '아래 조건은 지금 굳혀 두고 바꾸지 않습니다. 확인 시점이 지난 뒤 처음 나오는 호에 결과를 어느 쪽이든 그대로 싣습니다.'}</p>
+            <Claims rows={b.claims} lang={lang} own />
+          </>
+        ) : <p>{en ? 'No new hypothesis was registered in this issue.' : '이번 호에 새로 등록한 가설은 없습니다.'}</p>}
+        {b.waiting.length > 0 && (
+          <>
+            <h3>{en ? 'Still waiting from earlier issues' : '지난 호에서 이어지는 것'}</h3>
+            <Claims rows={b.waiting} lang={lang} />
+          </>
+        )}
+        <p class="bf-src">{en ? 'Pending means the check time has not come. Unconfirmed means it has, but the premise is gone or usable data did not arrive in time. ' : '대기는 아직 때가 되지 않은 것이고, 미확인은 때가 됐지만 전제가 사라졌거나 쓸 수 있는 데이터가 제때 나오지 않은 것입니다. '}<a href={`${pfx}/methodology/#briefing-checks`}>{en ? 'How checks work' : '점검 규칙'}</a></p>
+      </section>
+
+      {sec('risk').length > 0 && (
+        <section id="risk">
+          <Tag kind="interpretation" lang={lang} />
+          <h2>{en ? 'What would change this reading' : '무엇이 바뀌면 이 읽기도 바뀌는가'}</h2>
+          <ul class="bf-list">{sec('risk').map((p) => <li><Para b={b} p={p} lang={lang} /></li>)}</ul>
+        </section>
+      )}
+
+      <section class="bf-two">
+        <div id="schedule">
+          <Tag kind="official" lang={lang} />
+          <h2>{v.events.title[lang]}</h2>
+          {v.events.rows.length > 0 ? (
+            <table>
+              <thead class="bf-sr"><tr>{H.events.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{v.events.rows.map((r: any) => (
+                <tr class={r.passed ? 'passed' : undefined}><td><F b={b} id={r.fact} lang={lang} />{r.passed && <small>{en ? 'already past' : '이미 지난 일정'}</small>}</td><td><b>{r.label[lang]}</b>{r.period && <small>{r.period[lang]}</small>}</td></tr>
+              ))}</tbody>
+            </table>
+          ) : <p>{en ? 'No release was confirmed in the original schedules for this window.' : '이 시간대에 원문으로 확인한 일정이 없습니다.'}</p>}
+          <p class="bf-src">{en ? 'Only dates confirmed in the issuing agency’s own schedule are listed.' : '발표 기관 원문에서 확인한 일정만 싣습니다.'}{v.events.unchecked && ` ${v.events.unchecked[lang]}.`}</p>
+        </div>
+        <div id="ask-next">
+          <Tag kind="interpretation" lang={lang} />
+          <h2>{en ? 'The question we carry to Threads' : 'Threads로 이어지는 질문'}</h2>
+          <p class="bf-carry">{v.next.question[lang]}</p>
+          {main && <p class="bf-src"><Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={main.issue === b.issue} /></p>}
+          <p class="bf-src">{en ? 'What moves before the next issue goes to ' : '다음 호가 나오기 전의 움직임은 '}<a href={THREADS_HOME} rel="noopener">Threads @felpra.ai</a>{en ? '.' : '에서 이어 갑니다.'}</p>
+          <Ask question={v.question[lang]} lang={lang} />
+        </div>
+      </section>
+
+      <section id="limits" class="bf-end">
+        <ul>{v.limits.map((x: any) => <li><Txt b={b} t={x} lang={lang} /></li>)}</ul>
+        <details id="evidence" class="bf-ev">
+          <summary>{en ? 'Verification: data times, request IDs, sources' : '검증 자료: 기준 시각, request_id, 출처'}</summary>
+          <dl class="bf-kinds">{Object.keys(KIND_NOTE).map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>
+          <p>{en ? 'Data retrieved ' : '조회 '}{b.when.collected[lang]}. {v.macro.as_of && <>{en ? 'Macro data ' : '매크로 데이터 '}{v.macro.as_of[lang]}. </>}{v.changes.through && <>{en ? 'State changes through ' : '상태 변화는 '}<Txt b={b} t={v.changes.through} lang={lang} />{en ? '.' : '까지 반영.'}</>}</p>
+          <table class="bf-stack">
+            <thead><tr>{H.evidence.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{v.evidence.map((r: any) => (
+              <tr><td data-l={H.evidence[0]}>{r.used_for[lang]}</td><td data-l={H.evidence[1]}>{!r.ok ? (en ? 'not received' : '받지 못함') : r.data_at ? r.data_at[lang] : (en ? 'none' : '없음')}</td><td data-l={H.evidence[2]}>{r.request_id ? <code>{r.request_id}</code> : (en ? 'none' : '없음')}</td></tr>
+            ))}</tbody>
+          </table>
+          <p>{en ? 'Sources: FELPRA MCP' : '출처: FELPRA MCP'}{v.events.sources.map((s: any) => <>, <a href={s.url} rel="noopener">{s.issuer[lang]}</a></>)}{en ? '. News sources are linked next to each item.' : '. 뉴스는 항목마다 매체를 이어 두었습니다.'}</p>
+        </details>
+        <p>{b.disclaimer[lang]}</p>
+        <p>{main && <>{en ? 'Hypothesis ID ' : '공통 가설 ID '}<Hyp hyp={main.hyp} issue={main.issue} lang={lang} here={main.issue === b.issue} />. </>}{b.corrections.length > 0 && <>{en ? `Revision ${b.revision}.` : `${b.revision}판입니다.`} <a href={`${pfx}/corrections/#${b.issue.toLowerCase()}`}>{en ? 'Corrections' : '정정 기록'}</a></>}</p>
+        <nav class="bf-pn2" aria-label={en ? 'Other issues' : '다른 호'}>
+          {prev ? <a href={hrefOf(prev, lang)} rel="prev">← {displayId(prev)}</a> : <span></span>}
+          <a href={`${pfx}/briefing/`}>{en ? 'All briefings' : '브리핑 목록'}</a>
+          {next ? <a href={hrefOf(next, lang)} rel="next">{displayId(next)} →</a> : <span></span>}
+        </nav>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

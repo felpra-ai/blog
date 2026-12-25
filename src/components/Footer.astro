@@ -1,0 +1,81 @@
+---
+// FELPRA 공통 하단 메뉴 — felpra.ai·api.felpra.ai 과 같은 4열(2026-10-15 통일, 사용자 요청).
+// 원본 = landing/index.html 의 oqz:chrome-footer. 언어는 경로로 정한다(종전 lang prop 은 일부 페이지가 넘기지 않았다).
+import { isEnPath } from './siteLang';
+
+export interface Props {
+  lang?: 'ko' | 'en';
+}
+const path = Astro.url.pathname;
+const isEn = isEnPath(path);
+const lang = isEn ? 'en' : 'ko';
+const q = `?lang=${lang}`;
+const pfx = isEn ? '/en' : '';
+
+const cols = [
+  {
+    h: isEn ? 'Product' : '제품',
+    links: [
+      { href: `https://felpra.ai/${q}#connect`, label: isEn ? 'Connect via MCP' : 'MCP로 연결' },
+      { href: `https://felpra.ai/guide/${q}`, label: isEn ? 'Guide' : '이용 가이드' },
+      { href: `https://api.felpra.ai/pricing${q}`, label: isEn ? 'Pricing & limits' : '요금·호출 한도' },
+      { href: `https://api.felpra.ai/keys${q}`, label: isEn ? 'API keys' : 'API 키' },
+      { href: `https://felpra.ai/${q}#status`, label: isEn ? 'System status' : '시스템 상태' },
+    ],
+  },
+  {
+    h: isEn ? 'Evidence' : '근거',
+    links: [
+      { href: `${pfx}/methodology/`, label: isEn ? 'Methodology' : '방법론' },
+      { href: `${pfx}/corrections/`, label: isEn ? 'Corrections' : '정정 기록' },
+      { href: `${pfx}/anchors/`, label: isEn ? 'Ledger anchors' : '원장 앵커' },
+    ],
+  },
+  {
+    h: isEn ? 'Read & watch' : '읽기·보기',
+    links: [
+      { href: isEn ? '/en/' : '/', label: isEn ? 'Daily Reads' : '데일리 리포트' },
+      { href: isEn ? '/en/rss.xml' : '/rss.xml', label: 'RSS' },
+      { href: 'https://www.youtube.com/@FELPRA2026/live', label: isEn ? 'YouTube live ↗' : '유튜브 라이브 ↗', ext: true },
+    ],
+  },
+  {
+    h: isEn ? 'Developers & legal' : '개발자·약관',
+    links: [
+      { href: 'https://github.com/felpra-ai/felpra-trading-mcp', label: 'GitHub ↗', ext: true },
+      { href: 'https://pypi.org/project/felpra-trading-mcp/', label: 'PyPI ↗', ext: true },
+      { href: `https://felpra.ai/privacy${q}`, label: isEn ? 'Privacy' : '개인정보처리방침' },
+      { href: `https://felpra.ai/terms${q}`, label: isEn ? 'Terms' : '이용약관' },
+      { href: 'mailto:contact@felpra.ai', label: isEn ? 'Contact' : '문의' },
+    ],
+  },
+];
+const current = (href: string) => (href.startsWith('/') && href === path ? 'page' : undefined);
+---
+<nav class="blog-foot" aria-label={isEn ? 'Archive' : '보관'}>
+  <div class="container-wide">
+    <a href={`${pfx}/archive/`}>{isEn ? 'Archive: past market reads and spotlights' : '아카이브: 지난 시황, 스포트라이트'}</a>
+  </div>
+</nav>
+<footer class="oqz-footer">
+  <div class="oqz-footer-grid">
+    {cols.map((c) => (
+      <div>
+        <p class="oqz-footer-h">{c.h}</p>
+        <ul>
+          {c.links.map((l) => (
+            <li>
+              {l.ext
+                ? <a href={l.href} target="_blank" rel="noopener">{l.label}</a>
+                : <a href={l.href} aria-current={current(l.href)}>{l.label}</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="oqz-footer-disc">{isEn
+    ? 'Public beta operated by an individual. Not investment advice or a recommendation to buy or sell. Past results do not guarantee future outcomes.'
+    : '개인이 운영하는 공개 베타입니다. 투자 자문이 아니며 매수·매도를 권유하지 않습니다. 과거 성과는 미래 결과를 보장하지 않습니다.'}</p>
+  <p class="oqz-footer-copy">&copy; 2026 FELPRA. All rights reserved.</p>
+</footer>

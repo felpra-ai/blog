@@ -1,0 +1,56 @@
+---
+title: "2026-07-09 Crypto Market Read — Bengal"
+date: 2026-07-09T21:00:21+09:00
+description: "Crypto market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [crypto]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-07-09
+ogImage: /characters/crypto/06_neutral.png
+altUrl: /market/2026-07-09-crypto-close
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | stable |
+| Korea | neutral | stable |
+| US | neutral | improving |
+| Volatility | neutral | stable |
+| Bonds | neutral | stable |
+| Credit | neutral | stable |
+| FX | sideways_bullish | stable |
+| Liquidity | bearish | stable |
+| Commodities | neutral | stable |
+| Inflation | bearish | stable |
+
+**Sectors/baskets** — strong: gaming nft, defi, meme, layer1 · weak: — · dominance: btc_dominant
+
+## Desk panel
+- **Macro:** Volatility remains stable with a slight tilt towards bearish readings, while the bond market shows a balanced, stable posture. :macro:
+- **Credit:** Credit indicators read neutral, with a notable bearish leaning across the board, suggesting caution. :credit:
+- **FX:** Foreign exchange dynamics are positioned sideways-bullish, indicating a slight upward bias within a range. :fx:
+- **Liquidity:** Liquidity conditions are read as bearish, showing no bullish participation. :liquidity:
+- **Commodities:** Commodities are positioned neutral, with a majority leaning towards bullish sentiment. :commodities:
+- **Crypto:** The cryptocurrency space reads as neutral, with a slight bullish leaning observed. :crypto:
+- **Korea:** The Korean market reads as neutral, exhibiting a slight bearish bias. :korea:
+- **US:** The US market reads as neutral, showing an improving trend profile. :us:
+- **strong:** The strong basket components, including gaming_nft, defi, meme, and layer1, suggest continued relative strength. :strong:
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** The market structure presents mixed signals; while US sentiment shows improvement and crypto remains stable, the bearish reading in liquidity and inflation warrants attention. The overall picture suggests caution, balancing sector strength against macro headwinds. <img class="emoji-char" src="/characters/orchestrator/06_neutral.png" alt="Beom" />
+
+---
+
+_As of 2026-07-09 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

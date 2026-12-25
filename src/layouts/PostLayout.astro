@@ -1,0 +1,116 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import TagList from '../components/TagList.astro';
+import ArchiveNotice from '../components/ArchiveNotice.astro';
+import { isArchived } from '../lib/archive';
+
+export interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  category: 'market' | 'spotlight' | 'anchors';
+  markets?: string[];
+  tags?: string[];
+  lang?: 'ko' | 'en';
+  ogImage?: string;
+  altUrl?: string;
+  altLang?: 'ko' | 'en';
+  /** correction/update timestamp — rendered as JSON-LD dateModified + visible label */
+  updated?: Date;
+}
+
+const { title, description, date, category, markets = [], tags = [], lang = 'ko', ogImage, altUrl, altLang, updated } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const iso = date.toISOString();
+const dateLabel = date.toISOString().slice(0, 10);
+const updatedIso = updated ? updated.toISOString() : null;
+const updatedLabel = updated ? updated.toISOString().slice(0, 10) : null;
+
+// hreflang pairing — let AI/search engines see the KO↔EN versions of this post.
+// 과거 글 frontmatter altUrl 은 슬래시 없음 — trailingSlash always 체계에 맞게 정규화(301 방지).
+const altClaim = altUrl ? (altUrl.endsWith('/') ? altUrl : altUrl + '/') : null;
+// 쌍 글이 실제로 빌드되는지 확인한다(2026-11-19). 한쪽 언어만 발행된 날
+// 토글·hreflang 이 404 를 가리키지 않게 — 없으면 쌍 없음으로 보고 상단 토글은 그 언어 목록으로 간다.
+const COLS = ['market', 'spotlight'];
+let altNorm = altClaim;
+if (altClaim && COLS.includes(category)) {
+  const built = new Set((await getCollection(category as any, ({ data }: any) => !data.draft)).map((e: any) => `/${category}/${e.slug}/`));
+  if (!built.has(altClaim)) altNorm = null;
+}
+const altHref = altNorm ? new URL(altNorm, Astro.site).href : null;
+// x-default = EN (2026-07-23): 글로벌 AI/검색 독자층이 1순위 — 언어 미매칭 사용자에겐 영어판.
+const xDefault = lang === 'en' ? canonical : altHref;
+const toggleLabel = altLang === 'en' ? 'EN' : '한국어';
+
+// JSON-LD in initial HTML — what AI crawlers actually read.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: iso,
+  ...(updatedIso ? { dateModified: updatedIso } : {}),
+  inLanguage: lang,
+  url: canonical,
+  author: { '@type': 'Organization', name: 'FELPRA', url: 'https://felpra.ai' },
+  publisher: { '@type': 'Organization', name: 'FELPRA', url: 'https://felpra.ai' },
+  keywords: [category, ...markets, ...tags].join(', '),
+};
+---
+<BaseLayout title={`${title} — FELPRA`} description={description} lang={lang} ogImage={ogImage} altPath={altNorm}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  {altHref && <link rel="alternate" hreflang={lang} href={canonical} slot="head" />}
+  {altHref && <link rel="alternate" hreflang={altLang} href={altHref} slot="head" />}
+  {altHref && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} slot="head" />}
+
+  <article class="container post">
+    {isArchived(category) && <ArchiveNotice lang={lang} />}
+    <a href={lang === 'en' ? `/en/${category}/` : `/${category}/`} class="eyebrow back">&larr; {category}</a>
+    <h1>{title}</h1>
+    <div class="meta">
+      <time datetime={iso}>{dateLabel}</time>
+      {updatedIso && <a class="updated" href={lang === 'en' ? '/en/corrections/' : '/corrections/'} title={updatedIso}>{lang === 'en' ? 'corrected' : '정정'} <time datetime={updatedIso}>{updatedLabel}</time></a>}
+      <TagList markets={markets} tags={tags} />
+      {altHref && <a class="lang-toggle" href={altNorm} hreflang={altLang}>{toggleLabel}</a>}
+    </div>
+    <div class="prose">
+      <slot />
+    </div>
+    <!-- 면책은 본문 말미 표준 블록 1회 + 사이트 푸터로 통일 (§4-4 중복 제거) -->
+  </article>
+</BaseLayout>
+
+<style>
+  .post { padding: 56px 24px 80px; }
+  .back { display:inline-block; margin-bottom: 20px; opacity:.8; }
+  h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 14px; }
+  .meta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:13px; color: var(--text-muted); margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .updated { font-size:11px; padding:2px 9px; border:1px solid color-mix(in srgb, var(--amber) 45%, transparent); border-radius:999px; color: var(--amber); letter-spacing:.3px; }
+  .lang-toggle { margin-left:auto; border:1px solid var(--border); border-radius: 999px; padding: 3px 11px; font-size:12px; letter-spacing:.5px; color: var(--text-muted); transition: color .2s, border-color .2s; }
+  .lang-toggle:hover { color: var(--amber); border-color: var(--amber); }
+  .prose :global(p) { margin: 0 0 18px; }
+  /* inline character emoticons — emoji-sized, scattered through the body */
+  .prose :global(img.emoji-char) { height: 1.7em; width: auto; display: inline-block; vertical-align: -0.45em; margin: 0 0.12em; }
+  .prose :global(h2) { font-size: 22px; font-weight: 600; margin: 36px 0 14px; color: var(--text); }
+  .prose :global(h3) { font-size: 18px; font-weight: 600; margin: 28px 0 12px; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 18px 22px; }
+  .prose :global(li) { margin: 6px 0; }
+  .prose :global(code) { font-family: var(--font-mono); font-size: .92em; background: var(--panel-bg); padding: 2px 6px; border-radius: 4px; }
+  .prose :global(pre) { background: var(--panel-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; overflow-x: auto; margin: 0 0 18px; }
+  .prose :global(a) { color: var(--amber); text-decoration: underline; text-underline-offset: 2px; }
+  .prose :global(blockquote) { border-left: 3px solid var(--amber); padding-left: 16px; color: var(--text-muted); margin: 0 0 18px; }
+  .prose :global(table) { width:100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14px; }
+  @media (max-width:640px) { .prose :global(table) { display:block; overflow-x:auto; } }   /* 넓은 표는 페이지가 아니라 표 안에서 넘긴다 */
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  /* 제목줄(헤더) 강조 — 모든 표 공통 */
+  .prose :global(thead th) { background: var(--panel-bg); color: var(--text); font-weight: 600; }
+  /* 넓은 종목 표 — 가로 스크롤 + 오름/내림 색 구분 */
+  .prose :global(table.trades) { display:block; overflow-x:auto; white-space:nowrap; font-size:13px; }
+  .prose :global(table.trades tr.t-win) { background: rgba(63,185,80,.07); }
+  .prose :global(table.trades tr.t-loss) { background: rgba(248,81,73,.07); }
+  .prose :global(table.trades tr.t-win td.res), .prose :global(table.trades tr.t-win td.pnl) { color:var(--green); font-weight:600; }
+  .prose :global(table.trades tr.t-loss td.res), .prose :global(table.trades tr.t-loss td.pnl) { color:var(--red); font-weight:600; }
+  .disclaimer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; line-height: 1.7; }
+</style>

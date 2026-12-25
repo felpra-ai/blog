@@ -1,0 +1,60 @@
+---
+title: "2026-08-31 Crypto Market Read — Bengal"
+date: 2026-08-31T21:00:19+09:00
+description: "Crypto market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [crypto]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-08-31
+ogImage: /characters/crypto/12_relieved.png
+altUrl: /market/2026-08-31-crypto-close/
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | improving |
+| Korea | neutral | deteriorating |
+| US | neutral | deteriorating |
+| Volatility | sideways_bearish | stable |
+| Bonds | neutral | stable |
+| Credit | sideways_bullish | stable |
+| FX | neutral | stable |
+| Liquidity | bullish | stable |
+| Commodities | sideways_bullish | stable |
+| Inflation | neutral | stable |
+
+**Sectors/baskets** — strong: exchange, oracle infra · weak: — · dominance: btc_dominant
+
+### This week's calendar
+
+- 🔴 09-03 19:00 KST — OPEC+ Meeting
+- 🔴 09-04 21:30 KST — US Nonfarm Payrolls
+- 🟡 09-01 23:00 KST — ISM Manufacturing PMI
+
+_Public calendar sources (BLS, Fed, exchanges via yfinance) — schedule, not a signal._
+
+## Desk panel
+- **Macro:** Volatility remains in a bearish bias, while Credit strength is fully bullish, suggesting underlying support despite caution. :macro:
+- **Korea:** The Korean market shows signs of weakening momentum, with bullish sentiment struggling against bearish readings. :korea:
+- **US:** The US market exhibits a deteriorating trend, with bearish readings outweighing bullish indicators. :us:
+- **Crypto:** Cryptocurrency maintains a neutral stance overall, though the trend shows improvement momentum. :crypto:
+- **Sector:** Infrastructure and exchange sectors show relative strength, while Bitcoin maintains clear dominance across the asset class. :sector:
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** Macro indicators point to underlying structural support, particularly in credit, contrasting with deteriorating trends observed in both the US and Korean equity spaces. The liquidity environment reads bullish, which provides a backdrop of available capital, even as volatility remains cautious. On balance, the market structure suggests a period of consolidation where sector strength, particularly in infrastructure, is notable against broader market weakness. <img class="emoji-char" src="/characters/orchestrator/12_relieved.png" alt="Beom" />
+
+---
+
+_As of 2026-08-31 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)

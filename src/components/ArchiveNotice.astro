@@ -1,0 +1,13 @@
+---
+// 보관 안내 — 보관 글 맨 위와 보관 목록에 붙는다. 글 본문은 건드리지 않는다.
+import { endedOn, notice } from '../lib/archive';
+import type { Lang } from '../lib/briefing';
+export interface Props { lang: Lang; list?: boolean }
+const { lang, list = false } = Astro.props;
+const en = lang === 'en';
+const [a, link, b] = notice(lang);
+const text = list
+  ? (en ? `Archived list. This format ended on ${endedOn()}. For current analysis, see the ` : `보관 목록입니다. 이 형식의 발행은 ${endedOn()}에 끝났습니다. 최신 분석은 `)
+  : a;
+---
+<p class="bf-old" role="note" data-archive-notice>{text}<a href={en ? '/en/' : '/'}>{link}</a>{b}</p>

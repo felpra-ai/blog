@@ -1,0 +1,58 @@
+---
+title: "2026-07-11 US Market Read — Maine"
+date: 2026-07-11T07:00:21+09:00
+description: "US market read: neutral regime · macro backdrop & cross-market (FELPRA research)"
+category: market
+markets: [us]
+tags: [regime, close]
+lang: en
+draft: false
+data_as_of: 2026-07-11
+ogImage: /characters/us/12_relieved.png
+altUrl: /market/2026-07-11-us-close
+altLang: ko
+---
+
+### Regime at a glance
+
+| Area | Regime | Trend |
+|---|---|---|
+| Crypto | neutral | stable |
+| Korea | neutral | stable |
+| US | neutral | improving |
+| Volatility | bearish | stable |
+| Bonds | neutral | stable |
+| Credit | neutral | stable |
+| FX | bullish | stable |
+| Liquidity | bearish | stable |
+| Commodities | bullish | stable |
+| Inflation | extreme_bullish | stable |
+
+**Sectors/baskets** — strong: Real Estate, Healthcare, Financial Services · weak: Technology
+
+## Desk panel
+- **Macro:** Volatility remains elevated with a clear bearish bias, while the underlying trend structure across major asset classes shows stability. :macro:
+- **Bonds:** The bond market exhibits a neutral stance, with equal measured support across bullish and bearish indicators. :bonds:
+- **Credit:** Credit conditions read neutral overall, though the weight of bearish indicators suggests caution within the structure. :credit:
+- **FX:** Foreign exchange movements show a distinct bullish lean, suggesting upward pressure across the measured spectrum. :fx:
+- **Liquidity:** Liquidity indicators are predominantly bearish, pointing toward tightening conditions across the board. :liquidity:
+- **Commodities:** Commodities display a notable bullish tilt, indicating positive momentum in the underlying commodity structures. :commodities:
+- **Inflation:** Inflation readings are strongly bullish, despite a significant portion of the data registering bearish signals. :inflation:
+- **Crypto:** Cryptocurrency activity reads neutral, maintaining a balanced distribution between bullish and bearish readings. :crypto:
+- **Korea:** The Korean market shows a neutral reading, with bullish and bearish indicators holding relatively close parity. :korea:
+- **US:** US equities are reading neutral, though the underlying momentum suggests an improving trend structure. :us:
+- **Sectors:** Real Estate, Healthcare, and Financial Services are showing strength, while Technology sectors appear comparatively weaker. :sectors:
+
+## Cross-market & Beom's verdict
+**Beom(Chair):** The market presents a mixed picture: strong commodity and inflation readings contrast with bearish liquidity and elevated volatility. US equities show signs of improvement, yet the overall tape suggests a cautious, range-seeking environment despite sector strength. <img class="emoji-char" src="/characters/orchestrator/12_relieved.png" alt="Beom" />
+
+---
+
+_As of 2026-07-11 (KST)._
+
+> **Disclaimer:** FELPRA figures are **paper-trading** research, **not investment advice**. Past simulated performance does not predict future real-money results.
+
+**Three ways to see FELPRA** — this post is the *synthesis* layer:
+- **Live** — [dashboard stream](https://www.youtube.com/channel/UCZq7DKom3fuxpMPUUjRhMmA/live) (the system's screen, 24/7)
+- **Synthesis** — [blog.felpra.ai](https://blog.felpra.ai) (the daily briefing)
+- **Query** — [FELPRA MCP](https://github.com/felpra-ai/felpra-trading-mcp) (connect an AI to live data)
