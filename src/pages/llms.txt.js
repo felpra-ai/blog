@@ -35,7 +35,7 @@ ${latest.join('\n')}
 
 - [Briefings](${SITE}/en/briefing/): every issue. Korean: ${SITE}/briefing/
 - [Checks](${SITE}/en/checks/): every hypothesis registered in a briefing or posted on Threads, with its result (${pending} pending now). Korean: ${SITE}/checks/
-- [Methodology](${SITE}/en/methodology/): how values are filled in, the five labels, how hypotheses are settled, how signal reliability is graded. Korean: ${SITE}/methodology/
+- [Methodology](${SITE}/en/methodology/): how values are filled in, the five labels, how hypotheses are settled, what to keep in mind when reading. Korean: ${SITE}/methodology/
 - [Archive](${SITE}/en/archive/): earlier formats, ended on ${endedOn()}. Korean: ${SITE}/archive/
 - [About](${SITE}/en/about/): schedule, checking, how to cite. Korean: ${SITE}/about/
 - [Where to start](https://felpra.ai/start/?lang=en): the four FELPRA channels (live stream on YouTube, short posts on Threads, these briefings, comics on Instagram) and what each is for. Korean: https://felpra.ai/start/
@@ -55,7 +55,8 @@ Settling hypotheses (${SITE}/en/methodology/#briefing-checks):
 - Each hypothesis has an ID shared with our Threads posts (HYP-<YYYYMMDD>-<market>-<topic>). Wording, check time and conditions are fixed at registration. Code decides the result, not a language model.
 - Results: pending, supported, partly supported, refuted, unconfirmed, withdrawn. The first issue holding data from after the check time carries the result, once.
 - Results may differ from the grading in the FELPRA prediction ledger. There is no combined success rate; do not compute one and attribute it to FELPRA.
-- Signal reliability is a grade per market (high, normal, caution) with a reason. It describes how past signals held up, not a probability.
+- Bullish, neutral and bearish describe the current state. They are not forecasts, and each issue says how past states did as directions against a simple benchmark.
+- Issues up to 1226-PM (December 26, 2026) also carry a "signal reliability" grade per market (high, normal, caution). It sums up that same check. It is not a probability and does not rate the briefing or its figures.
 
 ## How to cite
 

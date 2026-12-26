@@ -32,14 +32,10 @@ const en = lang === 'en';
       <li>A state that already matches the hypothesis is not registered, since being right would mean nothing. One that is still pending is carried over rather than registered again.</li>
     </ul>
     <p>Code decides the results, not a language model. If a result turns out to be wrong, a new record replaces it and the old one stays visible. Results follow the briefing’s own rules and may differ from the grading in the prediction ledger. We do not publish a combined success rate, and one result does not prove or discard a hypothesis. All results are on the <a href="/en/checks/">Checks</a> page.</p>
-    <h3 id="briefing-trust">Signal reliability</h3>
-    <p>Each market gets one of three grades, with a short reason.</p>
-    <ul>
-      <li><strong>High</strong>: in past checks, the direction read from current states held up better than a simple benchmark.</li>
-      <li><strong>Normal</strong>: it did about as well as the benchmark.</li>
-      <li><strong>Caution</strong>: it did worse than the benchmark. Read the state as a description of now, not a direction to come.</li>
-    </ul>
-    <p>The grade drops one step when the day itself is unsteady: the session is still open, closing values are not all confirmed, trading was shortened, or a holiday follows. If the past checks are not sufficient to tell, no grade is given.</p>
+    <h3 id="briefing-trust">What to keep in mind</h3>
+    <p>Bullish, neutral and bearish describe the state at the time we retrieved it. They are not forecasts. Whether a state also points to what comes next is checked separately: we look at how often the direction read from past states held up afterwards, and compare that with a simple benchmark that always picks the most common outcome. Each issue states the result, whichever way it goes. Anything about the future is written separately as a <a href="#briefing-checks">hypothesis</a>, and we check whether it held up.</p>
+    <p>Below that, each issue lists only the markets with something to watch that day: the session is still open, closing values are not all confirmed, trading was shortened, a holiday follows, or many names lack enough evidence for a trend reading.</p>
+    <p>Up to the afternoon issue of December 26, 2026, this section was a grade called “signal reliability”. The grade did not rate the briefing or its figures. It put the check above into one word: <strong>high</strong> if past states did better than the benchmark, <strong>normal</strong> if about the same, and <strong>caution</strong> if worse. It dropped one step when the day itself was unsteady.</p>
     <h3 id="briefing-limits">What is left out</h3>
     <ul>
       <li>Values from inside the engine, such as scores, weights, calculation intervals and coefficients, are not published, even after the fact. Where they matter, we put them into words such as “below the middle” or “mostly up”.</li>
@@ -76,14 +72,10 @@ const en = lang === 'en';
       <li>이미 예상과 같은 상태인 대상은 맞아도 의미가 없으므로 등록하지 않습니다. 같은 가설이 대기 중이면 새로 등록하지 않고 이어서 보여 줍니다.</li>
     </ul>
     <p>결과는 언어 모델이 아니라 코드가 정합니다. 판정이 잘못됐으면 새 기록으로 대체하고 이전 판정도 남깁니다. 브리핑의 점검 규칙에 따른 결과이므로 예측 원장의 판정과 다를 수 있습니다. 합산한 비율은 내지 않으며, 한 번의 결과로 가설이 증명되거나 폐기되지는 않습니다. 결과는 모두 <a href="/checks/">점검 기록</a>에 있습니다.</p>
-    <h3 id="briefing-trust">신호 신뢰도</h3>
-    <p>시장마다 세 등급 가운데 하나를 짧은 이유와 함께 적습니다.</p>
-    <ul>
-      <li><strong>높음</strong>: 지금 상태로 본 방향이 과거 점검에서 단순한 기준보다 잘 맞았습니다.</li>
-      <li><strong>보통</strong>: 단순한 기준과 비슷했습니다.</li>
-      <li><strong>주의</strong>: 단순한 기준보다 덜 맞았습니다. 앞날의 방향이 아니라 지금 상태로만 읽어 주세요.</li>
-    </ul>
-    <p>그날 사정이 고르지 않으면 한 단계 낮춥니다. 장중이거나, 마감 값이 아직 다 확정되지 않았거나, 단축장이거나, 휴장을 앞둔 날이 그렇습니다. 과거 점검이 모자라 판단할 수 없으면 등급을 매기지 않습니다.</p>
+    <h3 id="briefing-trust">읽을 때 살필 점</h3>
+    <p>강세·중립·약세는 조회한 때의 상태를 적은 말이며 전망이 아닙니다. 이 상태가 앞날의 방향까지 알려 주는지는 따로 점검합니다. 과거의 상태에서 읽은 방향이 그 뒤에 얼마나 맞았는지를, 가장 흔했던 결과를 늘 똑같이 고르는 단순한 기준과 견줍니다. 결과는 어느 쪽이든 글에 그대로 적습니다. 앞날에 대한 말은 <a href="#briefing-checks">가설</a>로 따로 적고, 맞았는지 확인합니다.</p>
+    <p>그 아래에는 그날 살필 사정이 있는 시장만 적습니다. 장중이거나, 마감 값이 아직 다 확정되지 않았거나, 단축장이거나, 휴장을 앞둔 날이거나, 추세를 읽을 근거가 모자란 종목이 많을 때입니다.</p>
+    <p>2026년 12월 26일 오후 호까지는 이 자리에 ‘신호 신뢰도’라는 등급을 실었습니다. 브리핑의 글이나 수치에 매긴 등급이 아니라, 위의 점검에서 단순한 기준보다 잘 맞았으면 <strong>높음</strong>, 비슷했으면 <strong>보통</strong>, 덜 맞았으면 <strong>주의</strong>로 옮긴 것입니다. 그날 사정이 고르지 않으면 한 단계 낮췄습니다.</p>
     <h3 id="briefing-limits">싣지 않는 것</h3>
     <ul>
       <li>점수, 가중치, 계산 주기, 계수 같은 엔진 내부 값은 시간이 지난 뒤에도 싣지 않습니다. 필요한 곳에는 ‘중간 아래’, ‘상승 우세’처럼 말로 옮겨 적습니다.</li>

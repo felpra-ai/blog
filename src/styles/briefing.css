@@ -66,6 +66,7 @@
 .bf-ids{display:flex;flex-wrap:wrap;gap:6px 36px;align-items:center;margin-top:36px;padding-top:18px;border-top:1px solid var(--hero-line);font-size:14px;color:var(--hero-sub)}
 .bf-ids a{color:#fff;text-decoration-color:rgba(255,255,255,.45)!important}
 .bf .bf-ids .bf-note,.bf-pg .bf-ids .bf-note{flex-basis:100%;margin:0}
+.bf-read{color:#fff}.bf-read a{font-size:13px}
 .bf-trust{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:32px;text-decoration:none!important}
 .bf-trust > span:first-child{color:var(--hero-sub)}
 .bf-fix{border-bottom:1px solid var(--border);background:var(--card-bg)}
@@ -94,7 +95,7 @@
 .bf td b,.bf-pg td b{font-weight:600}
 .bf td small,.bf-pg td small{display:block}
 .bf .bf-ev td:first-child{white-space:normal;min-width:14em}
-.bf p + table{margin-top:24px}
+.bf p + table,.bf p + .bf-lnk{margin-top:24px}
 .bf tr.passed td{color:var(--text-muted)}
 .bf-cal{border-top:1px solid var(--text)}
 .bf-cal td:first-child{width:15em;font-variant-numeric:tabular-nums}
@@ -162,7 +163,7 @@
 .bf-st.pending{font-weight:500;color:var(--text-muted)}
 .bf-st.withdrawn{color:var(--text-muted);text-decoration:line-through}.bf-st.withdrawn::before{display:none}
 
-/* 신호 신뢰도 등급 — 세 칸 눈금 + 글자 */
+/* 신호 신뢰도 등급(2026-12-26 오후 호까지) — 세 칸 눈금 + 글자 */
 .bf-gr{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
 .bf-gr i{display:inline-flex;gap:2px}
 .bf-gr u{width:9px;height:4px;background:var(--mid)}
@@ -285,7 +286,7 @@
 
 @media print{
   .oqz-header,.blog-subnav,.blog-foot,.oqz-footer,.bf-go,#onward{display:none}
-  .bf-top{background:none;color:inherit}.bf-hero p,.bf-hero p b,.bf-mast,.bf-mast b,.bf-pg .bf-mast h1,.bf-pg .bf-when,.bf-when b,.bf-when .bf-mark,.bf-new .bf-tg,.bf-ids,.bf-ids a,.bf-top .bf-gr,.bf-hero .bf-tg,.bf-hero .bf-pn,.bf-one,.bf-trust > span:first-child{color:inherit}
+  .bf-top{background:none;color:inherit}.bf-hero p,.bf-hero p b,.bf-mast,.bf-mast b,.bf-pg .bf-mast h1,.bf-pg .bf-when,.bf-when b,.bf-when .bf-mark,.bf-new .bf-tg,.bf-ids,.bf-ids a,.bf-read,.bf-top .bf-gr,.bf-hero .bf-tg,.bf-hero .bf-pn,.bf-one,.bf-trust > span:first-child{color:inherit}
   .bf-top .bf-gr u{background:#c4c4c4}.bf-top .bf-gr.high u,.bf-top .bf-gr.normal u:nth-child(-n+2),.bf-top .bf-gr.caution u:first-child{background:#222}.bf-gr,.bf-bars,.bf-mac{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .bf-sh{position:static}.bf-bars li,.bf-claims tr,.bf-mr{break-inside:avoid}
 }

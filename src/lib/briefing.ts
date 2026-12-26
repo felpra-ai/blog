@@ -22,6 +22,8 @@ export interface IndexIssue { issue: string; display_id: string; revision: numbe
 export interface Skipped { issue: string; display_id: string; code: string; reason: Text; date: Text; at: string }
 export interface Index { updated_at: string; issues: IndexIssue[]; skipped: Skipped[]; claims: IndexClaim[]; threads: IndexResult[] }
 export interface Bar { fact: string; label: Text; way: 'up' | 'down'; width: number }
+/** 읽을 때 살필 점 — 2026-12-27 오전 호부터. 그 앞의 호에는 대신 신뢰도 등급(Trust)이 있다. */
+export interface Care { head: Text; text: Text; rows: { market: string; label: Text; text: Text }[] }
 export interface Trust { market: string; label: Text; level: 'high' | 'normal' | 'caution' | 'none'; grade: Text; why: Text }
 export interface Brief extends IndexIssue { digest: string; hyp: string | null; headline: Text; paragraphs: Paragraph[]; slots: Record<string, Text>; results: Result[]; claims: Claim[]; waiting: Claim[]; view: any; corrections: Correction[]; disclaimer: Text }
 
@@ -134,8 +136,12 @@ export const ONE_CASE: Text = {
   ko: '한 번의 결과는 사례 하나이며 가설을 증명하거나 폐기하지 않습니다.',
   en: 'One result is a single case. It does not prove or discard the hypothesis.',
 };
-export const PAIR_NOTE: Text = {
+/** Threads 와 브리핑이 어떻게 다른지 한 줄. 신뢰도 등급을 싣던 호에는 그때의 문장을 그대로 둔다. */
+export const pairNote = (b: Brief): Text => b.view.trust ? {
   ko: 'Threads는 지금 움직이는 것을 짧게 전하고, 이 브리핑은 신호를 얼마나 믿을지와 가설이 맞았는지까지 다룹니다.',
   en: 'Our Threads posts cover what is moving now. This briefing adds how far to trust the signals and whether earlier hypotheses held up.',
+} : {
+  ko: 'Threads는 지금 움직이는 것을 짧게 전하고, 이 브리핑은 그 근거와 가설이 맞았는지까지 다룹니다.',
+  en: 'Our Threads posts cover what is moving now. This briefing adds the evidence behind it and whether earlier hypotheses held up.',
 };
 export const THREADS_HOME = 'https://www.threads.com/@felpra.ai';

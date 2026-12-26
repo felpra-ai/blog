@@ -1,0 +1,12 @@
+---
+// 읽을 때 살필 점 — 강세·중립·약세를 어떻게 읽을지와, 그날 살필 사정이 있는 시장. 문장은 발행기가 쓴 그대로다.
+// 등급은 매기지 않는다. 등급을 싣던 2026-12-26 오후 호까지는 Trust.astro 와 TrustTable.astro 가 그린다.
+import { type Brief, type Care, type Lang } from '../../lib/briefing';
+export interface Props { b: Brief; lang: Lang }
+const { b, lang } = Astro.props;
+const en = lang === 'en';
+const c = b.view.care as Care;
+---
+<h3 id="care">{en ? 'What to keep in mind' : '읽을 때 살필 점'}</h3>
+<p>{c.head[lang]} {c.text[lang]} <a class="bf-nw" href={`${en ? '/en' : ''}/methodology/#briefing-trust`}>{en ? 'How past checks work' : '과거 점검을 하는 법'}</a></p>
+{c.rows.length > 0 && <dl class="bf-lnk">{c.rows.map((r) => <div><dt>{r.label[lang]}</dt><dd>{r.text[lang]}</dd></div>)}</dl>}

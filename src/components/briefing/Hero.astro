@@ -1,12 +1,12 @@
 ---
-// ① 상단 요약 — 호수와 시각, 제목, 핵심 문단과 등락 막대, 신호 신뢰도와 공통 가설 ID. 첫 화면의 최신 호는 Latest.astro.
+// ① 상단 요약 — 호수와 시각, 제목, 핵심 문단과 등락 막대, 읽는 법 한 줄과 공통 가설 ID. 첫 화면의 최신 호는 Latest.astro.
 import Headline from './Headline.astro';
 import Para from './Para.astro';
 import Tag from './Tag.astro';
 import Moves from './Moves.astro';
 import Trust from './Trust.astro';
 import Hyp from './Hyp.astro';
-import { PAIR_NOTE, THREADS_HOME, hrefOf, kst, type Brief, type Lang } from '../../lib/briefing';
+import { THREADS_HOME, pairNote, hrefOf, kst, type Brief, type Lang } from '../../lib/briefing';
 export interface Props { b: Brief; lang: Lang }
 const { b, lang } = Astro.props;
 const en = lang === 'en';
@@ -34,9 +34,9 @@ const main = [...b.claims, ...b.waiting].find((c) => c.hyp === b.hyp);
         <Moves b={b} lang={lang} />
       </div>
       <div class="bf-ids">
-        <Trust b={b} lang={lang} />
+        {b.view.trust ? <Trust b={b} lang={lang} /> : <span class="bf-read">{b.view.care.head[lang]} <a class="bf-nw" href="#care">{en ? 'What to keep in mind' : '읽을 때 살필 점'}</a></span>}
         {main && <span>{en ? 'Hypothesis ID' : '공통 가설 ID'} <Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={main.issue === b.issue} /></span>}
-        <p class="bf-note">{PAIR_NOTE[lang]} <a href={THREADS_HOME} rel="noopener">Threads @felpra.ai</a></p>
+        <p class="bf-note">{pairNote(b)[lang]} <a href={THREADS_HOME} rel="noopener">Threads @felpra.ai</a></p>
       </div>
     </div>
   </div>
