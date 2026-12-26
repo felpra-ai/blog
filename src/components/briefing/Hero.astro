@@ -1,5 +1,5 @@
 ---
-// ① 상단 요약 — 호수와 시각, 제목, 핵심 문단과 등락 막대, 신호 신뢰도와 공통 가설 ID. 글과 메인이 함께 쓴다.
+// ① 상단 요약 — 호수와 시각, 제목, 핵심 문단과 등락 막대, 신호 신뢰도와 공통 가설 ID. 첫 화면의 최신 호는 Latest.astro.
 import Headline from './Headline.astro';
 import Para from './Para.astro';
 import Tag from './Tag.astro';
@@ -7,8 +7,8 @@ import Moves from './Moves.astro';
 import Trust from './Trust.astro';
 import Hyp from './Hyp.astro';
 import { PAIR_NOTE, THREADS_HOME, hrefOf, kst, type Brief, type Lang } from '../../lib/briefing';
-export interface Props { b: Brief; lang: Lang; home?: boolean }
-const { b, lang, home = false } = Astro.props;
+export interface Props { b: Brief; lang: Lang }
+const { b, lang } = Astro.props;
 const en = lang === 'en';
 const lead = b.paragraphs.filter((p) => p.section === 'lead');
 const compact = b.edition === 'compact';
@@ -19,24 +19,23 @@ const main = [...b.claims, ...b.waiting].find((c) => c.hyp === b.hyp);
     <div class="bf-mast">
       <b>{en ? 'FELPRA Daily Briefing' : 'FELPRA 데일리 브리핑'} {b.display_id}</b>
       <span>{b.when.date[lang]} · <time datetime={kst(b.published_at)}>{b.when.published[lang]}</time> {en ? 'published' : '발행'}</span>
-      {!home && <a href={hrefOf(b.issue, en ? 'ko' : 'en')} hreflang={en ? 'ko' : 'en'} lang={en ? 'ko' : 'en'}>{en ? '한국어' : 'English'}</a>}
+      <a href={hrefOf(b.issue, en ? 'ko' : 'en')} hreflang={en ? 'ko' : 'en'} lang={en ? 'ko' : 'en'}>{en ? '한국어' : 'English'}</a>
     </div>
     {b.sample && <p class="bf-sample" role="note">{en ? 'Sample issue. Made to check the layout; it was not published and some values are made up.' : '견본입니다. 화면을 확인하려고 만든 자료로, 실제로 발행한 호가 아니며 일부 값은 지어낸 것입니다.'}</p>}
     {b.late && <p class="bf-late" role="note">{b.late[lang]}</p>}
     <div class="bf-hero">
       <Tag kind={compact ? 'observation' : 'interpretation'} lang={lang} />
-      <h1>{home ? <a href={hrefOf(b.issue, lang)}><Headline b={b} t={b.headline} lang={lang} /></a> : <Headline b={b} t={b.headline} lang={lang} />}</h1>
+      <h1><Headline b={b} t={b.headline} lang={lang} /></h1>
       <div class="bf-lead">
         <div class="bf-keys">
           {lead.map((p) => <Para b={b} p={p} lang={lang} lead={!compact} />)}
           {compact && <p class="bf-note">{en ? 'Short edition: the written analysis did not pass its checks, so this issue carries observations only.' : '축약판입니다. 분석 문장이 검증을 통과하지 못해 관측값만 싣습니다.'}</p>}
-          {home && <p class="bf-go"><a class="solid" href={hrefOf(b.issue, lang)}>{en ? 'Read the full briefing' : '전문 보기'}</a></p>}
         </div>
         <Moves b={b} lang={lang} />
       </div>
       <div class="bf-ids">
-        {!home && <Trust b={b} lang={lang} />}
-        {main && <span>{en ? 'Hypothesis ID' : '공통 가설 ID'} <Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={!home && main.issue === b.issue} /></span>}
+        <Trust b={b} lang={lang} />
+        {main && <span>{en ? 'Hypothesis ID' : '공통 가설 ID'} <Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={main.issue === b.issue} /></span>}
         <p class="bf-note">{PAIR_NOTE[lang]} <a href={THREADS_HOME} rel="noopener">Threads @felpra.ai</a></p>
       </div>
     </div>

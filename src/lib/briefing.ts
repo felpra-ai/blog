@@ -57,6 +57,12 @@ export const allResults = (): IndexResult[] => { const x = index(); return [...x
 export const slugOf = (issue: string, lang: Lang) => issue.toLowerCase() + (lang === 'en' ? '-en' : '');
 export const hrefOf = (issue: string, lang: Lang) => `/briefing/${slugOf(issue, lang)}/`;
 export const displayId = (issue: string) => issue.slice(5).replace('-', '');            // 2026-12-23-AM → 1223-AM
+/** 목록의 날짜와 달 — 호 이름(2026-12-23-AM)에서 만든다. 해는 달 제목에만 적는다. */
+const dayText = (issue: string, lang: Lang, o: Intl.DateTimeFormatOptions) => new Date(`${issue.slice(0, 10)}T00:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'ko-KR', { ...o, timeZone: 'UTC' });
+export const dayOf = (issue: string, lang: Lang) => dayText(issue, lang, { month: lang === 'en' ? 'short' : 'long', day: 'numeric', weekday: 'short' });
+export const monthOf = (issue: string, lang: Lang) => dayText(issue, lang, { year: 'numeric', month: 'long' });
+/** 문단의 첫 문장. 자리표시 안에는 마침표+공백이 없으므로 원문에서 자른다. */
+export const firstOf = (t: Text): Text => { const cut = (s: string) => s.split(/(?<=[.!?])\s/, 1)[0]; return { ko: cut(t.ko), en: cut(t.en) }; };
 export const anchorOf = (hyp: string) => hyp.toLowerCase();                              // HYP-20261224-KR-FLOW → 원래 호 안의 자리
 export const pageTitle = (b: IndexIssue, lang: Lang) => `FELPRA Daily Briefing ${b.display_id} | ${b.title[lang]}`;
 /** 발행 뒤 확인이 '이 페이지가 어느 자료로 만들어졌는지' 를 읽는 표시. */

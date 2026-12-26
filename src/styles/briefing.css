@@ -44,9 +44,19 @@
 .bf-hero{padding-top:52px}
 .bf-hero .bf-tg{color:var(--hero-sub)}
 .bf .bf-hero h1,.bf-pg .bf-hero h1{max-width:20em;font-size:clamp(28px,4.4vw,50px);line-height:1.34;letter-spacing:-.02em}
-.bf-hero h1 a{text-decoration:none!important}.bf-hero h1 a:hover{text-decoration:underline!important;text-decoration-thickness:1px!important}
 .bf-hero p{color:var(--hero-sub)}.bf-hero p b{color:#fff;font-weight:600}
 .bf-hero .bf-pn{color:var(--hero-sub)}
+/* 첫 화면의 최신 호 — 글의 머리보다 작게. 목록이 첫 화면 안에서 시작되어야 한다 */
+.bf-pg .bf-mast h1{margin-right:auto;font:600 14px/1.7 var(--font-sans);letter-spacing:0;color:#fff}
+.bf-new{padding-top:32px}.bf-new .bf-go{margin-bottom:0}
+.bf-pg .bf-when{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;max-width:none;margin:0 0 10px;font-size:14px;color:var(--hero-sub)}
+.bf-when b{font-weight:600;color:#fff}.bf-when .bf-mark{margin:0;padding:0 8px;border:1px solid rgba(255,255,255,.4);color:#fff}
+.bf-pg .bf-new h2{max-width:24em;margin-bottom:22px;font-size:clamp(25px,3.2vw,36px);line-height:1.4;letter-spacing:-.02em}
+.bf-pg .bf-new h2 a{text-decoration:none}.bf-pg .bf-new h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.bf-new .bf-tg{color:var(--hero-sub)}
+.bf-new ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:0 0 26px;padding:0}
+.bf-new li{padding-top:12px;border-top:1px solid var(--hero-line);font-size:16px;line-height:1.7}
+@media(max-width:820px){.bf-top .bf-w:has(.bf-new){padding-bottom:28px}.bf-top:has(.bf-new) + .bf-w > section:first-child{padding-top:30px}.bf-new{padding-top:18px}.bf-pg .bf-new h2{margin-bottom:16px}.bf-new ul{grid-template-columns:minmax(0,1fr);margin-bottom:18px}.bf-new li{padding:9px 0;font-size:15.5px;line-height:1.65}}
 .bf-lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 72px;align-items:start;margin-top:44px}
 .bf-keys > p{margin:0;padding:18px 0;border-top:1px solid var(--hero-line);font-size:15.5px}
 .bf-keys > p > b{display:block;margin-bottom:4px;font-size:17px;line-height:1.65}
@@ -249,14 +259,19 @@
 .bf-pg .bf-hd{padding:56px 0 40px;border:0}
 .bf-pg .bf-hd h1{font-size:clamp(28px,4vw,40px);line-height:1.35;margin-bottom:14px}
 .bf-pg .bf-hd p{margin-bottom:8px}
-.bf-issues{list-style:none;margin:0;padding:0;border-top:1px solid var(--text)}
-.bf-issues > li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--border)}
-.bf-issues .no{padding-top:3px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.bf-issues .no small{display:block;font-weight:400}
-.bf .bf-issues h3,.bf-pg .bf-issues h3{margin:0 0 4px;font-family:var(--font-serif);font-size:19px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
-.bf-pg .bf-issues h3 a{text-decoration:none}.bf-pg .bf-issues h3 a:hover{text-decoration:underline}
-.bf-pg .bf-issues p{margin:0;color:var(--text-muted);font-size:15px;max-width:50em}
-.bf-pg .bf-issues .off h3{font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--text-muted)}
-.bf-mark{display:inline-block;margin-left:10px;font:500 13px/1.6 var(--font-sans);letter-spacing:0;color:var(--text-muted);vertical-align:middle}
+/* 날짜마다 오전·오후 한 줄씩. 줄 전체가 링크다 */
+.bf-days,.bf-days ul{list-style:none;margin:0;padding:0}
+.bf-days{border-top:1px solid var(--text)}
+.bf-days > li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:0 20px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--border)}
+.bf-days time{font-size:14px;line-height:1.7;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.bf .bf-days a,.bf-pg .bf-days a,.bf-pg .bf-days .off{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:0 14px;align-items:baseline;max-width:none;min-height:44px;margin:0;padding:8px 0;text-decoration:none}
+.bf-days b{font-size:14px;font-weight:500;color:var(--text-muted)}
+.bf-days a > span{font-family:var(--font-serif);font-size:18px;font-weight:600;line-height:1.55;letter-spacing:-.01em}
+.bf-days a:hover > span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.bf-days .off > span{font-size:15px;line-height:1.7;color:var(--text-muted)}
+.bf-days + h2{margin-top:44px}
+.bf-pg .bf-all{margin:14px 0 0}.bf-all a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.bf-mark{display:inline-block;margin:0 6px 0 3px;font:500 13px/1.6 var(--font-sans);letter-spacing:0;color:var(--text-muted);vertical-align:middle}
 .bf-pick{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0 0 20px}
 .bf-pick label{display:grid;gap:4px;font-size:13px;color:var(--text-muted)}
 .bf-pick select{font:15px var(--font-sans);min-height:44px;padding:0 32px 0 12px;border:1px solid var(--mid);background:var(--bg);color:var(--text)}
@@ -266,11 +281,11 @@
 .bf-pg section > h2{margin-bottom:12px}
 .bf-old{margin:0 0 28px;padding:12px 16px;background:var(--pale);font-size:15px;line-height:1.7;color:var(--text)}
 .bf-old a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.bf-issues > li{grid-template-columns:minmax(0,1fr)}.bf-issues .no small{display:inline;margin-left:8px}.bf-mast b{flex-basis:100%}}
+@media(max-width:600px){.bf-days > li{grid-template-columns:minmax(0,1fr);padding:10px 0 6px}.bf-days time{font-size:13px}.bf-days a > span{font-size:17px}.bf-mast b{flex-basis:100%}}
 
 @media print{
   .oqz-header,.blog-subnav,.blog-foot,.oqz-footer,.bf-go,#onward{display:none}
-  .bf-top{background:none;color:inherit}.bf-hero p,.bf-hero p b,.bf-mast,.bf-mast b,.bf-ids,.bf-ids a,.bf-top .bf-gr,.bf-hero .bf-tg,.bf-hero .bf-pn,.bf-one,.bf-trust > span:first-child{color:inherit}
+  .bf-top{background:none;color:inherit}.bf-hero p,.bf-hero p b,.bf-mast,.bf-mast b,.bf-pg .bf-mast h1,.bf-pg .bf-when,.bf-when b,.bf-when .bf-mark,.bf-new .bf-tg,.bf-ids,.bf-ids a,.bf-top .bf-gr,.bf-hero .bf-tg,.bf-hero .bf-pn,.bf-one,.bf-trust > span:first-child{color:inherit}
   .bf-top .bf-gr u{background:#c4c4c4}.bf-top .bf-gr.high u,.bf-top .bf-gr.normal u:nth-child(-n+2),.bf-top .bf-gr.caution u:first-child{background:#222}.bf-gr,.bf-bars,.bf-mac{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .bf-sh{position:static}.bf-bars li,.bf-claims tr,.bf-mr{break-inside:avoid}
 }

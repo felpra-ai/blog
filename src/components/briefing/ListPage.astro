@@ -15,6 +15,6 @@ const T = en
 <BaseLayout title={`${T.t}${page.currentPage > 1 ? ` (${page.currentPage})` : ''} — FELPRA Daily Briefing`} description={T.d} lang={lang} altPath={altPathOf(Astro.url.pathname)} hreflang>
   <div class="bf-pg"><div class="bf-w">
     <section class="bf-hd"><h1>{T.t}</h1><p>{T.d}</p></section>
-    <section>{page.data.length ? <IssueList rows={page.data} lang={lang} /> : <p>{T.none}</p>}<Pager page={page} lang={lang} /></section>
+    <section>{page.data.length ? <IssueList rows={page.data} lang={lang} months /> : <p>{T.none}</p>}<Pager page={page} lang={lang} /></section>
   </div></div>
 </BaseLayout>

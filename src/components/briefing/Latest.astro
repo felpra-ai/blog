@@ -1,0 +1,25 @@
+---
+// 첫 화면 맨 위의 최신 호 — 날짜, 제목, 핵심 세 문장(핵심 문단마다 첫 문장), 읽기 단추. 등락과 가설은 글 안에서 본다.
+import Headline from './Headline.astro';
+import Marks from './Marks.astro';
+import Tag from './Tag.astro';
+import Txt from './Txt.astro';
+import { dayOf, firstOf, hrefOf, kst, type Brief, type Lang } from '../../lib/briefing';
+export interface Props { b: Brief; lang: Lang; title: string; when: string }
+const { b, lang, title, when } = Astro.props;
+const en = lang === 'en';
+const at = kst(b.published_at);
+const lead = b.paragraphs.filter((p) => p.section === 'lead').slice(0, 3);
+---
+<div class="bf-top">
+  <div class="bf-w">
+    <div class="bf-mast"><h1>{title}</h1><span>{when}</span></div>
+    <article class="bf-new">
+      <p class="bf-when"><b>{en ? 'Latest' : '최신 호'} {b.display_id}</b><span>{en && 'Published '}<time datetime={at}>{dayOf(at, lang)}{en && ','} {at.slice(11, 16)} KST</time>{!en && ' 발행'}</span><Marks r={b} lang={lang} /></p>
+      <h2><a href={hrefOf(b.issue, lang)}><Headline b={b} t={b.headline} lang={lang} /></a></h2>
+      <Tag kind={b.edition === 'compact' ? 'observation' : 'interpretation'} lang={lang} />
+      <ul>{lead.map((p) => <li><Txt b={b} t={firstOf(p)} lang={lang} /></li>)}</ul>
+      <p class="bf-go"><a class="solid" href={hrefOf(b.issue, lang)}>{en ? 'Read this briefing' : '이 브리핑 읽기'}</a></p>
+    </article>
+  </div>
+</div>

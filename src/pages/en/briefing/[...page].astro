@@ -4,7 +4,7 @@ import { index } from '../../../lib/briefing';
 
 export function getStaticPaths({ paginate }: { paginate: any }) {
   const { issues, skipped } = index();
-  return paginate([...issues, ...skipped].sort((a, b) => (a.issue < b.issue ? 1 : -1)), { pageSize: 40 });
+  return paginate([...issues, ...skipped].sort((a, b) => (a.issue < b.issue ? 1 : -1)), { pageSize: 60 });
 }
 const { page } = Astro.props;
 ---

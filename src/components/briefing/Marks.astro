@@ -1,0 +1,9 @@
+---
+// 호의 꼬리표 — 축약판, 정정됨, 늦게 냄, 견본. 첫 화면의 최신 호와 목록이 함께 쓴다.
+import type { IndexIssue, Lang } from '../../lib/briefing';
+export interface Props { r: IndexIssue; lang: Lang }
+const { r, lang } = Astro.props;
+const i = lang === 'en' ? 1 : 0;
+const marks = [r.edition === 'compact' && ['축약판', 'short edition'], r.revision > 1 && ['정정됨', 'corrected'], r.late && ['늦게 냄', 'published late'], r.sample && ['견본', 'sample']].filter(Boolean) as string[][];
+---
+{marks.map((m) => <span class="bf-mark">{m[i]}</span>)}

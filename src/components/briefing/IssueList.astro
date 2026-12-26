@@ -1,17 +1,30 @@
 ---
-// 브리핑 목록 한 묶음 — 발행하지 않은 호도 사유와 함께 같은 줄에 둔다.
-import { hrefOf, kst, type IndexIssue, type Lang, type Skipped } from '../../lib/briefing';
+// 브리핑 목록 — 날짜마다 오전·오후를 제목 한 줄씩. 발행하지 않은 호도 사유와 함께 같은 자리에 둔다. 첫 화면, 목록, 점검 기록이 함께 쓴다.
+import Marks from './Marks.astro';
+import { dayOf, displayId, hrefOf, monthOf, type IndexIssue, type Lang, type Skipped } from '../../lib/briefing';
 export type Row = IndexIssue | Skipped;
-export interface Props { rows: Row[]; lang: Lang; summary?: boolean }
-const { rows, lang, summary = true } = Astro.props;
+export interface Props { rows: Row[]; lang: Lang; months?: boolean }
+const { rows, lang, months = false } = Astro.props;      // months = 달마다 제목을 둔다(긴 목록)
 const en = lang === 'en';
 const isOff = (r: Row): r is Skipped => 'reason' in r;
+const half = (r: Row) => (r.issue.endsWith('AM') ? (en ? 'AM' : '오전') : en ? 'PM' : '오후');
+/** 이어진 줄을 같은 달, 같은 날끼리 묶는다. */
+const by = (xs: Row[], n: number) => xs.reduce<Row[][]>((out, r) => { const last = out.at(-1); last?.[0].issue.slice(0, n) === r.issue.slice(0, n) ? last.push(r) : out.push([r]); return out; }, []);
 ---
-<ol class="bf-issues" reversed>
-  {rows.map((r) => isOff(r) ? (
-    <li class="off"><span class="no">{r.display_id}<small>{r.date[lang]}</small></span><div><h3>{en ? 'Not published' : '발행하지 않음'}</h3><p>{en ? 'Reason: ' : '사유: '}{r.reason[lang]}</p></div></li>
-  ) : (
-    <li><span class="no">{r.display_id}<small><time datetime={kst(r.published_at)}>{r.when.date[lang]}</time></small></span>
-      <div><h3><a href={hrefOf(r.issue, lang)}>{r.title[lang]}</a>{r.edition === 'compact' && <span class="bf-mark">{en ? 'short edition' : '축약판'}</span>}{r.revision > 1 && <span class="bf-mark">{en ? 'corrected' : '정정됨'}</span>}{r.late && <span class="bf-mark">{en ? 'published late' : '늦게 냄'}</span>}{r.sample && <span class="bf-mark">{en ? 'sample' : '견본'}</span>}</h3>{summary && <p>{r.summary[lang]}</p>}</div></li>
-  ))}
-</ol>
+{(months ? by(rows, 7) : [rows]).map((month) => (
+  <>
+    {months && <h2>{monthOf(month[0].issue, lang)}</h2>}
+    <ol class="bf-days" reversed>
+      {by(month, 10).map((day) => (
+        <li>
+          <time datetime={day[0].issue.slice(0, 10)}>{dayOf(day[0].issue, lang)}</time>
+          <ul>
+            {day.map((r) => <li>{isOff(r)
+              ? <p class="off" data-issue={displayId(r.issue)}><b>{half(r)}</b><span>{en ? 'Not published. Reason: ' : '발행하지 않음. 사유: '}{r.reason[lang]}</span></p>
+              : <a href={hrefOf(r.issue, lang)} data-issue={r.display_id}><b>{half(r)}</b><span>{r.title[lang]}{' '}<Marks r={r} lang={lang} /></span></a>}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </>
+))}
