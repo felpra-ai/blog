@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LIVE = 'https://www.youtube.com/@FELPRA2026/live', THREADS = 'https://www.threads.com/@felpra.ai', INSTA = 'https://www.instagram.com/felpra.ai/';
+const LIVE = (u) => `https://felpra.ai/live/?lang=${/^en(\/|$)|-en$/.test(u) ? 'en' : 'ko'}`, THREADS = 'https://www.threads.com/@felpra.ai', INSTA = 'https://www.instagram.com/felpra.ai/';
 const hrefs = (s) => [...s.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 
 const DATA = 'src/data/briefing';
@@ -71,7 +71,7 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
   after(() => { if (dir) fs.rmSync(dir, { recursive: true, force: true }); });
 
   test('메인과 브리핑마다 방송, Threads, 인스타툰으로 이어진다', () => {
-    for (const u of ['', 'en', ...posts]) assert.deepEqual(hrefs(onward(u)), [LIVE, THREADS, INSTA], u || '/');
+    for (const u of ['', 'en', ...posts]) assert.deepEqual(hrefs(onward(u)), [LIVE(u), THREADS, INSTA], u || '/');
     for (const u of posts) assert.ok(main(u).indexOf('id="onward"') < main(u).indexOf('id="limits"'), u);
   });
   test('최근 화 자료가 없으면 그 문장만 빠진다', () => {

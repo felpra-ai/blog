@@ -8,7 +8,7 @@ export interface Channel { id: 'live' | 'threads' | 'toon'; name: Text; href: st
 
 export const ONWARD: Channel[] = [
   {
-    id: 'live', name: { ko: '라이브 방송', en: 'Live stream' }, href: 'https://www.youtube.com/@FELPRA2026/live',
+    id: 'live', name: { ko: '라이브 방송', en: 'Live stream' }, href: 'https://felpra.ai/live/',
     what: { ko: '브리핑은 발행한 시각에 멈춰 있습니다. 그 뒤의 시장 분위기는 24시간 방송에서 이어집니다.', en: 'A briefing stops at the time it was published. The stream follows the mood of the market from there, around the clock. In Korean.' },
     go: { ko: '방송 보기', en: 'Watch the stream' },
   },
