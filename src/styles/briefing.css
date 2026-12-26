@@ -90,6 +90,7 @@
 .bf-cal td:first-child{width:15em;font-variant-numeric:tabular-nums}
 .bf .bf-chg td{padding-block:7px;vertical-align:baseline}
 .bf-chg td:nth-child(4){font-size:14px;color:var(--text-muted)}
+.bf .bf-chg .bf-held{display:inline;margin-left:3px}
 .bf-chg .rep span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .bf-chg tr:has(+ tr > .rep:first-child) > td:first-child{border-bottom-color:transparent}
 @media(max-width:760px){
@@ -108,6 +109,8 @@
   .bf .bf-chg td:first-child{grid-column:1/-1;padding:14px 0 6px;font-size:13px;color:var(--text-muted)}
   .bf .bf-chg td:nth-child(4){grid-column:1/-1;font-size:13px}
   .bf .bf-chg td.rep{display:none}
+  .bf-chg td:nth-child(3){text-align:right}
+  .bf .bf-chg .bf-held{display:block;margin:0}
 }
 
 /* 가설과 정산 — 한 줄 표 대신, 문장을 크게 두고 조건을 그 아래 나란히 둔다 */
@@ -174,14 +177,15 @@
 @media(max-width:640px){.bf-mk > div{grid-template-columns:minmax(0,1fr)}}
 
 /* 매크로 — 가는 자 위의 점 하나 */
-.bf-mac{margin-top:26px}
+.bf-mac{--pl:70px;margin-top:26px}
+.bf-mac:lang(en){--pl:114px}
 .bf-mh,.bf-mr{display:grid;grid-template-columns:6.6em minmax(0,1fr) minmax(0,1.15fr);gap:4px 32px;align-items:center}
 .bf-mh{padding-bottom:6px;border-bottom:1px solid var(--text)}
-.bf-mh span{grid-column:2;display:flex;justify-content:space-between;margin-right:calc(70px + 16px)}.bf-mh i{font-style:normal;font-size:13px;color:var(--text-muted)}
+.bf-mh span{grid-column:2;display:flex;justify-content:space-between;margin-right:calc(var(--pl) + 16px)}.bf-mh i{font-style:normal;font-size:13px;color:var(--text-muted)}
 .bf-mr{padding:13px 0;border-bottom:1px solid var(--border)}
 .bf-mr > b{font-size:15px;font-weight:600}
 .bf-mr small{line-height:1.6}
-.bf-tr{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:16px;align-items:center;font-size:14px}
+.bf-tr{display:grid;grid-template-columns:minmax(0,1fr) var(--pl);gap:16px;align-items:center;font-size:14px}
 .bf-tr i{position:relative;height:18px;background:linear-gradient(var(--mid),var(--mid)) center/100% 1px no-repeat}
 .bf-tr i::before{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:1px;background:var(--mid)}
 .bf-tr i::after{content:"";position:absolute;left:var(--at);top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
@@ -194,6 +198,13 @@
   .bf-mh{display:block}
   .bf-mr{grid-template-columns:minmax(0,1fr);gap:5px}
 }
+
+/* 선행 연결 */
+.bf-lnk{margin:0;border-top:1px solid var(--text)}
+.bf-lnk > div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 32px;padding:15px 0;border-bottom:1px solid var(--border)}
+.bf-lnk dt{font-weight:600}
+.bf-lnk dd{margin:0;line-height:1.8}
+@media(max-width:640px){.bf-lnk > div{grid-template-columns:minmax(0,1fr)}}
 
 /* 뉴스·위험 */
 .bf .bf-list{list-style:none;margin:0;padding:0}

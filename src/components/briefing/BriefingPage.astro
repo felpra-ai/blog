@@ -35,6 +35,8 @@ let shared = 0;
 while (why.length > 1 && why.every((x) => x.length > shared + 1 && x[shared] === why[0][shared])) shared += 1;
 // 바로 윗줄과 같은 영역·같은 읽는 법은 눈에 보이지 않게만 둔다(읽어 주는 기기에는 그대로 남는다).
 const same = (i: number, key: 'area' | 'note') => { const r = v.changes.rows, a = r[i], z = r[i - 1]; return !!z && a.area[lang] === z.area[lang] && a[key][lang] === z[key][lang]; };
+// 뉴스를 싣지 않은 호에는 뉴스를 설명하는 말도 두지 않는다
+const kinds = Object.keys(KIND_NOTE).filter((k) => k !== 'news' || v.reports.length > 0);
 const H = en
   ? { changes: ['Area', 'Subject', 'Change', 'How to read it'], events: ['Time', 'Release'], trust: ['Market', 'Reliability', 'Why'], evidence: ['Used for', 'Data time', 'request_id'] }
   : { changes: ['영역', '대상', '변화', '읽는 법'], events: ['시각', '발표'], trust: ['시장', '신뢰도', '이유'], evidence: ['쓰인 곳', '데이터 기준 시각', 'request_id'] };
@@ -83,11 +85,11 @@ const jsonLd = [
           <table class="bf-chg">
             <thead><tr>{H.changes.map((h) => <th scope="col">{h}</th>)}</tr></thead>
             <tbody>{v.changes.rows.map((r: any, i: number) => (
-              <tr class={same(i, 'area') ? undefined : 'first'}><td class={same(i, 'area') ? 'rep' : undefined}><span>{r.area[lang]}</span></td><td><b>{r.name[lang]}</b></td><td class="bf-nw"><Txt b={b} t={r.change} lang={lang} /></td><td class={same(i, 'note') ? 'rep' : undefined}><span><Txt b={b} t={r.note} lang={lang} /></span></td></tr>
+              <tr class={same(i, 'area') ? undefined : 'first'}><td class={same(i, 'area') ? 'rep' : undefined}><span>{r.area[lang]}</span></td><td><b>{r.name[lang]}</b>{r.basis && <small><Txt b={b} t={r.basis} lang={lang} /></small>}</td><td class="bf-nw"><Txt b={b} t={r.change} lang={lang} />{r.held && <> <small class="bf-held">(<Txt b={b} t={r.held} lang={lang} />)</small></>}</td><td class={same(i, 'note') ? 'rep' : undefined}><span><Txt b={b} t={r.note} lang={lang} /></span></td></tr>
             ))}</tbody>
           </table>
         )}
-        {v.changes.note && <p class="bf-src"><Txt b={b} t={v.changes.note} lang={lang} /></p>}
+        {v.changes.note && <p class="bf-src"><Txt b={b} t={v.changes.note} lang={lang} />{v.changes.how && ` ${v.changes.how[lang]}`}</p>}
       </Sec>
 
       <Sec id="markets" kind="observation" lang={lang}>
@@ -114,7 +116,7 @@ const jsonLd = [
       </Sec>
 
       <Sec id="macro" kind="observation" lang={lang} title={v.macro.title[lang]}>
-        <p>{en ? 'Each mark shows where the indicator itself stands. Low volatility means volatility has fallen, not that stocks are weak.' : '지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지입니다. 변동성이 낮은 것은 변동성이 줄었다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>
+        <p>{en ? 'Each mark shows the overall position of the indicator itself, with the short, medium and long terms combined. Low volatility means volatility has fallen, not that stocks are weak.' : '단기·중기·장기를 합친 종합 위치입니다. 지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지를 나타내며, 변동성이 낮은 것은 변동성이 줄었다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>
         {sec('macro').map((p) => <Para b={b} p={p} lang={lang} />)}
         <div class="bf-mac">
           <div class="bf-mh" aria-hidden="true"><span><i>{en ? 'Low' : '낮음'}</i><i>{en ? 'High' : '높음'}</i></span></div>
@@ -124,11 +126,19 @@ const jsonLd = [
               {r.place
                 ? <div class:list={['bf-tr', `at${PLACES.indexOf(r.place)}`]}><i aria-hidden="true"></i><b><F b={b} id={r.fact} lang={lang} /></b></div>
                 : <div class="bf-none"><F b={b} id={r.fact} lang={lang} /></div>}
-              <small>{r.since_am && <b class="bf-am">{en ? 'Since morning: ' : '오전 대비 '}<F b={b} id={r.since_am} lang={lang} /></b>}{r.note && <span class="bf-nt"><Txt b={b} t={r.note} lang={lang} /></span>}{r.reads[lang]}</small>
+              <small>{r.since_am && <b class="bf-am">{en ? 'Since morning: ' : '오전 대비 '}<F b={b} id={r.since_am} lang={lang} /></b>}{r.note && <span class="bf-nt"><Txt b={b} t={r.note} lang={lang} /></span>}{r.term && <span class="bf-nt"><Txt b={b} t={r.term} lang={lang} /></span>}{r.reads[lang]}</small>
             </div>
           ))}
         </div>
       </Sec>
+
+      {/* 실을 연결이 있는 호에만 나온다 */}
+      {v.links && (
+        <Sec id="links" kind="interpretation" lang={lang} title={v.links.title[lang]}>
+          <dl class="bf-lnk">{v.links.rows.map((r: any) => <div><dt>{r.lead[lang]} → {r.follow[lang]}</dt><dd><Txt b={b} t={r.text} lang={lang} /></dd></div>)}</dl>
+          <p class="bf-src">{v.links.note[lang]}</p>
+        </Sec>
+      )}
 
       {v.reports.length > 0 && (
         <Sec id="news" kind="news" lang={lang} title={en ? 'News read alongside' : '함께 읽은 뉴스'}>
@@ -199,6 +209,7 @@ const jsonLd = [
       {/* 축약판처럼 새 가설이 없는 호에는 이어 갈 질문도 없다 */}
       {v.next.question ? (
         <Sec id="ask-next" kind="interpretation" lang={lang} title={en ? 'The question we carry to Threads' : 'Threads로 이어지는 질문'}>
+          {v.next.why && <p><Txt b={b} t={v.next.why} lang={lang} /></p>}
           <p class="bf-carry">{v.next.question[lang]}</p>
           {main && <p class="bf-src"><Hyp hyp={main.hyp} issue={main.issue} url={main.threads_url} lang={lang} here={main.issue === b.issue} /></p>}
           <Ask question={v.question[lang]} lang={lang} />
@@ -215,7 +226,7 @@ const jsonLd = [
         <ul>{v.limits.map((x: any) => <li><Txt b={b} t={x} lang={lang} /></li>)}</ul>
         <details id="evidence" class="bf-ev">
           <summary>{en ? 'Verification: data times, request IDs, sources' : '검증 자료: 기준 시각, request_id, 출처'}</summary>
-          <dl class="bf-kinds">{Object.keys(KIND_NOTE).map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>
+          <dl class="bf-kinds">{kinds.map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>
           <p>{en ? 'Data retrieved ' : '조회 '}{b.when.collected[lang]}. {v.macro.as_of && <>{en ? 'Macro data ' : '매크로 데이터 '}{v.macro.as_of[lang]}. </>}{v.changes.through && <>{en ? 'State changes through ' : '상태 변화는 '}<Txt b={b} t={v.changes.through} lang={lang} />{en ? '.' : '까지 반영.'}</>}</p>
           <table class="bf-stack">
             <thead><tr>{H.evidence.map((h) => <th scope="col">{h}</th>)}</tr></thead>
@@ -223,7 +234,7 @@ const jsonLd = [
               <tr><td data-l={H.evidence[0]}>{r.used_for[lang]}</td><td data-l={H.evidence[1]}>{!r.ok ? (en ? 'not received' : '받지 못함') : r.data_at ? r.data_at[lang] : (en ? 'none' : '없음')}</td><td data-l={H.evidence[2]}>{r.request_id ? <code>{r.request_id}</code> : (en ? 'none' : '없음')}</td></tr>
             ))}</tbody>
           </table>
-          <p>{en ? 'Sources: FELPRA MCP' : '출처: FELPRA MCP'}{v.events.sources.map((s: any) => <>, <a href={s.url} rel="noopener">{s.issuer[lang]}</a></>)}{en ? '. News sources are linked next to each item.' : '. 뉴스는 항목마다 매체를 이어 두었습니다.'}</p>
+          <p>{en ? 'Sources: FELPRA MCP' : '출처: FELPRA MCP'}{v.events.sources.map((s: any) => <>, <a href={s.url} rel="noopener">{s.issuer[lang]}</a></>)}.{v.reports.length > 0 && (en ? ' News sources are linked next to each item.' : ' 뉴스는 항목마다 매체를 이어 두었습니다.')}</p>
         </details>
         <p>{b.disclaimer[lang]}</p>
         <p>{main && <>{en ? 'Hypothesis ID ' : '공통 가설 ID '}<Hyp hyp={main.hyp} issue={main.issue} lang={lang} here={main.issue === b.issue} />. </>}{b.corrections.length > 0 && <>{en ? `Revision ${b.revision}. ` : `${b.revision}판입니다. `}<a href={`${pfx}/corrections/#${b.issue.toLowerCase()}`}>{en ? 'Corrections' : '정정 기록'}</a></>}</p>
