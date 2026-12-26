@@ -22,6 +22,7 @@ const main = [...b.claims, ...b.waiting].find((c) => c.hyp === b.hyp);
       {!home && <a href={hrefOf(b.issue, en ? 'ko' : 'en')} hreflang={en ? 'ko' : 'en'} lang={en ? 'ko' : 'en'}>{en ? '한국어' : 'English'}</a>}
     </div>
     {b.sample && <p class="bf-sample" role="note">{en ? 'Sample issue. Made to check the layout; it was not published and some values are made up.' : '견본입니다. 화면을 확인하려고 만든 자료로, 실제로 발행한 호가 아니며 일부 값은 지어낸 것입니다.'}</p>}
+    {b.late && <p class="bf-late" role="note">{b.late[lang]}</p>}
     <div class="bf-hero">
       <Tag kind={compact ? 'observation' : 'interpretation'} lang={lang} />
       <h1>{home ? <a href={hrefOf(b.issue, lang)}><Headline b={b} t={b.headline} lang={lang} /></a> : <Headline b={b} t={b.headline} lang={lang} />}</h1>

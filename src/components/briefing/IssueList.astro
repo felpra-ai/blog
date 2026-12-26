@@ -12,6 +12,6 @@ const isOff = (r: Row): r is Skipped => 'reason' in r;
     <li class="off"><span class="no">{r.display_id}<small>{r.date[lang]}</small></span><div><h3>{en ? 'Not published' : '발행하지 않음'}</h3><p>{en ? 'Reason: ' : '사유: '}{r.reason[lang]}</p></div></li>
   ) : (
     <li><span class="no">{r.display_id}<small><time datetime={kst(r.published_at)}>{r.when.date[lang]}</time></small></span>
-      <div><h3><a href={hrefOf(r.issue, lang)}>{r.title[lang]}</a>{r.edition === 'compact' && <span class="bf-mark">{en ? 'short edition' : '축약판'}</span>}{r.revision > 1 && <span class="bf-mark">{en ? 'corrected' : '정정됨'}</span>}{r.sample && <span class="bf-mark">{en ? 'sample' : '견본'}</span>}</h3>{summary && <p>{r.summary[lang]}</p>}</div></li>
+      <div><h3><a href={hrefOf(r.issue, lang)}>{r.title[lang]}</a>{r.edition === 'compact' && <span class="bf-mark">{en ? 'short edition' : '축약판'}</span>}{r.revision > 1 && <span class="bf-mark">{en ? 'corrected' : '정정됨'}</span>}{r.late && <span class="bf-mark">{en ? 'published late' : '늦게 냄'}</span>}{r.sample && <span class="bf-mark">{en ? 'sample' : '견본'}</span>}</h3>{summary && <p>{r.summary[lang]}</p>}</div></li>
   ))}
 </ol>

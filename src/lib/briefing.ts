@@ -18,7 +18,7 @@ export type IndexResult = Result & { issue: string; superseded: boolean };
 export type IndexClaim = Claim & { results: IndexResult[]; withdrawn: Text | null };
 export interface Correction { revision: number; kind: 'error' | 'typo'; at: string; at_text: Text; summary: Text; reason: Text; changes: { label: Text; before: Text; after: Text }[] }
 export interface When { date: Text; collected: Text; published: Text }
-export interface IndexIssue { issue: string; display_id: string; revision: number; edition: 'full' | 'compact'; sample: boolean; title: Text; summary: Text; when: When; published_at: string; modified_at: string }
+export interface IndexIssue { issue: string; display_id: string; revision: number; edition: 'full' | 'compact'; sample: boolean; title: Text; summary: Text; when: When; published_at: string; modified_at: string; late?: Text | null }      // late = 예정 시각에 내지 못하고 늦게 낸 호의 안내
 export interface Skipped { issue: string; display_id: string; code: string; reason: Text; date: Text; at: string }
 export interface Index { updated_at: string; issues: IndexIssue[]; skipped: Skipped[]; claims: IndexClaim[]; threads: IndexResult[] }
 export interface Bar { fact: string; label: Text; way: 'up' | 'down'; width: number }
