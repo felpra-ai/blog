@@ -21,7 +21,7 @@ const PAIRS = [
   [new RegExp(`(?<![\\w.:-])api\\.${OLD}\\.com`, 'g'), 'api.felpra.ai'],
   [new RegExp(`(?<![\\w.:-])blog\\.${OLD}\\.com`, 'g'), 'blog.felpra.ai'],
   [new RegExp(`(?<![\\w.@:-])${OLD}\\.com(?![\\w-])`, 'g'), 'felpra.ai'],
-  [new RegExp(`@${OLD_CAP}2026`, 'g'), '@FELPRA2026'],
+  [new RegExp(`@${OLD_CAP}2026`, 'g'), '@felpra_ai'],
   [new RegExp(`${OLD}:anchor`, 'g'), 'felpra:anchor'],
   [new RegExp(`${OLD}_vault`, 'g'), 'vault'],
   [new RegExp(`(?<![@\\w])${OLD_CAP}`, 'g'), 'FELPRA'],
