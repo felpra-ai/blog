@@ -27,7 +27,7 @@ const en = lang === 'en';
     <p>What starts a check is data, not the clock. A hypothesis is settled by the first issue that has data from after its check time, and it is settled once.</p>
     <ul>
       <li>Hypotheses about macro areas and the global regime use the first macro data that comes in at least a day after the values they started from.</li>
-      <li>Hypotheses about a market or a group use the confirmed close of the regular session named in advance. Threads hypotheses use public percentage moves only.</li>
+      <li>Hypotheses about a stock market or a group use the confirmed close of the regular session named in advance. Crypto has no regular session, so its hypotheses use the first market structure reading after the set time. Threads hypotheses use public percentage moves only.</li>
       <li>Values that are out of date, missing, or taken while the market status is unclear are not used.</li>
       <li>A state that already matches the hypothesis is not registered, since being right would mean nothing. One that is still pending is carried over rather than registered again.</li>
     </ul>
@@ -71,7 +71,7 @@ const en = lang === 'en';
     <p>점검은 시계가 아니라 데이터를 기준으로 합니다. 확인 시점 이후의 데이터를 가진 첫 호가 결과를 싣고, 판정은 한 번만 합니다.</p>
     <ul>
       <li>매크로 영역과 종합 레짐에 대한 가설은 기록할 때의 값에서 하루 이상 지난 뒤 처음 나온 매크로 값으로 봅니다.</li>
-      <li>시장이나 그룹에 대한 가설은 미리 정한 정규장의 확정된 마감 값으로 봅니다. Threads 가설은 공개된 등락률만으로 판정합니다.</li>
+      <li>주식 시장이나 그룹에 대한 가설은 미리 정한 정규장의 확정된 마감 값으로 봅니다. 정규장이 없는 코인은 정해 둔 시각 이후 처음 나온 시장 구조값으로 봅니다. Threads 가설은 공개된 등락률만으로 판정합니다.</li>
       <li>오래된 값, 조회하지 못한 값, 장 상태가 확인되지 않은 때의 값은 쓰지 않습니다.</li>
       <li>이미 예상과 같은 상태인 대상은 맞아도 의미가 없으므로 등록하지 않습니다. 같은 가설이 대기 중이면 새로 등록하지 않고 이어서 보여 줍니다.</li>
     </ul>
