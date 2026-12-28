@@ -1,0 +1,4 @@
+day=2026-12-26
+chain_hash=d8aef2265cb172dbc7b357342e93198d0194ebd1d521c4d3086f56da8dd072e1
+recipe_version=1
+ledger=mcp_analytics.prediction_ledger_hashes
