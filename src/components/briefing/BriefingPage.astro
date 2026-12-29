@@ -181,7 +181,7 @@ const jsonLd = [
             <Claims rows={b.waiting} lang={lang} />
           </>
         )}
-        <p class="bf-src">{en ? 'Pending means the check time has not come. Unconfirmed means it has, but the premise is gone or usable data did not arrive in time. ' : '대기는 아직 때가 되지 않은 것이고, 미확인은 때가 됐지만 전제가 사라졌거나 쓸 수 있는 데이터가 제때 나오지 않은 것입니다. '}<a href={`${pfx}/methodology/#briefing-checks`}>{en ? 'How checks work' : '점검 규칙'}</a></p>
+        <p class="bf-src">{en ? 'Pending means the check time has not come, or it has and we are still waiting for a usable value. Unconfirmed means the check time has come, but the premise is gone or usable data did not arrive in time. ' : '대기는 아직 때가 되지 않았거나, 때가 됐지만 쓸 수 있는 값을 기다리는 것이고, 미확인은 때가 됐지만 전제가 사라졌거나 쓸 수 있는 데이터가 제때 나오지 않은 것입니다. '}<a href={`${pfx}/methodology/#briefing-checks`}>{en ? 'How checks work' : '점검 규칙'}</a></p>
       </Sec>
 
       {sec('risk').length > 0 && (
