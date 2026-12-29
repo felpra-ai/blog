@@ -31,7 +31,7 @@ const rich = (b, issue) => ({
     ...b.view, reports: [],
     changes: { ...b.view.changes, how: T('견본 설명입니다.', 'Sample note.'),
       rows: [{ area: T('매크로', 'Macro'), name: T('신용(단기)', 'Credit (short term)'), change: T('{{F903}}', '{{F903}}'), held: T('{{F902}}', '{{F902}}'), basis: T('현재 종합 위치: {{F901}}', 'Overall position now: {{F901}}'), note: T('상태가 바뀜', 'State changed'), confirmed: true }, ...b.view.changes.rows] },
-    macro: { ...b.view.macro, rows: b.view.macro.rows.map((r) => (r.id === 'credit' ? { ...r, term: T('단기만 보면 {{F903}}', 'Short term only: {{F903}}') } : r)) },
+    macro: { ...b.view.macro, rows: b.view.macro.rows.map((r, i) => (i === 0 ? { ...r, term: T('단기만 보면 {{F903}}', 'Short term only: {{F903}}') } : r)) },   // 본체가 값을 비운 날에는 신용 줄이 없다. 늘 있는 첫 줄에 붙인다
     links: { title: T('이어서 볼 연결', 'Links to watch'), note: T('매매 권유가 아닙니다.', 'Not a suggestion to trade.'), rows: [{ lead: T('VIX', 'VIX'), follow: T('두산', 'Doosan'), text: T('VIX가 {{F904}}.', 'The VIX {{F904}}.') }] },
     next: { ...b.view.next, question: T('견본 질문일까요?', 'Is this a sample question?'), why: T('유동성의 방향은 {{F905}}입니다.', 'Liquidity is heading {{F905}}.') },
   },
@@ -84,7 +84,11 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
       assert.ok(s.includes('id="bfCopy"') && s.includes(u.endsWith('-en') ? 'Short edition' : '축약판입니다'), u);
       assert.doesNotMatch(s, /undefined|null|\[object/, u);
     }
-    for (const u of posts.slice(2)) assert.ok(main(u).includes('class="bf-carry"'), u);
+    assert.ok(main(full).includes('class="bf-carry"') && main(`${full}-en`).includes('class="bf-carry"'), full);
+    for (const { issue } of real.issues) {                               // 질문이 있는 호에는 그리고, 없는 호에는 그리지 않는다
+      const has = Boolean(read(ROOT, `${issue.toLowerCase()}.json`).view.next.question);
+      for (const sfx of ['', '-en']) assert.equal(main(`briefing/${issue.toLowerCase()}${sfx}`).includes('class="bf-carry"'), has, `${issue}${sfx}`);
+    }
   });
   test('영문 화면의 이어서 보기에 한글이 없다', () => {
     for (const u of ['en', ...posts.filter((p) => p.endsWith('-en'))]) assert.doesNotMatch(onward(u), /[가-힣]/, u);
