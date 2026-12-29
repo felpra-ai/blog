@@ -1,6 +1,6 @@
 ---
 // Daily Briefing 한 호 — 국문·영문이 같은 자료(파일 하나)를 이 한 부품으로 그린다.
-// 순서: ① 요약(Hero) ② 가설 정산 ③ 시장과 그룹 ④ 앞선 그룹과 읽을 때 살필 점 ⑤ 다음 확인과 이어서 볼 곳 ⑥ 접어 둔 검증 자료.
+// 순서: ① 요약(Hero) ② 가설 정산 ③ 시장과 그룹, 왜 움직였나 ④ 앞선 그룹과 읽을 때 살필 점 ⑤ 다음 확인과 이어서 볼 곳 ⑥ 접어 둔 검증 자료.
 // 본문에는 공개 시장 숫자와 판정을 싣고, 기준 시각·request_id·출처는 ⑥ 에만 둔다.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
@@ -16,6 +16,7 @@ import TrustTable from './TrustTable.astro';
 import Results from './Results.astro';
 import Claims from './Claims.astro';
 import Hyp from './Hyp.astro';
+import Why from './Why.astro';
 import Ask from './Ask.astro';
 import Onward from './Onward.astro';
 import { KIND_NOTE, ONE_CASE, RULE_NOTE, displayId, hrefOf, kst, modifiedAt, pageTitle, stampOf, type Brief, type Lang } from '../../lib/briefing';
@@ -111,6 +112,8 @@ const jsonLd = [
         </div>
         {sec('market').filter((p) => !v.markets.rows.some((m: any) => m.paragraphs.includes(p.id))).map((p) => <Para b={b} p={p} lang={lang} />)}
       </Sec>
+
+      {v.why && <Sec id="why" kind="interpretation" lang={lang} title={v.why.title[lang]}><Why why={v.why} lang={lang} /></Sec>}
 
       <Sec id="macro" kind="observation" lang={lang} title={v.macro.title[lang]}>
         <p>{en ? 'Each mark shows the overall position of the indicator itself, with the short, medium and long terms combined. Low volatility means volatility has fallen, not that stocks are weak.' : '단기·중기·장기를 합친 종합 위치입니다. 지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지를 나타내며, 변동성이 낮은 것은 변동성이 줄었다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>

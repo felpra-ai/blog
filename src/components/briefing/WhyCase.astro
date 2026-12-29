@@ -1,0 +1,12 @@
+---
+// 원인 후보 하나의 맞는 점과 안 맞는 점. 문장 아래에 근거로 댄 값과 기사를 그대로 적는다.
+import type { Lang } from '../../lib/briefing';
+export interface Props { c: any; lang: Lang }
+const { c, lang } = Astro.props;
+const en = lang === 'en';
+---
+<dl>
+  {[['support', en ? 'What fits' : '맞는 점'], ['against', en ? 'What does not' : '안 맞는 점']].map(([k, name]) => (
+    <div><dt>{name}</dt><dd>{c[k][lang]}<ul>{c[`${k}_by`].map((x: any) => <li>{x[lang]}</li>)}</ul></dd></div>
+  ))}
+</dl>

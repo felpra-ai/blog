@@ -1,0 +1,37 @@
+---
+// 왜 움직였나 — 움직임마다 내려온 길, 확인된 사실, 원인 후보(맞는 점과 안 맞는 점), 다시 볼 때. 맨 아래에 지난 해석을 다시 본 결과.
+// 맨 앞의 원인만 펼쳐 두고 나머지는 접는다. 글자는 모두 자료(view.why)에 있다. 이 구역이 없는 호가 있다: 2026-12-30 전에 낸 호, 다룰 움직임이 없던 호, 글을 쓰지 못한 호.
+import Case from './WhyCase.astro';
+import type { Lang } from '../../lib/briefing';
+export interface Props { why: any; lang: Lang }
+const { why, lang } = Astro.props;
+const en = lang === 'en';
+const off = why.moves.some((m: any) => m.path.some((s: any) => s.fits === false));
+---
+{why.given.length > 0 && <div class="bf-wg">{why.given.map((g: any) => <p>{g[lang]}</p>)}</div>}
+{why.moves.map((m: any, i: number) => (
+  <article class="bf-why" data-why={i + 1}>
+    <h3>{m.title[lang]} <span class:list={['bf-wv', m.way]}>{m.value}</span></h3>
+    <ol class="bf-path" aria-label={en ? 'From macro to the stock' : '거시에서 종목까지'}>
+      {m.path.map((s: any) => <li class:list={[{ off: s.fits === false, beside: s.beside }]}><span>{s.label[lang]}</span> <b class={s.way}>{s.value}</b>{s.fits === false && <span>{en ? '(opposite)' : '(반대)'}</span>}</li>)}
+    </ol>
+    {i === 0 && <p class="bf-src bf-wo">{en ? 'Listed from the widest step to the narrowest. The arrows do not mean one step moved the next.' : '넓은 곳에서 좁은 곳으로 늘어놓은 것이며, 앞 칸이 뒤 칸을 움직였다는 뜻은 아닙니다.'}{off && (en ? ' Steps marked “opposite” went against the move.' : ' ‘반대’는 이 움직임과 방향이 다른 칸입니다.')}</p>}
+    <div class="bf-wf"><h4>{en ? 'Confirmed facts' : '확인된 사실'}</h4><ul>{m.facts.map((x: any) => <li>{x[lang]}</li>)}</ul></div>
+    {m.none && <p class="bf-wn">{m.none[lang]}</p>}
+    {m.causes.map((c: any, n: number) => (
+      <div class:list={['bf-wc', c.grade]}>
+        <p class="bf-wl">{c.label[lang]}</p>
+        <h4>{c.claim[lang]}</h4>
+        {n === 0 ? <Case c={c} lang={lang} /> : <details><summary>{en ? 'What fits and what does not' : '맞는 점과 안 맞는 점 보기'}</summary><Case c={c} lang={lang} /></details>}
+      </div>
+    ))}
+    <p class="bf-ww"><b>{en ? 'Next check' : '다음에 볼 것'}</b> {m.watch[lang]}</p>
+  </article>
+))}
+{why.checks.length > 0 && (
+  <div class="bf-wk">
+    <h3>{en ? 'Earlier readings, checked again' : '지난 해석을 다시 보면'}</h3>
+    <dl>{why.checks.map((c: any) => <div data-result={c.result}><dt>{c.title[lang]} <b>{c.label[lang]}</b></dt><dd><q>{c.claim[lang]}</q><p>{c.text[lang]}</p></dd></div>)}</dl>
+  </div>
+)}
+<p class="bf-src">{why.note[lang]}</p>

@@ -187,6 +187,46 @@
 .bf-rd > div{display:flex;gap:12px}.bf-rd dt{color:var(--text-muted);min-width:4em}.bf-rd dd{margin:0}
 @media(max-width:640px){.bf-mk > div{grid-template-columns:minmax(0,1fr)}}
 
+/* 왜 움직였나 — 움직임마다 길, 사실, 원인 후보. 유력한 해석만 왼쪽에 진한 선을 둔다 */
+.bf .bf-wg p{max-width:none;font-size:15.5px}
+.bf-why{padding:28px 0 24px;border-top:1px solid var(--text)}
+.bf-wg + .bf-why{margin-top:26px}
+.bf .bf-why > h3{margin:0 0 14px;font-family:var(--font-serif);font-size:20px}
+.bf-wv{margin-left:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bf-wv.up,.bf-path b.up{color:var(--bar-up)}.bf-wv.down,.bf-path b.down{color:var(--bar-dn)}
+.bf .bf-path{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:0 0 18px;padding:0;font-size:14px;line-height:1.5}
+.bf-path li{display:inline-flex;gap:6px;align-items:baseline;font-variant-numeric:tabular-nums}
+.bf-path li:not(:last-child)::after{content:"→";margin:0 12px 0 6px;color:var(--text-muted)}
+.bf-path li:has(+ .beside)::after{content:"·"}
+.bf-path b{font-weight:600}
+.bf-path li.off > *{color:var(--text-muted);font-weight:400}
+.bf .bf-wo{margin:-8px 0 18px}
+.bf .bf-why h4{margin:0;font-size:15.5px;font-weight:600;line-height:1.65}
+.bf-wf{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 24px;margin-bottom:16px}
+.bf .bf-wf h4{font-size:14px;line-height:1.8}
+.bf .bf-wf ul{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.75}.bf-wf li + li{margin-top:4px}
+.bf .bf-wn{max-width:none;margin:0 0 14px;font-size:14.5px;color:var(--text-muted)}
+.bf-wc{padding:16px 0 16px 20px;border-left:2px solid var(--border)}
+.bf-wc + .bf-wc{margin-top:14px}
+.bf-wc.likely{border-left-color:var(--accent)}
+.bf .bf-wl{margin:0 0 4px;font-size:13px;font-weight:600;line-height:1.5;color:var(--text-muted)}.bf .likely .bf-wl{color:var(--accent)}
+.bf .bf-wc h4{max-width:40em;font-size:16.5px}
+.bf-wc summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--text-muted)}
+.bf-wc summary::before{content:"+";width:1em}.bf-wc [open] summary::before{content:"−"}.bf-wc summary::-webkit-details-marker{display:none}
+.bf-wc:has(details:not([open])){padding-bottom:4px}
+.bf-wc dl{margin:12px 0 0;font-size:15px;line-height:1.75}
+.bf-wc dl > div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 16px}.bf-wc dl > div + div{margin-top:10px}
+.bf-wc:lang(en) dl > div{grid-template-columns:7em minmax(0,1fr)}
+.bf-wc dt{font-size:13px;line-height:2;color:var(--text-muted)}.bf-wc dd{margin:0}
+.bf .bf-wc dd ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0 0;padding:0;font-size:13px;line-height:1.7;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.bf .bf-ww{max-width:none;margin:16px 0 0;font-size:13.5px;line-height:1.75;color:var(--text-muted)}.bf-ww b{font-weight:600;color:var(--text);margin-right:4px}
+.bf-wk{padding-top:24px;border-top:1px solid var(--text)}
+.bf .bf-wk h3{margin:0 0 6px}
+.bf-wk dl{margin:0}.bf-wk dl > div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 32px;padding:15px 0;border-top:1px solid var(--border)}
+.bf-wk dt{font-size:14.5px}.bf-wk dt b{display:block;font-weight:600}.bf-wk dd{margin:0}.bf-wk q{quotes:none;color:var(--text-muted);font-size:14.5px}
+.bf .bf-wk dd p{margin:4px 0 0;font-size:15px}
+@media(max-width:640px){.bf-wf,.bf-wc dl > div,.bf-wc:lang(en) dl > div,.bf-wk dl > div{grid-template-columns:minmax(0,1fr)}.bf-wc{padding-left:14px}}
+
 /* 매크로 — 가는 자 위의 점 하나 */
 .bf-mac{--pl:70px;margin-top:26px}
 .bf-mac:lang(en){--pl:114px}
