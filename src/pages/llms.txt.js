@@ -61,7 +61,7 @@ Settling hypotheses (${SITE}/en/methodology/#briefing-checks):
 ## How to cite
 
 - Name the issue and give each value with its own data time (shown next to it, and in the verification block at the end of each issue). Markets in one issue can have different data times; intraday values are provisional.
-- Macro positions (low, below the middle, in the middle, above the middle, high) describe the indicator itself: low volatility means volatility has fallen.
+- Macro positions (low, below the middle, in the middle, above the middle, high) describe the indicator itself: low volatility means volatility indexes are at a low level now, not that they are falling.
 - Phrases such as "mostly up" say which way most listed names lean. They are not probabilities or accuracy figures.
 - Nothing here is investment advice or a recommendation to buy or sell. Signal logic and engine values (scores, weights, intervals, sample sizes, coefficients) are never published.
 - Corrected pages keep their address and show the date; both languages change together (${SITE}/en/corrections/).

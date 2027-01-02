@@ -116,7 +116,7 @@ const jsonLd = [
       {v.why && <Sec id="why" kind="interpretation" lang={lang} title={v.why.title[lang]}><Why why={v.why} lang={lang} /></Sec>}
 
       <Sec id="macro" kind="observation" lang={lang} title={v.macro.title[lang]}>
-        <p>{en ? 'Each mark shows the overall position of the indicator itself, with the short, medium and long terms combined. Low volatility means volatility has fallen, not that stocks are weak.' : '단기·중기·장기를 합친 종합 위치입니다. 지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지를 나타내며, 변동성이 낮은 것은 변동성이 줄었다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>
+        <p>{en ? 'Each mark shows the overall position of the indicator itself, with the short, medium and long terms combined. Low volatility means volatility indexes are at a low level now, not that stocks are weak.' : '단기·중기·장기를 합친 종합 위치입니다. 지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지를 나타내며, 변동성이 낮다는 것은 변동성 지수가 지금 낮은 자리에 있다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>
         {sec('macro').map((p) => <Para b={b} p={p} lang={lang} />)}
         <div class="bf-mac">
           <div class="bf-mh" aria-hidden="true"><span><i>{en ? 'Low' : '낮음'}</i><i>{en ? 'High' : '높음'}</i></span></div>
