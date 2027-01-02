@@ -20,7 +20,7 @@ import Why from './Why.astro';
 import Rest from './Rest.astro';
 import Ask from './Ask.astro';
 import Onward from './Onward.astro';
-import { KIND_NOTE, ONE_CASE, RULE_NOTE, displayId, hrefOf, kst, modifiedAt, pageTitle, stampOf, type Brief, type Lang } from '../../lib/briefing';
+import { HEADLINE_NOTE, KIND_NOTE, ONE_CASE, RULE_NOTE, displayId, hrefOf, kst, modifiedAt, pageTitle, stampOf, type Brief, type Lang } from '../../lib/briefing';
 export interface Props { b: Brief; lang: Lang; prev?: string; next?: string }
 const { b, lang, prev, next } = Astro.props;
 const en = lang === 'en';
@@ -44,6 +44,9 @@ const PLACES = ['low', 'below', 'mid', 'above', 'high'];
 const threads = b.results.filter((r) => r.origin === 'threads' || r.threads_url);
 // 바로 윗줄과 같은 영역·같은 읽는 법은 눈에 보이지 않게만 둔다(읽어 주는 기기에는 그대로 남는다).
 const same = (i: number, key: 'area' | 'note') => { const r = v.changes.rows, a = r[i], z = r[i - 1]; return !!z && a.area[lang] === z.area[lang] && a[key][lang] === z[key][lang]; };
+// 옮긴 문장이 없는 호(축약판)에는 기사 제목만 싣는다. 그러면 '짧게 옮긴 것'이라는 설명도 맞지 않는다
+const titlesOnly = v.reports.length > 0 && v.reports.every((r: any) => !r.paragraph);
+const kindNote = (k: string) => k === 'news' && titlesOnly ? HEADLINE_NOTE : KIND_NOTE[k];
 // 뉴스를 싣지 않은 호에는 뉴스를 설명하는 말도 두지 않는다
 const kinds = Object.keys(KIND_NOTE).filter((k) => k !== 'news' || v.reports.length > 0);
 const H = en
@@ -165,9 +168,11 @@ const jsonLd = [
       {part === 'news' && v.reports.length > 0 && (
         <Sec id="news" kind="news" lang={lang} title={en ? 'News read alongside' : '함께 읽은 뉴스'}>
           <ul class="bf-list">{v.reports.map((r: any) => (
-            <li data-news={r.ref}>{r.paragraph ? <Txt b={b} t={by.get(r.paragraph)!} lang={lang} /> : <span lang="en">{r.title[lang]}</span>} <a class="bf-by" href={r.url} rel="noopener nofollow">{r.outlet[lang]}, {r.at[lang]}</a></li>
+            <li data-news={r.ref}>{r.paragraph ? <Txt b={b} t={by.get(r.paragraph)!} lang={lang} /> : <span lang="en">{r.title}</span>} <a class="bf-by" href={r.url} rel="noopener nofollow">{r.outlet[lang]}, {r.at[lang]}</a></li>
           ))}</ul>
-          <p class="bf-src">{en ? 'Short summaries of press reports, not something FELPRA observed. Times are publication times.' : '언론사 보도를 짧게 옮긴 것으로 FELPRA가 관측한 값이 아닙니다. 시각은 게재 시각입니다.'}</p>
+          <p class="bf-src">{titlesOnly
+            ? (en ? 'Headlines as published by the outlets, not something FELPRA observed. Times are publication times.' : '언론사가 낸 기사의 제목입니다. FELPRA가 관측한 값이 아닙니다. 시각은 게재 시각입니다.')
+            : (en ? 'Short summaries of press reports, not something FELPRA observed. Times are publication times.' : '언론사 보도를 짧게 옮긴 것으로 FELPRA가 관측한 값이 아닙니다. 시각은 게재 시각입니다.')}</p>
         </Sec>
       )}
 
@@ -254,7 +259,7 @@ const jsonLd = [
         {v.limits.length > 0 && <ul>{v.limits.map((x: any) => <li><Txt b={b} t={x} lang={lang} /></li>)}</ul>}
         <details id="evidence" class="bf-ev">
           <summary>{en ? 'Verification: data times, request IDs, sources' : '검증 자료: 기준 시각, request_id, 출처'}</summary>
-          <dl class="bf-kinds">{kinds.map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>
+          <dl class="bf-kinds">{kinds.map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{kindNote(k)[lang]}</dd></div>)}</dl>
           <p>{en ? 'Data retrieved ' : '조회 '}{b.when.collected[lang]}. {v.macro.as_of && <>{en ? 'Macro data ' : '매크로 데이터 '}{v.macro.as_of[lang]}. </>}{v.changes.through && <>{en ? 'State changes through ' : '상태 변화는 '}<Txt b={b} t={v.changes.through} lang={lang} />{en ? '.' : '까지 반영.'}</>}</p>
           <table class="bf-stack">
             <thead><tr>{H.evidence.map((h) => <th scope="col">{h}</th>)}</tr></thead>

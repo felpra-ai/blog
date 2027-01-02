@@ -18,7 +18,7 @@ const read = (dir, f) => JSON.parse(fs.readFileSync(path.join(dir, DATA, f), 'ut
 const compact = (b, issue) => ({
   ...b, issue, display_id: issue.slice(5).replace('-', ''), edition: 'compact', revision: 1, corrections: [], hyp: null, claims: [], results: [],
   paragraphs: b.paragraphs.filter((p) => p.section === 'lead'),
-  view: { ...b.view, next: { ...b.view.next, question: null }, markets: { ...b.view.markets, rows: b.view.markets.rows.map((m) => ({ ...m, paragraphs: [] })) }, reports: b.view.reports.map((r) => ({ ...r, paragraph: null, title: { ko: 'Headline', en: 'Headline' } })) },
+  view: { ...b.view, next: { ...b.view.next, question: null }, markets: { ...b.view.markets, rows: b.view.markets.rows.map((m) => ({ ...m, paragraphs: [] })) }, reports: b.view.reports.map((r) => ({ ...r, paragraph: null, title: 'Sample headline' })) },            // 기사 제목은 언어별로 나뉘지 않은 글자 하나다
 });
 
 // 있는 호에만 그리는 칸을 모두 채우고 뉴스는 싣지 않은 호. 늦게 냈고 한 번 고쳤다.
@@ -44,8 +44,9 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
   const main = (u) => html(u).match(/<main>([\s\S]*?)<\/main>/)[1];
   const onward = (u) => main(u).match(/<section id="onward"[^>]*>[\s\S]*?<\/section>/)[0];
   const real = read(ROOT, 'index.json'), SHORT = '2099-01-01-AM', short = `briefing/${SHORT.toLowerCase()}`;
+  const base = real.issues.find((x) => { const b = read(ROOT, `${x.issue.toLowerCase()}.json`); return b.edition === 'full' && !b.view.rest && b.view.reports.length; });   // 견본의 바탕은 가장 가까운 보통 호. 최신 호가 축약판이나 쉬는 호일 수 있다
   const FULL = '2098-12-31-PM', full = `briefing/${FULL.toLowerCase()}`;
-  const issues = [{ ...real.issues[0], issue: SHORT, display_id: '0101-AM', edition: 'compact' }, { ...real.issues[0], issue: FULL, display_id: '1231-PM', revision: 2, late: T('늦음', 'late') }, ...real.issues];
+  const issues = [{ ...base, issue: SHORT, display_id: '0101-AM', edition: 'compact' }, { ...base, issue: FULL, display_id: '1231-PM', revision: 2, late: T('늦음', 'late') }, ...real.issues];
   const off = ['31-AM', ...[30, 29, 28, 27, 26, 25, 24].flatMap((d) => [`${d}-PM`, `${d}-AM`])].map((d) => ({ issue: `2098-12-${d}`, display_id: `12${d}`, code: 'data', reason: T('데이터 조회 실패', 'data retrieval failed'), date: T(d, d), at: '2098-12-31T00:00:00Z' }));
   const section = (u, id) => main(u).match(new RegExp(`<section id="${id}"[^>]*>[\\s\\S]*?</section>`))?.[0];
   const posts = issues.flatMap(({ issue }) => ['', '-en'].map((sfx) => `briefing/${issue.toLowerCase()}${sfx}`));
@@ -58,8 +59,8 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
     }
     fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'));
     fs.rmSync(path.join(dir, DATA, 'channels.json'), { force: true });
-    fs.writeFileSync(path.join(dir, DATA, `${SHORT.toLowerCase()}.json`), JSON.stringify(compact(read(ROOT, `${real.issues[0].issue.toLowerCase()}.json`), SHORT)));
-    fs.writeFileSync(path.join(dir, DATA, `${FULL.toLowerCase()}.json`), JSON.stringify(rich(read(ROOT, `${real.issues[0].issue.toLowerCase()}.json`), FULL)));
+    fs.writeFileSync(path.join(dir, DATA, `${SHORT.toLowerCase()}.json`), JSON.stringify(compact(read(ROOT, `${base.issue.toLowerCase()}.json`), SHORT)));
+    fs.writeFileSync(path.join(dir, DATA, `${FULL.toLowerCase()}.json`), JSON.stringify(rich(read(ROOT, `${base.issue.toLowerCase()}.json`), FULL)));
     fs.writeFileSync(path.join(dir, DATA, 'index.json'), JSON.stringify({ ...real, issues, skipped: [...off, ...real.skipped] }));
     for (const c of ['market', 'spotlight']) {                          // 보관 글은 몇 편만 남겨 빌드를 줄인다
       const d = path.join(dir, 'src/content', c), all = fs.readdirSync(d).filter((n) => n.endsWith('.md')).sort();
@@ -90,6 +91,14 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
       for (const sfx of ['', '-en']) assert.equal(main(`briefing/${issue.toLowerCase()}${sfx}`).includes('class="bf-carry"'), has, `${issue}${sfx}`);
     }
   });
+  test('옮긴 문장이 없는 뉴스에는 기사 제목이 보이고, 짧게 옮겼다고 적지 않는다', () => {
+    for (const u of posts) {
+      const { reports } = read(dir, `${u.slice('briefing/'.length).replace(/-en$/, '')}.json`).view, s = words(section(u, 'news') ?? '');
+      for (const r of reports.filter((x) => !x.paragraph)) assert.ok(r.title && s.includes(r.title.replace(/\s+/g, ' ').trim()), `${u} ${r.title}`);
+      if (reports.length && reports.every((r) => !r.paragraph)) assert.doesNotMatch(main(u), /짧게 옮긴|Short summaries of press/, u);
+    }
+    assert.ok(section(short, 'news').includes('Sample headline'));
+  });
   test('영문 화면의 이어서 보기에 한글이 없다', () => {
     for (const u of ['en', ...posts.filter((p) => p.endsWith('-en'))]) assert.doesNotMatch(onward(u), /[가-힣]/, u);
   });
@@ -118,7 +127,7 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
     assert.doesNotMatch(main('en'), /[가-힣]/);
   });
   test('목록의 줄에는 오전·오후, 제목, 꼬리표가 있고 건너뛴 호는 사유를 적는다', () => {
-    const ko = words(section('', 'past')), en = words(section('en', 'past')), title = real.issues[0].title;
+    const ko = words(section('', 'past')), en = words(section('en', 'past')), title = base.title;
     assert.ok(ko.includes(`오후 ${title.ko} 정정됨 늦게 냄 오전 발행하지 않음. 사유: 데이터 조회 실패`), ko.slice(0, 300));
     assert.ok(en.includes('PM ') && en.includes('corrected published late AM Not published. Reason: data retrieval failed'), en.slice(0, 300));
   });
@@ -158,7 +167,8 @@ describe('축약판이 최신 호이고 최근 화 자료가 없을 때', () => 
       assert.match(main(u), /data-briefing="[^"]+"/, u);
       assert.match(main(u), /<span data-f="F\d{3}">[^<]*<\/span>/, u);
       const ids = new Set([...main(u).matchAll(/<(?:section|details) id="([\w-]+)"/g)].map((m) => m[1]));
-      for (const id of ['results', 'changes', 'markets', 'macro', 'edge', 'next', 'schedule', 'ask-next', 'onward', 'limits', 'evidence']) assert.ok(ids.has(id), `${u} #${id}`);
+      const { rest } = read(dir, `${u.slice('briefing/'.length).replace(/-en$/, '')}.json`).view;                 // 쉬는 호는 실을 것이 있는 구역만 둔다
+      for (const id of [...(rest ? [] : ['results', 'changes', 'markets', 'macro', 'edge']), 'next', 'schedule', 'ask-next', 'onward', 'limits', 'evidence']) assert.ok(ids.has(id), `${u} #${id}`);
     }
   });
 });

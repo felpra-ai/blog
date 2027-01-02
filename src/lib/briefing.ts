@@ -128,6 +128,10 @@ export const KIND_NOTE: Record<string, Text> = {
   official: { ko: '발표 기관의 일정 원문에서 확인한 발표입니다. MCP 데이터가 아닙니다.', en: 'A release confirmed in the issuing agency’s own schedule. Not MCP data.' },
   news: { ko: '언론사 보도를 짧게 옮긴 것으로 매체와 게재 시각을 적습니다. FELPRA가 관측한 값이 아닙니다.', en: 'A short summary of a press report, with the outlet and publication time. Not something FELPRA observed.' },
 };
+/** 기사 제목만 실은 호의 뉴스 설명. */
+export const HEADLINE_NOTE: Text = {
+  ko: '언론사가 낸 기사의 제목으로 매체와 게재 시각을 적습니다. FELPRA가 관측한 값이 아닙니다.', en: 'A headline as published by the outlet, with the outlet and publication time. Not something FELPRA observed.',
+};
 export const RULE_NOTE: Text = {
   ko: '브리핑의 점검 규칙에 따른 결과이며 예측 원장의 판정과 다를 수 있습니다.',
   en: 'Results follow the briefing’s own checking rules and may differ from the grading in the prediction ledger.',
