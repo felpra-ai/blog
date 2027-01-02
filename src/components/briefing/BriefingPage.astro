@@ -17,6 +17,7 @@ import Results from './Results.astro';
 import Claims from './Claims.astro';
 import Hyp from './Hyp.astro';
 import Why from './Why.astro';
+import Rest from './Rest.astro';
 import Ask from './Ask.astro';
 import Onward from './Onward.astro';
 import { KIND_NOTE, ONE_CASE, RULE_NOTE, displayId, hrefOf, kst, modifiedAt, pageTitle, stampOf, type Brief, type Lang } from '../../lib/briefing';
@@ -29,6 +30,16 @@ const site = Astro.site!;
 const by = new Map(b.paragraphs.map((p) => [p.id, p]));
 const sec = (s: string) => b.paragraphs.filter((p) => p.section === s);
 const main = [...b.claims, ...b.waiting].find((c) => c.hyp === b.hyp);
+// 쉬는 호(새로 끝난 정규장이 없는 호)에는 지난 장의 시장 칸·매크로·업종 표가 없고, 한 주 정리(week)나 다음에 볼 것(ahead)이 앞에 온다. 2027-01-02 에 더했다.
+const rest = v.rest;
+const week = rest?.kind === 'week';
+const order = !rest ? ['results', 'changes', 'markets', 'why', 'macro', 'links', 'news', 'edge', 'next', 'risk', 'schedule', 'ask']
+  : week ? ['rest', 'results', 'changes', 'markets', 'news', 'next', 'risk', 'schedule', 'ask'] : ['next', 'risk', 'schedule', 'news', 'results', 'changes', 'markets', 'rest', 'ask'];
+// 표에 붙은 문단은 표 옆에 그린다. 어디에도 붙지 않은 시장 문단만 시장 구역의 끝에 모은다.
+const placed = new Set([...v.markets.rows, ...(rest?.tables ?? [])].flatMap((m: any) => m.paragraphs));
+const loose = sec('market').filter((p) => !placed.has(p.id));
+// 쉬는 호에는 실을 것이 있을 때만 두는 구역
+const has: Record<string, boolean> = { results: !rest || b.results.length > 0, changes: !rest || v.changes.rows.length + sec('changes').length > 0, markets: !rest || v.markets.rows.length + loose.length > 0 };
 const PLACES = ['low', 'below', 'mid', 'above', 'high'];
 const threads = b.results.filter((r) => r.origin === 'threads' || r.threads_url);
 // 바로 윗줄과 같은 영역·같은 읽는 법은 눈에 보이지 않게만 둔다(읽어 주는 기기에는 그대로 남는다).
@@ -68,12 +79,17 @@ const jsonLd = [
     )}
     <Hero b={b} lang={lang} />
     <div class="bf-w">
+      {order.map((part) => (<>
+      {part === 'rest' && <Sec id="week" kind="observation" lang={lang} title={rest.title[lang]}><Rest b={b} lang={lang} /></Sec>}
+      {part === 'results' && has.results && (
       <Sec id="results" kind="rule" lang={lang} title={b.results.length > 0 ? (en ? 'How earlier hypotheses turned out' : '지난 가설은 어떻게 됐나') : (en ? 'No hypothesis came due this time' : '이번에 때가 된 가설은 없습니다')}>
         {b.results.length > 0 ? <Results rows={b.results} lang={lang} /> : b.claims.length + b.waiting.length > 0 && <p>{en ? 'Hypotheses still waiting are listed under “What to check next”, with the time each one will be checked.' : '아직 기다리는 가설과 각각의 확인 시점은 아래 ‘다음에 확인할 것’에 있습니다.'}</p>}
         {b.results.length > 0 && threads.length === 0 && <p>{en ? 'None of these was posted on Threads.' : 'Threads에 올린 가설 가운데 이번에 때가 된 것은 없습니다.'}</p>}
         <p class="bf-src">{b.results.length > 0 && `${RULE_NOTE[lang]} ${ONE_CASE[lang]} `}<a href={`${pfx}/checks/`}>{en ? 'All results' : '점검 기록 전체'}</a></p>
       </Sec>
+      )}
 
+      {part === 'changes' && has.changes && (
       <Sec id="changes" kind="observation" lang={lang}>
         <Headline slot="title" b={b} t={v.changes.title} lang={lang} />
         {sec('changes').map((p) => <Para b={b} p={p} lang={lang} />)}
@@ -89,10 +105,12 @@ const jsonLd = [
         )}
         {v.changes.note && <p class="bf-src"><Txt b={b} t={v.changes.note} lang={lang} />{v.changes.how && ` ${v.changes.how[lang]}`}</p>}
       </Sec>
+      )}
 
+      {part === 'markets' && has.markets && (
       <Sec id="markets" kind="observation" lang={lang}>
         <Headline slot="title" b={b} t={v.markets.title} lang={lang} />
-        <p>{en ? 'Each market has its own data time, so read each one on its own rather than ranking them.' : '시장마다 기준 시각이 다릅니다. 나란히 놓고 우열을 비교하지 말고, 각 시장의 상태로 읽어 주세요.'}</p>
+        {!rest && <p>{en ? 'Each market has its own data time, so read each one on its own rather than ranking them.' : '시장마다 기준 시각이 다릅니다. 나란히 놓고 우열을 비교하지 말고, 각 시장의 상태로 읽어 주세요.'}</p>}
         <div class="bf-mk">
           {v.markets.rows.map((m: any) => (
             <div data-market={m.id}>
@@ -110,11 +128,14 @@ const jsonLd = [
             </div>
           ))}
         </div>
-        {sec('market').filter((p) => !v.markets.rows.some((m: any) => m.paragraphs.includes(p.id))).map((p) => <Para b={b} p={p} lang={lang} />)}
+        {loose.map((p) => <Para b={b} p={p} lang={lang} />)}
+        {rest && <Care b={b} lang={lang} />}
       </Sec>
+      )}
 
-      {v.why && <Sec id="why" kind="interpretation" lang={lang} title={v.why.title[lang]}><Why why={v.why} lang={lang} /></Sec>}
+      {part === 'why' && v.why && <Sec id="why" kind="interpretation" lang={lang} title={v.why.title[lang]}><Why why={v.why} lang={lang} /></Sec>}
 
+      {part === 'macro' && (
       <Sec id="macro" kind="observation" lang={lang} title={v.macro.title[lang]}>
         <p>{en ? 'Each mark shows the overall position of the indicator itself, with the short, medium and long terms combined. Low volatility means volatility indexes are at a low level now, not that stocks are weak.' : '단기·중기·장기를 합친 종합 위치입니다. 지표 자체가 낮은 쪽에 있는지 높은 쪽에 있는지를 나타내며, 변동성이 낮다는 것은 변동성 지수가 지금 낮은 자리에 있다는 뜻이지 주식이 약하다는 뜻이 아닙니다.'}</p>
         {sec('macro').map((p) => <Para b={b} p={p} lang={lang} />)}
@@ -131,16 +152,17 @@ const jsonLd = [
           ))}
         </div>
       </Sec>
+      )}
 
       {/* 실을 연결이 있는 호에만 나온다 */}
-      {v.links && (
+      {part === 'links' && v.links && (
         <Sec id="links" kind="interpretation" lang={lang} title={v.links.title[lang]}>
           <dl class="bf-lnk">{v.links.rows.map((r: any) => <div><dt>{r.lead[lang]} → {r.follow[lang]}</dt><dd><Txt b={b} t={r.text} lang={lang} /></dd></div>)}</dl>
           <p class="bf-src">{v.links.note[lang]}</p>
         </Sec>
       )}
 
-      {v.reports.length > 0 && (
+      {part === 'news' && v.reports.length > 0 && (
         <Sec id="news" kind="news" lang={lang} title={en ? 'News read alongside' : '함께 읽은 뉴스'}>
           <ul class="bf-list">{v.reports.map((r: any) => (
             <li data-news={r.ref}>{r.paragraph ? <Txt b={b} t={by.get(r.paragraph)!} lang={lang} /> : <span lang="en">{r.title[lang]}</span>} <a class="bf-by" href={r.url} rel="noopener nofollow">{r.outlet[lang]}, {r.at[lang]}</a></li>
@@ -149,6 +171,7 @@ const jsonLd = [
         </Sec>
       )}
 
+      {part === 'edge' && (
       <Sec id="edge" kind="observation" lang={lang} title={v.trust ? (en ? 'Which groups lead, and how far to trust the signals' : '지금 앞선 그룹과 신호 신뢰도') : (en ? 'Which groups lead, and what to keep in mind' : '지금 앞선 그룹과 읽을 때 살필 점')}>
         {v.leaders.length > 0 ? (
           <div class="bf-two">
@@ -168,7 +191,9 @@ const jsonLd = [
           </>
         )}
       </Sec>
+      )}
 
+      {part === 'next' && (
       <Sec id="next" kind="hypothesis" lang={lang} class="bf-band" title={en ? 'What to check next' : '다음에 확인할 것'}>
         {v.next.sessions && <p>{v.next.sessions[lang]}.</p>}
         {sec('hypothesis').map((p) => <Para b={b} p={p} lang={lang} />)}
@@ -186,13 +211,15 @@ const jsonLd = [
         )}
         <p class="bf-src">{en ? 'Pending means the check time has not come, or it has and we are still waiting for a usable value. Unconfirmed means the check time has come, but the premise is gone or usable data did not arrive in time. ' : '대기는 아직 때가 되지 않았거나, 때가 됐지만 쓸 수 있는 값을 기다리는 것이고, 미확인은 때가 됐지만 전제가 사라졌거나 쓸 수 있는 데이터가 제때 나오지 않은 것입니다. '}<a href={`${pfx}/methodology/#briefing-checks`}>{en ? 'How checks work' : '점검 규칙'}</a></p>
       </Sec>
+      )}
 
-      {sec('risk').length > 0 && (
+      {part === 'risk' && sec('risk').length > 0 && (
         <Sec id="risk" kind="interpretation" lang={lang} title={en ? 'What would change this reading' : '무엇이 바뀌면 이 읽기도 바뀌는가'}>
           <ul class="bf-list">{sec('risk').map((p) => <li><Para b={b} p={p} lang={lang} /></li>)}</ul>
         </Sec>
       )}
 
+      {part === 'schedule' && (
       <Sec id="schedule" kind="official" lang={lang} title={v.events.title[lang]}>
         {v.events.rows.length > 0 ? (
           <table class="bf-cal">
@@ -204,9 +231,10 @@ const jsonLd = [
         ) : <p>{en ? 'No release was confirmed in the original schedules for this window.' : '이 시간대에 원문으로 확인한 일정이 없습니다.'}</p>}
         <p class="bf-src">{en ? 'Only dates confirmed in the issuing agency’s own schedule are listed.' : '발표 기관 원문에서 확인한 일정만 싣습니다.'}{v.events.unchecked && ` ${v.events.unchecked[lang]}.`}</p>
       </Sec>
+      )}
 
       {/* 축약판처럼 새 가설이 없는 호에는 이어 갈 질문도 없다 */}
-      {v.next.question ? (
+      {part === 'ask' && (v.next.question ? (
         <Sec id="ask-next" kind="interpretation" lang={lang} title={en ? 'The question we carry to Threads' : 'Threads로 이어지는 질문'}>
           {v.next.why && <p><Txt b={b} t={v.next.why} lang={lang} /></p>}
           <p class="bf-carry">{v.next.question[lang]}</p>
@@ -217,12 +245,13 @@ const jsonLd = [
         <Sec id="ask-next" lang={lang} title={en ? 'Ask your own AI' : '내 AI로 이어서 물어보기'}>
           <Ask question={v.question[lang]} lang={lang} bare />
         </Sec>
-      )}
+      ))}
+      </>))}
 
       <Onward lang={lang} />
 
       <Sec id="limits" lang={lang} class="bf-end" title={en ? 'Limits and verification' : '한계와 검증 자료'}>
-        <ul>{v.limits.map((x: any) => <li><Txt b={b} t={x} lang={lang} /></li>)}</ul>
+        {v.limits.length > 0 && <ul>{v.limits.map((x: any) => <li><Txt b={b} t={x} lang={lang} /></li>)}</ul>}
         <details id="evidence" class="bf-ev">
           <summary>{en ? 'Verification: data times, request IDs, sources' : '검증 자료: 기준 시각, request_id, 출처'}</summary>
           <dl class="bf-kinds">{kinds.map((k) => <div><dt><Tag kind={k} lang={lang} /></dt><dd>{KIND_NOTE[k][lang]}</dd></div>)}</dl>

@@ -99,6 +99,7 @@
 .bf tr.passed td{color:var(--text-muted)}
 .bf-cal{border-top:1px solid var(--text)}
 .bf-cal td:first-child{width:15em;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.bf-cal td:first-child{width:1%}}
 .bf .bf-chg td{padding-block:7px;vertical-align:baseline}
 .bf-chg td:nth-child(4){font-size:14px;color:var(--text-muted)}
 .bf .bf-chg .bf-held{display:inline;margin-left:3px}
@@ -186,6 +187,35 @@
 .bf-rd{display:grid;gap:2px;margin:0 0 10px;font-size:14px}
 .bf-rd > div{display:flex;gap:12px}.bf-rd dt{color:var(--text-muted);min-width:4em}.bf-rd dd{margin:0}
 @media(max-width:640px){.bf-mk > div{grid-template-columns:minmax(0,1fr)}}
+
+/* 한 주의 표(쉬는 호) — 날마다의 등락. 칸의 짙기는 크기, 색은 방향이고 값은 늘 숫자로 함께 적는다 */
+.bf-wt + .bf-wt{margin-top:44px}
+.bf .bf-wt > h3{margin-top:28px}
+.bf .bf-days7{table-layout:fixed;margin-top:18px;font-size:14px;font-variant-numeric:tabular-nums}
+.bf .bf-days7 th,.bf .bf-days7 td{padding:8px 10px;text-align:right;white-space:nowrap}
+.bf .bf-days7 th:first-child{width:12.5em;padding-left:0;text-align:left;white-space:normal}
+.bf .bf-days7 tbody th{font-size:14px}
+.bf .bf-days7 td{border-left:2px solid var(--bg)}
+.bf-days7 td.up{background:color-mix(in srgb,var(--bar-up) calc(6% + var(--s,0)*.34%),transparent)}
+.bf-days7 td.down{background:color-mix(in srgb,var(--bar-dn) calc(6% + var(--s,0)*.34%),transparent)}
+.bf-days7 .sum{font-weight:600}
+.bf .bf-days7 .index th{font-weight:600}
+.bf .bf-days7 tr:has(+ .first) > *{border-bottom-color:var(--mid)}
+.bf-days7 sup{position:absolute;margin-left:1px;font-size:11px;line-height:1.4}
+.bf .bf-wr{list-style:none;margin:0;padding:0;border-top:1px solid var(--text)}
+.bf-wr li{display:grid;grid-template-columns:minmax(0,1fr) 5.5em minmax(0,11em);gap:4px 24px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--border);line-height:1.65}
+.bf .bf-wl2{margin-top:28px;max-width:none}
+@media(max-width:640px){
+  .bf .bf-days7,.bf-days7 thead,.bf-days7 tbody{display:block}
+  .bf .bf-days7{font-size:12.5px}
+  .bf-days7 tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 2px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .bf-days7 thead tr{padding-bottom:0;border-bottom-color:var(--text)}
+  .bf .bf-days7 th,.bf .bf-days7 td{padding:6px 7px 6px 0;border:0;font-size:12.5px}
+  .bf .bf-days7 th:first-child{grid-column:1/-1;width:auto;padding:9px 0 4px;font-size:14px}
+  .bf .bf-days7 thead th:first-child{padding:0}
+  .bf-days7 sup{margin-left:0;font-size:10px}
+  .bf-wr li{grid-template-columns:minmax(0,1fr) auto}.bf-wr li small{grid-column:1/-1}
+}
 
 /* 왜 움직였나 — 움직임마다 길, 사실, 원인 후보. 유력한 해석만 왼쪽에 진한 선을 둔다 */
 .bf .bf-wg p{max-width:none;font-size:15.5px}

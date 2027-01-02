@@ -1,0 +1,44 @@
+---
+// 쉬는 호의 표. week = 그 주에 열린 장을 날마다 나란히, ahead = 지난 장의 표가 있는 호로 잇는 말만.
+// 칸의 짙기와 방향, 표시(* †)는 발행기가 정해 두었고 여기서는 그리기만 한다.
+import Para from './Para.astro';
+import Txt from './Txt.astro';
+import F from './F.astro';
+import Status from './Status.astro';
+import { displayId, hrefOf, type Brief, type Lang } from '../../lib/briefing';
+export interface Props { b: Brief; lang: Lang }
+const { b, lang } = Astro.props;
+const en = lang === 'en';
+const r = b.view.rest;
+const by = new Map(b.paragraphs.map((p) => [p.id, p]));
+const MARK: Record<string, string> = { one: '*', split: '†' };
+---
+<p>{r.text[lang]}</p>
+{r.tables.map((t: any) => (
+  <div class="bf-wt">
+    <h3>{t.label[lang]}</h3>
+    {t.paragraphs.map((id: string) => <Para b={b} p={by.get(id)!} lang={lang} />)}
+    {t.text && <p>{t.text[lang]}</p>}
+    <table class="bf-days7" style={`--n:${t.days.length + (t.total ? 1 : 0)}`}>
+      <thead><tr><th scope="col"><span class="bf-sr">{en ? 'Name' : '이름'}</span></th>{t.days.map((d: any) => <th scope="col">{d[lang]}</th>)}{t.total && <th scope="col">{en ? 'Week' : '한 주'}</th>}</tr></thead>
+      <tbody>{t.rows.map((x: any, i: number) => (
+        <tr class:list={[x.kind, { first: i > 0 && t.rows[i - 1].kind !== x.kind }]}>
+          <th scope="row">{x.label[lang]}</th>
+          {x.cells.map((c: any) => <td class={c.way ?? undefined} style={c.shade ? `--s:${c.shade}` : undefined}>{c.fact ? <><F b={b} id={c.fact} lang={lang} />{c.mark && <sup>{MARK[c.mark]}</sup>}</> : '–'}</td>)}
+          {t.total && <td class="sum">{x.total && <F b={b} id={x.total.fact} lang={lang} />}</td>}
+        </tr>
+      ))}</tbody>
+    </table>
+    {t.note && <p class="bf-src">{t.note[lang]}</p>}
+  </div>
+))}
+{r.results.length > 0 && (
+  <div class="bf-wt">
+    <h3>{en ? 'Hypotheses settled this week' : '이 주에 결과가 나온 가설'}</h3>
+    <ul class="bf-wr">{r.results.map((x: any) => (
+      <li><span>{x.statement[lang]}</span><Status s={x.outcome} lang={lang} /><small>{x.issues.map((i: string, k: number) => <>{k > 0 && ', '}<a class="bf-nw" href={`${hrefOf(i, lang)}#results`}>{displayId(i)}</a></>)}</small></li>
+    ))}</ul>
+  </div>
+)}
+{r.links.length > 0 && <p class="bf-wl2">{r.kind === 'week' && (en ? 'Full tables for the last sessions: ' : '마지막 장의 자세한 표: ')}{r.links.map((x: any, k: number) => <>{k > 0 && ', '}<a href={hrefOf(x.issue, lang)}><Txt b={b} t={x.text} lang={lang} /> ({displayId(x.issue)})</a></>)}</p>}
+{r.note && <p class="bf-src">{r.note[lang]}</p>}
